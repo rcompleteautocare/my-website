@@ -1,7 +1,7 @@
 // Shared Service JSON-LD tied to the LocalBusiness entity (#business).
-// Reuses the site-wide escaping pattern: JSON.stringify(...).replace(/</g, "<").
+// Reuses the site-wide escaping pattern: JSON.stringify(...).replace(/</g, "\\u003c").
 const BASE = "https://www.rcompleteautocare.com";
-const AREA_SERVED = ["Crown Point", "St. John", "Schererville", "Merrillville", "Cedar Lake"];
+const AREA_SERVED = ["Crown Point", "St. John", "Schererville", "Merrillville", "Hobart", "Cedar Lake"];
 
 export default function ServiceSchema({
   name,
