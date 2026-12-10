@@ -23,8 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const generatedDate = (slug: string) => GENERATED_OVERRIDES[slug] ?? GENERATED_DEFAULT;
 
   const core: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/about`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
+    { url: baseUrl, lastModified: "2026-12-09", changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/about`, lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/book`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
@@ -56,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/check-engine-light-flashing-crown-point`, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/transmission-slipping-crown-point-in`, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/extended-warranty-auto-repair-crown-point-in`, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/mechanic-near-me-crown-point`, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/mechanic-near-me-crown-point`, lastModified: "2026-12-09", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/honda-repair-crown-point-in`, lastModified: "2026-10-21", changeFrequency: "monthly", priority: 0.9 },
     ...HONDA_PAGES.map((page) => ({
       url: `${baseUrl}/${page.slug}`,
