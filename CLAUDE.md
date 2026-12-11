@@ -298,11 +298,12 @@ All fail safe and are gated by a secret or a session:
   `force-dynamic`. Authorized via `Bearer ${CRON_SECRET}`, compared in constant
   time. Fetches the live Google rating from the Places API and compares it with
   `lib/rating.js`; on drift (rating gap ≥ 0.05 or count off by 3 or more) POSTs
-  an alert to `DRIFT_WEBHOOK_URL` (10s timeout). Drift that could not be
+  a plain-text alert with a `Title` header to the ntfy topic URL in
+  `DRIFT_WEBHOOK_URL` (10s timeout). Drift that could not be
   delivered (webhook unset or failed) returns 500/502 so the cron run fails.
   It **never** writes the live value back — a human updates `lib/rating.js`.
   `PLACES_API_KEY` is **required** (500 if missing); that and Places API
-  failures (502) are also POSTed to the webhook as `type: "check_failed"`. If
+  failures (502) are also POSTed there, titled "Rating drift check broken". If
   only `PLACE_ID` is unconfigured, the route skips (and reports it).
 - **`GET|POST /api/integrations/sync`** — Vercel Cron, daily 11:00 UTC. Node
   runtime, up to 300s. Authorized via `Bearer` `INTEGRATION_SYNC_SECRET` or

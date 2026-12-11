@@ -23,14 +23,22 @@ const WEBHOOK_TIMEOUT_MS = 10_000;
 
 type NotifyResult = { sent: true } | { sent: false; reason: string };
 
-// POSTs an alert to a webhook (e.g. Zapier/Make) when configured. Never throws:
-// a missing DRIFT_WEBHOOK_URL, a non-2xx response, a network error, or a
-// timeout all come back as { sent: false, reason } so the caller can fail the
-// cron run instead of reporting success for an alert nobody received.
+// ntfy shows the Title header as the notification title. Header values must be
+// ASCII, so keep these plain.
+const ALERT_TITLES = {
+  drift: "Rating drift detected",
+  check_failed: "Rating drift check broken",
+} as const;
+
+// POSTs an alert to an ntfy topic (DRIFT_WEBHOOK_URL, e.g.
+// https://ntfy.sh/<topic>): plain-text body, title in the "Title" header.
+// Never throws: a missing DRIFT_WEBHOOK_URL, a non-2xx response, a network
+// error, or a timeout all come back as { sent: false, reason } so the caller
+// can fail the cron run instead of reporting success for an alert nobody
+// received.
 async function notifyOwner(
-  type: "drift" | "check_failed",
+  type: keyof typeof ALERT_TITLES,
   message: string,
-  payload: Record<string, unknown>,
 ): Promise<NotifyResult> {
   const webhookUrl = process.env.DRIFT_WEBHOOK_URL;
 
@@ -42,8 +50,11 @@ async function notifyOwner(
   try {
     const res = await fetch(webhookUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type, message, ...payload }),
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        Title: ALERT_TITLES[type],
+      },
+      body: message,
       signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
 
@@ -65,8 +76,9 @@ async function notifyOwner(
 // webhook so it is not silent. The HTTP status of the route is unchanged by
 // whether this is delivered — the run already fails on its own status.
 function notifyCheckFailed(error: string, message: string, detail?: string) {
-  const site = { rating: RATING, reviewCount: REVIEW_COUNT };
-  return notifyOwner("check_failed", message, { error, ...(detail ? { detail } : {}), site });
+  const lines = [message, `Error: ${error}`];
+  if (detail) lines.push(`Detail: ${detail}`);
+  return notifyOwner("check_failed", lines.join("\n"));
 }
 
 export async function GET(req: Request) {
@@ -148,10 +160,12 @@ export async function GET(req: Request) {
     return json({ ok: true, drift: false, live: liveValues, site });
   }
 
-  const message =
-    `Live Google: ${liveRating ?? "?"} / ${liveCount ?? "?"} reviews; ` +
-    `site shows ${RATING} / ${REVIEW_COUNT} — update lib/rating.js.`;
-  const notify = await notifyOwner("drift", message, { live: liveValues, site });
+  const message = [
+    `Site shows: ${RATING} rating, ${REVIEW_COUNT} reviews`,
+    `Google shows: ${liveRating ?? "?"} rating, ${liveCount ?? "?"} reviews`,
+    "Update lib/rating.js to match.",
+  ].join("\n");
+  const notify = await notifyOwner("drift", message);
 
   // Intentionally NOT writing or caching the live values anywhere — the public
   // number stays the owner-confirmed constant in lib/rating.js until a human
