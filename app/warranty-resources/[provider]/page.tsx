@@ -13,12 +13,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ provider: string }> }): Promise<Metadata> {
   const { provider } = await params;
-  const p = warrantyProviders[provider as WarrantySlug];
+  const p: WarrantyProvider | undefined = warrantyProviders[provider as WarrantySlug];
   if (!p) return {};
   // "Fidelity Warranty Services Warranty Repair Guide" ran past 60 characters, so
   // names that already contain "Warranty" do not get the word twice.
-  const title = `${providerGuideName(p.name)} | Crown Point, IN`;
-  const description = `Independent guide to ${p.name} service contract repairs in Crown Point, IN: diagnosis, claim authorization, estimates and what you may owe.`;
+  const title = p.meta?.title ?? `${providerGuideName(p.name)} | Crown Point, IN`;
+  const description = p.meta?.description ?? `Independent guide to ${p.name} service contract repairs in Crown Point, IN: diagnosis, claim authorization, estimates and what you may owe.`;
   return {
     title,
     description,

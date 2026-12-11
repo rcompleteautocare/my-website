@@ -4,6 +4,7 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import SiteTracking from "@/components/SiteTracking";
+import LeadTracking from "./components/LeadTracking";
 import { AREA_SERVED_SCHEMA, OWNER_EMAIL } from "@/lib/business";
 import { SITE_OPEN_GRAPH, SITE_TWITTER } from "@/lib/seo";
 
@@ -213,6 +214,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <SiteTracking adsTagId={ADS_TAG_ID} gaMeasurementId={GA_MEASUREMENT_ID} />
+        <LeadTracking />
       </body>
     </html>
   );

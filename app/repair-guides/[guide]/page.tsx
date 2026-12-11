@@ -13,10 +13,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ guide: string }> }): Promise<Metadata> {
   const { guide } = await params;
-  const g = repairGuides[guide as RepairGuideSlug];
+  const g: RepairGuide | undefined = repairGuides[guide as RepairGuideSlug];
   if (!g) return {};
-  const title = `${g.title} | Crown Point, IN`;
-  const description = `${g.title}: symptoms, common causes, how it is diagnosed and when to stop driving. From a diagnostic-first shop in Crown Point, IN.`;
+  const title = g.meta?.title ?? `${g.title} | Crown Point, IN`;
+  const description =
+    g.meta?.description ??
+    `${g.title}: symptoms, common causes, how it is diagnosed and when to stop driving. From a diagnostic-first shop in Crown Point, IN.`;
   return {
     title,
     description,

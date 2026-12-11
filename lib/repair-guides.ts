@@ -36,6 +36,12 @@ export type RepairGuide = {
   repairOptions: { option: string; detail: string }[];
   prevention: string[];
   faqs: GuideFaq[];
+  /**
+   * Optional search-result title/description for this guide. When absent the
+   * page builds both from `title`. Title 60 characters or fewer, description
+   * 155 or fewer, and only facts the guide itself states.
+   */
+  meta?: { title: string; description: string };
 };
 
 export const repairGuides = {
@@ -105,6 +111,10 @@ export const repairGuides = {
     system: "engine cooling and sealing",
     service: "/services/engine-repair",
     serviceLabel: "Engine repair in Crown Point",
+    meta: {
+      title: "Ford Escape Coolant Intrusion: Symptoms & Repair Options",
+      description: "Ford Escape coolant intrusion on 2013+ EcoBoost engines: coolant loss with no leak, rough cold starts, white exhaust. How it's confirmed and fixed.",
+    },
     summary: "Coolant that disappears with no visible leak, plus a rough cold start: how internal coolant intrusion on EcoBoost engines is confirmed and what the repair choices are.",
     intro: "Coolant intrusion means coolant is getting into a cylinder instead of staying in the cooling system. On a Ford Escape it has to be separated from an ordinary external leak with a pressure test and a look inside the cylinders, because the two lead to very different repairs.",
     background: [

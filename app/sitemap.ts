@@ -22,6 +22,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
   const generatedDate = (slug: string) => GENERATED_OVERRIDES[slug] ?? GENERATED_DEFAULT;
 
+  // Repair guides and warranty provider pages are generated from lib data
+  // files. Pages whose own entry changed after the shared date are listed here.
+  const DATA_PAGE_OVERRIDES: Record<string, string> = {
+    "/repair-guides/ford-escape-coolant-intrusion": "2026-12-11",
+    "/warranty-resources/silverrock": "2026-12-11",
+    "/warranty-resources/carshield": "2026-12-11",
+  };
+
   const core: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: "2026-12-09", changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, lastModified: "2026-12-09", changeFrequency: "monthly", priority: 0.8 },
@@ -41,10 +49,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/services/oil-change-maintenance`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/ac-heating-repair`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/extended-warranty-repair`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/auto-repair-crown-point-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/auto-repair-crown-point-in`, lastModified: "2026-12-11", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-st-john-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/auto-repair-schererville-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/auto-repair-merrillville-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/auto-repair-schererville-in`, lastModified: "2026-12-11", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/auto-repair-merrillville-in`, lastModified: "2026-12-11", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-cedar-lake-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-lowell-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-hobart-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
@@ -79,9 +87,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const resources: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/repair-guides`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
-    ...Object.keys(repairGuides).map((slug) => ({ url: `${baseUrl}/repair-guides/${slug}`, lastModified: "2026-11-19", changeFrequency: "monthly" as const, priority: 0.75 })),
+    ...Object.keys(repairGuides).map((slug) => ({ url: `${baseUrl}/repair-guides/${slug}`, lastModified: DATA_PAGE_OVERRIDES[`/repair-guides/${slug}`] ?? "2026-11-19", changeFrequency: "monthly" as const, priority: 0.75 })),
     { url: `${baseUrl}/warranty-resources`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
-    ...Object.keys(warrantyProviders).map((slug) => ({ url: `${baseUrl}/warranty-resources/${slug}`, lastModified: "2026-11-19", changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...Object.keys(warrantyProviders).map((slug) => ({ url: `${baseUrl}/warranty-resources/${slug}`, lastModified: DATA_PAGE_OVERRIDES[`/warranty-resources/${slug}`] ?? "2026-11-19", changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
   return [...core, ...resources];
 }

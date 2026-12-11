@@ -5,15 +5,15 @@ import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT, CITY_PAGE_HREFS } from "@/lib/business";
 
 export const metadata = {
-  title: "Crown Point & NW Indiana Auto Repair | R Complete Auto Care",
-  description: "Auto repair serving Crown Point, St. John, Schererville, Merrillville & Cedar Lake, IN — diagnostic-first, extended warranty accepted. (219) 262-2711.",
+  title: "Crown Point Auto Repair | Same-Day Diagnostics Available",
+  description: "Auto repair in Crown Point, IN: diagnostic-first, ASE-certified, same-day diagnostics available. 1305 E Summit St. Call (219) 262-2711.",
   alternates: {
     canonical: "https://www.rcompleteautocare.com/auto-repair-crown-point-in",
   },
 
   openGraph: {
-    title: "Crown Point & NW Indiana Auto Repair | R Complete Auto Care",
-    description: "Auto repair serving Crown Point, St. John, Schererville, Merrillville & Cedar Lake, IN — diagnostic-first, extended warranty accepted. (219) 262-2711.",
+    title: "Crown Point Auto Repair | Same-Day Diagnostics Available",
+    description: "Auto repair in Crown Point, IN: diagnostic-first, ASE-certified, same-day diagnostics available. 1305 E Summit St. Call (219) 262-2711.",
     url: "https://www.rcompleteautocare.com/auto-repair-crown-point-in",
     siteName: "R Complete Auto Care",
     locale: "en_US",
@@ -22,8 +22,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Crown Point & NW Indiana Auto Repair | R Complete Auto Care",
-    description: "Auto repair serving Crown Point, St. John, Schererville, Merrillville & Cedar Lake, IN — diagnostic-first, extended warranty accepted. (219) 262-2711.",
+    title: "Crown Point Auto Repair | Same-Day Diagnostics Available",
+    description: "Auto repair in Crown Point, IN: diagnostic-first, ASE-certified, same-day diagnostics available. 1305 E Summit St. Call (219) 262-2711.",
     images: ["/logo.png"],
   },
   robots: { index: true, follow: true },
