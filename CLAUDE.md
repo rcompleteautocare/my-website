@@ -109,7 +109,7 @@ shortened form like `chevy`.
 Business-critical constants live in `lib/` and are imported everywhere. Change
 the value **here**, not inline in pages:
 
-- `lib/rating.js` — `RATING` (4.8) and `REVIEW_COUNT` (133), the publicly
+- `lib/rating.js` — `RATING` (4.8) and `REVIEW_COUNT` (134), the publicly
   displayed Google rating. Used by the root JSON-LD (`aggregateRating`), the Nav
   trust bar, and the drift check. Update when Google changes; the weekly drift
   check will alert if these go stale. (The numbers quoted here go stale too —
