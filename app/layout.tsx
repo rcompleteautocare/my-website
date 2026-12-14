@@ -92,7 +92,7 @@ const SCHEMA = {
     postalCode: "46307",
     addressCountry: "US",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 41.427312, longitude: -87.344627 },
+  geo: { "@type": "GeoCoordinates", latitude: 41.4270614, longitude: -87.3410824 },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

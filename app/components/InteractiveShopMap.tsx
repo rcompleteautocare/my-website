@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-const SHOP = { lat: 41.427312, lng: -87.344627 };
+const SHOP = { lat: 41.4270614, lng: -87.3410824 };
 
 export default function InteractiveShopMap({ apiKey }: { apiKey?: string }) {
   const mapElement = useRef<HTMLDivElement>(null);

@@ -1,5 +1,7 @@
 'use client'
 
+import { useRef, useState } from 'react'
+import { submitIntake } from '@/lib/submit-intake'
 import { productionBuild } from "@/lib/deployment";
 import { trackEvent } from '@/lib/analytics'
 import styles from '../scheduling.module.css'
@@ -28,13 +30,31 @@ function revealNote({ currentTarget: field }: React.FocusEvent<HTMLTextAreaEleme
 
 export default function VehicleInformationForm() {
   const formId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID
-  const action = !productionBuild ? undefined : formId ? `https://formspree.io/f/${formId}` : '/thank-you'
-  return <form className={styles.formCard} action={action} method="POST" encType="multipart/form-data" onSubmit={(event) => {
-    if (!productionBuild) return event.preventDefault()
-    trackEvent('vehicle_form_submitted')
-  }}>
+  const action = productionBuild && formId ? `https://formspree.io/f/${formId}` : undefined
+  const pending = useRef(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'rejected' | 'unknown'>('idle')
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!action || pending.current) return
+    pending.current = true
+    setStatus('sending')
+    const result = await submitIntake(action, new FormData(event.currentTarget))
+    if (result !== 'accepted') {
+      pending.current = result === 'unknown'
+      setStatus(result)
+      return
+    }
+    try {
+      trackEvent('vehicle_form_submitted')
+    } catch {
+      // Analytics is optional. Never ask the customer to resend accepted details.
+    }
+    window.location.replace('/thank-you')
+  }
+
+  return <form className={styles.formCard} action={action} method="POST" encType="multipart/form-data" onSubmit={handleSubmit}>
     <input type="hidden" name="_subject" value="New Scheduled Appointment" />
-    {productionBuild && <input type="hidden" name="_next" value="https://www.rcompleteautocare.com/thank-you" />}
     <div className={styles.formGrid}>
       {textFields.map(([name,label,type,required]) => <div className={styles.field} key={name}><label htmlFor={name}>{label}{required && ' *'}</label><input id={name} name={name} type={type} required={required} /></div>)}
       <fieldset className={styles.choice}><legend>Arrival plan *</legend><div>{['Waiting','Drop Off','Need Shuttle','Need Loaner'].map(option => <label key={option}><input type="radio" name="arrival_plan" value={option} required /> {option}</label>)}</div></fieldset>
@@ -42,7 +62,17 @@ export default function VehicleInformationForm() {
       <div className={`${styles.field} ${styles.full}`}><label htmlFor="additional_concerns">Additional Concerns</label><textarea onFocus={revealNote} id="additional_concerns" name="additional_concerns" /></div>
       {[['photos','Upload Photos'],['warranty_card','Upload Warranty Card'],['previous_estimate','Upload Previous Estimate']].map(([name,label]) => <div className={styles.field} key={name}><label htmlFor={name}>{label}</label><input id={name} name={name} type="file" accept="image/*,.pdf" multiple={name === 'photos'} /></div>)}
       <div className={styles.notice}><label className={styles.authorization}><input type="checkbox" name="diagnostic_authorization" value="Authorized" required /><span><strong>I authorize R Complete Auto Care to perform diagnostics.</strong><br />Diagnostic charges apply if repairs are declined. *</span></label></div>
-      <button className={styles.submit} type="submit" disabled={!productionBuild}>{productionBuild ? "Send Vehicle Information" : "Preview only — submission disabled"}</button>
+      {productionBuild && (!action || status === 'rejected' || status === 'unknown') && (
+        <p role="alert">
+          {!action ? 'Online intake is unavailable.'
+            : status === 'unknown' ? 'We could not confirm delivery. Please check with the shop before sending again.'
+            : 'Your information was not accepted. Check the fields and attachments or try later.'}
+          {' '}<a href="tel:2192622711">Call (219) 262-2711</a>
+        </p>
+      )}
+      <button className={styles.submit} type="submit" disabled={!action || status === 'sending' || status === 'unknown'} aria-busy={status === 'sending'}>
+        {!productionBuild ? 'Preview only — submission disabled' : status === 'sending' ? 'Sending…' : 'Send Vehicle Information'}
+      </button>
     </div>
   </form>
 }
