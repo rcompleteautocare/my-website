@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import Link from 'next/link'
 import ServiceSchema from '../components/ServiceSchema'
 import FaqAccordion from '../components/FaqAccordion'
@@ -29,7 +30,7 @@ export const metadata = {
       'Transmission slipping in Crown Point, IN? Get a real diagnosis before you authorize a rebuild. Solenoid, fluid and converter faults differ. (219) 262-2711.',
     images: ['/logo.png'],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 const FAQS = [

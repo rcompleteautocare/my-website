@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Oil Change & Maintenance Crown Point | R Complete Auto Care',
   description: 'Oil change and maintenance in Crown Point, IN. Conventional and synthetic oil with multi-point inspection. Honest service, no upsell. Call (219) 262-2711.',
@@ -18,7 +19,7 @@ export const metadata = {
     description: "Oil change and maintenance in Crown Point, IN. Conventional and synthetic oil with multi-point inspection. Honest service, no upsell. Call (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 import RelatedServices from "@/app/components/RelatedServices";
@@ -45,7 +46,7 @@ export default function OilChangeMaintenance() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>CROWN POINT, INDIANA</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Oil Change & Maintenance in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Oil service is matched to the vehicle&apos;s required oil specification and capacity and includes a multi-point inspection. Call ahead for same-day availability and an upfront estimate.
@@ -53,14 +54,14 @@ export default function OilChangeMaintenance() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Conventional and synthetic oil changes with a thorough multi-point inspection — so you know what&apos;s coming before it becomes an emergency.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
@@ -127,7 +128,7 @@ export default function OilChangeMaintenance() {
       {/* CTA 2 */}
       <section style={{ background: "#f5f5f5", padding: "40px 24px", textAlign: "center" }}>
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "12px" }}>Due for an oil change? We&apos;ll have you in and out fast.</p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           Call (219) 262-2711 →
         </a>
       </section>
@@ -161,7 +162,7 @@ export default function OilChangeMaintenance() {
             <div key={item.title} style={{ border: "1px solid #e0e0e0", borderLeft: "4px solid #e63946", padding: "20px", borderRadius: "4px" }}>
               <div style={{ fontWeight: "bold", fontSize: "18px", marginBottom: "10px" }}>{item.title}</div>
               <div style={{ color: "#444", lineHeight: 1.7, marginBottom: "10px", fontSize: "14px" }}>{item.desc}</div>
-              <div style={{ color: "#e63946", fontSize: "13px", fontWeight: "500" }}>{item.best}</div>
+              <div style={{ color: "#c92f3b", fontSize: "13px", fontWeight: "500" }}>{item.best}</div>
             </div>
           ))}
         </div>
@@ -175,11 +176,11 @@ export default function OilChangeMaintenance() {
       <ServiceFaqHub slug="oil-change-maintenance" faqs={FAQS} />
 
       {/* Final CTA */}
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Ready for an Oil Change in Crown Point?</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>Fast service. Honest inspection. No pressure.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>Fast service. Honest inspection. No pressure.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

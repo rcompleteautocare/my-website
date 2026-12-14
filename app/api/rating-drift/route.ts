@@ -1,3 +1,4 @@
+import { liveServer, skipPreview } from "@/lib/production-server";
 import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import { PLACE_ID } from "@/lib/place";
 import { safeEqual } from "@/lib/safe-equal";
@@ -42,6 +43,7 @@ async function notifyOwner(message: string, payload: Record<string, unknown>) {
 }
 
 export async function GET(req: Request) {
+  if (!liveServer()) return skipPreview();
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     console.error("rating-drift: missing CRON_SECRET env var");

@@ -68,7 +68,7 @@ export default function WarrantyResources() {
     <div style={{ color: "#1a1a1a" }}>
       <section style={{ padding: "72px 24px", background: "#191919", color: "white", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: 800, textTransform: "uppercase", letterSpacing: ".12em" }}>Educational resource center</p>
-        <h1 style={{ fontSize: "clamp(38px, 6vw, 62px)", margin: "12px auto", maxWidth: 900 }}>Extended Warranty Repair Resource Center</h1>
+        <h1 style={{ color: "inherit", fontSize: "clamp(38px, 6vw, 62px)", margin: "12px auto", maxWidth: 900 }}>Extended Warranty Repair Resource Center</h1>
         <p className="speakable" style={{ color: "#ccc", lineHeight: 1.7, maxWidth: 720, margin: "0 auto" }}>
           A practical guide to diagnosis, documentation, authorization, estimates, and customer responsibilities for vehicle service contracts.
         </p>

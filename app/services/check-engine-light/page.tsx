@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Check Engine Light in Crown Point, IN | R Complete Auto Care',
   description: 'Check engine light on in Crown Point? We trace fault codes to root cause — not just clear it. Same-day diagnostics. Extended warranty accepted. (219) 262-2711.',
@@ -18,7 +19,7 @@ export const metadata = {
     description: "Check engine light on in Crown Point? We trace fault codes to root cause — not just clear it. Same-day diagnostics. Extended warranty accepted. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 import RelatedServices from "@/app/components/RelatedServices";
@@ -44,7 +45,7 @@ export default function CheckEngineLight() {
 
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Check Engine Light Diagnostics in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Check engine light diagnostics are completed the same day in most cases. We test the system behind the code and explain the findings before authorized work. A solid light may allow a brief careful drive; a flashing light means pull over and call us immediately.
@@ -52,7 +53,7 @@ export default function CheckEngineLight() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Don&apos;t ignore that warning light. Our diagnostic-first approach finds the real problem — fast. We trace fault codes to their root cause, not just clear them and hope for the best.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711 — {SAME_DAY_COPY}
         </a>
         <p style={{ marginTop: "16px", color: "#aaa", fontSize: "14px" }}>Mon–Fri 8am–6pm · Sat 8am–2pm · 1305 E Summit St, Crown Point, IN 46307</p>
@@ -87,7 +88,7 @@ export default function CheckEngineLight() {
       {/* CTA 2 */}
       <section style={{ background: "#f5f5f5", padding: "40px 24px", textAlign: "center" }}>
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "12px" }}>Stop guessing. Get a real diagnosis.</p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           Call (219) 262-2711 →
         </a>
       </section>
@@ -102,7 +103,7 @@ export default function CheckEngineLight() {
           { step: "4", title: "Precise Repair", desc: "We fix what's actually broken using quality parts. After the repair, we clear the code, verify the fix, and road test the vehicle before returning it to you." },
         ].map(item => (
           <div key={item.step} style={{ display: "flex", gap: "16px", marginBottom: "28px", alignItems: "flex-start" }}>
-            <div style={{ background: "#e63946", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{item.step}</div>
+            <div style={{ background: "#c92f3b", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{item.step}</div>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "6px", fontSize: "17px" }}>{item.title}</div>
               <div style={{ color: "#555", lineHeight: 1.7 }}>{item.desc}</div>
@@ -125,7 +126,7 @@ export default function CheckEngineLight() {
               { title: EXPERIENCE_SHORT, desc: `${EXPERIENCE_CLAIM}. We've seen every code, every failure, every pattern.` },
             ].map(item => (
               <div key={item.title} style={{ border: "1px solid #e0e0e0", borderLeft: "4px solid #e63946", borderRadius: "4px", padding: "16px" }}>
-                <div style={{ fontWeight: "bold", marginBottom: "8px" }}>{item.title}</div>
+                <div style={{ overflowWrap: "anywhere", fontWeight: "bold", marginBottom: "8px" }}>{item.title}</div>
                 <div style={{ fontSize: "14px", color: "#555", lineHeight: 1.6 }}>{item.desc}</div>
               </div>
             ))}
@@ -142,7 +143,7 @@ export default function CheckEngineLight() {
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "24px" }}>
           Call us with your warranty information before you bring the vehicle in and we&apos;ll verify your coverage, handle the claim paperwork, and communicate directly with your warranty company. You just approve the work and pick up your car.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           📞 Verify Your Coverage — Call (219) 262-2711
         </a>
       </section>
@@ -152,11 +153,11 @@ export default function CheckEngineLight() {
       <ServiceFaqHub slug="check-engine-light" faqs={FAQS} />
 
       {/* Final CTA */}
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Check Engine Light On? Call Us Today.</h2>
-        <p style={{ marginBottom: "24px", opacity: 0.9 }}>Crown Point&apos;s diagnostic-first auto repair shop. We find the real problem.</p>
-        <p style={{ marginBottom: "8px", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <p style={{ marginBottom: "24px", color: "inherit" }}>Crown Point&apos;s diagnostic-first auto repair shop. We find the real problem.</p>
+        <p style={{ color: "inherit", marginBottom: "8px", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

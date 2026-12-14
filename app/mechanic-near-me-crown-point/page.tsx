@@ -1,3 +1,4 @@
+import { publicRobots, productionBuild } from "@/lib/deployment";
 import { RATING } from "@/lib/rating";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { CITY_PAGE_HREFS } from "@/lib/business";
@@ -22,7 +23,7 @@ export const metadata = {
     description: `Looking for a mechanic in Crown Point, IN? R Complete Auto Care is a top-rated diagnostic-first auto repair shop. ${RATING} stars. (219) 262-2711.`,
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 import Link from "next/link";
@@ -36,7 +37,7 @@ export default function MechanicNearMe() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>CROWN POINT, INDIANA</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "16px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "16px" }}>
           Mechanic Near Me — Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "640px", margin: "0 auto 16px" }}>
@@ -45,17 +46,17 @@ export default function MechanicNearMe() {
         <p style={{ fontSize: "15px", color: "#aaa", maxWidth: "560px", margin: "0 auto 32px" }}>
           1305 E Summit St, Crown Point, IN 46307 — minutes from downtown Crown Point and easily accessible from all of Lake County.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711 — {SAME_DAY_COPY}
         </a>
         <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
         </BookButton>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>Mon–Fri 8am–6pm · Sat 8am–2pm · Extended Warranty Accepted</p>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>Mon–Fri 8am–6pm · Sat 8am–2pm · Extended Warranty Accepted</p>
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 {SERVICE_AREAS.join(" · ")} · All of Lake County IN
       </section>
 
@@ -113,7 +114,7 @@ export default function MechanicNearMe() {
                   <Link href={CITY_PAGE_HREFS[item.city.replace(", IN", "")]} style={{ color: "#1a1a1a" }}>{item.city}</Link>
                 ) : item.city}
               </div>
-              <div style={{ color: "#e63946", fontWeight: "bold", fontSize: "18px", marginBottom: "4px" }}>{item.distance}</div>
+              <div style={{ color: "#c92f3b", fontWeight: "bold", fontSize: "18px", marginBottom: "4px" }}>{item.distance}</div>
               <div style={{ fontSize: "13px", color: "#666" }}>{item.note}</div>
             </div>
           ))}
@@ -136,7 +137,7 @@ export default function MechanicNearMe() {
       <section style={{ background: "#f5f5f5", padding: "40px 24px", textAlign: "center" }}>
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "8px" }}>Need a mechanic near Crown Point today?</p>
         <p style={{ color: "#555", marginBottom: "20px" }}>Same-day diagnostics available. Call before 10am for best availability.</p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "16px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "16px" }}>
           📞 Call (219) 262-2711 →
         </a>
       </section>
@@ -176,7 +177,7 @@ export default function MechanicNearMe() {
           <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "24px" }}>
             We verify coverage before you bring the car in, obtain pre-authorization, document the repair, submit the claim, and explain the authorization before work begins.
           </p>
-          <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", display: "inline-block" }}>
+          <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", display: "inline-block" }}>
             📞 Verify Your Coverage — (219) 262-2711
           </a>
         </div>
@@ -208,7 +209,7 @@ export default function MechanicNearMe() {
       <section style={{ padding: "0 24px 60px", maxWidth: "800px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "24px", fontWeight: "bold", marginBottom: "16px" }}>Find Your Mechanic Near Crown Point</h2>
         <p style={{ color: "#555", marginBottom: "16px" }}>1305 E Summit St, Crown Point, IN 46307 — easily accessible from US-30, US-41, and IN-2.</p>
-        <iframe
+        {productionBuild && <iframe
           title="R Complete Auto Care location map"
           src="https://maps.google.com/maps?q=R+Complete+Auto+Care,1305+E+Summit+St,Crown+Point,IN+46307&output=embed"
           width="100%"
@@ -217,9 +218,9 @@ export default function MechanicNearMe() {
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-        />
+        />}
         <p style={{ marginTop: "12px" }}>
-          <a href="https://www.google.com/maps?cid=13417684656168194405" target="_blank" rel="noopener noreferrer" style={{ color: "#e63946", fontWeight: "bold", textDecoration: "none" }}>
+          <a href="https://www.google.com/maps?cid=13417684656168194405" target="_blank" rel="noopener noreferrer" style={{ color: "#c92f3b", fontWeight: "bold", textDecoration: "none" }}>
             View on Google Maps / Get Directions →
           </a>
         </p>
@@ -230,24 +231,24 @@ export default function MechanicNearMe() {
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
           <h2 style={{ fontSize: "24px", marginBottom: "16px" }}>More From Your Mechanic Near Crown Point</h2>
           <ul style={{ lineHeight: 2, paddingLeft: "20px" }}>
-            <li><Link href="/auto-repair-crown-point-in" style={{ color: "#e63946" }}>Auto Repair Crown Point, IN</Link></li>
-            <li><Link href="/auto-repair-st-john-in" style={{ color: "#e63946" }}>Auto Repair St. John, IN</Link></li>
-            <li><Link href="/auto-repair-schererville-in" style={{ color: "#e63946" }}>Auto Repair Schererville, IN</Link></li>
-            <li><Link href="/auto-repair-merrillville-in" style={{ color: "#e63946" }}>Auto Repair Merrillville, IN</Link></li>
-            <li><Link href="/auto-repair-cedar-lake-in" style={{ color: "#e63946" }}>Auto Repair Cedar Lake, IN</Link></li>
-            <li><Link href="/services/extended-warranty-repair" style={{ color: "#e63946" }}>Extended Warranty Repair Crown Point, IN</Link></li>
-            <li><Link href="/services/check-engine-light" style={{ color: "#e63946" }}>Check Engine Light Diagnostics Crown Point, IN</Link></li>
-            <li><Link href="/car-wont-start-crown-point-in" style={{ color: "#e63946" }}>Car Won&apos;t Start in Crown Point</Link></li>
+            <li><Link href="/auto-repair-crown-point-in" style={{ color: "#c92f3b" }}>Auto Repair Crown Point, IN</Link></li>
+            <li><Link href="/auto-repair-st-john-in" style={{ color: "#c92f3b" }}>Auto Repair St. John, IN</Link></li>
+            <li><Link href="/auto-repair-schererville-in" style={{ color: "#c92f3b" }}>Auto Repair Schererville, IN</Link></li>
+            <li><Link href="/auto-repair-merrillville-in" style={{ color: "#c92f3b" }}>Auto Repair Merrillville, IN</Link></li>
+            <li><Link href="/auto-repair-cedar-lake-in" style={{ color: "#c92f3b" }}>Auto Repair Cedar Lake, IN</Link></li>
+            <li><Link href="/services/extended-warranty-repair" style={{ color: "#c92f3b" }}>Extended Warranty Repair Crown Point, IN</Link></li>
+            <li><Link href="/services/check-engine-light" style={{ color: "#c92f3b" }}>Check Engine Light Diagnostics Crown Point, IN</Link></li>
+            <li><Link href="/car-wont-start-crown-point-in" style={{ color: "#c92f3b" }}>Car Won&apos;t Start in Crown Point</Link></li>
           </ul>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Your Mechanic Near Crown Point — Call Now</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>{RATING} Stars · Diagnostic-First · Extended Warranty Accepted · {SAME_DAY_COPY}</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>{RATING} Stars · Diagnostic-First · Extended Warranty Accepted · {SAME_DAY_COPY}</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>

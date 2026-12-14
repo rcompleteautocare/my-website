@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import Link from 'next/link'
 import ServiceSchema from '../components/ServiceSchema'
 import FaqAccordion from '../components/FaqAccordion'
@@ -27,7 +28,7 @@ export const metadata = {
     description: "Car won't start in Crown Point, IN? Systematic diagnostics — no guessing, no parts-swapping. Same-day service, extended warranty accepted. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 const FAQS = [

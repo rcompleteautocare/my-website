@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import type { Metadata } from "next";
 import FaqAccordion from "../components/FaqAccordion";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Pay-over-time auto repair financing in Crown Point, IN — Affirm, Klarna, and Sunbit. Options appear on your estimate; quick application, subject to approval.",
   alternates: { canonical: "https://www.rcompleteautocare.com/financing" },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
   openGraph: {
     title: "Auto Repair Financing Crown Point, IN | R Complete Auto Care",
     description:
@@ -81,7 +82,7 @@ export default function Financing() {
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "12px" }}>
           Crown Point, Indiana
         </p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           Auto Repair Financing in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
@@ -90,15 +91,15 @@ export default function Financing() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "620px", margin: "0 auto 32px" }}>
           Most of our customers don&apos;t know pay-over-time options are built right into their estimate. Here&apos;s how it works.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
         📍 Serving Crown Point · St. John · Schererville · Merrillville · Cedar Lake, Indiana
       </section>
 
@@ -113,9 +114,9 @@ export default function Financing() {
           It matters most for the repairs nobody plans for — the ones that arrive on their own schedule:
         </p>
         <ul style={{ lineHeight: 2, color: "#444", paddingLeft: "20px", marginBottom: "16px" }}>
-          <li><Link href="/services/transmission-repair" style={{ color: "#e63946", fontWeight: 600 }}>Transmission repair</Link> — a repair that can grow quickly if it waits</li>
-          <li><Link href="/services/engine-repair" style={{ color: "#e63946", fontWeight: 600 }}>Engine repair</Link> — from a leak or misfire to a larger job</li>
-          <li><Link href="/services/ac-heating-repair" style={{ color: "#e63946", fontWeight: 600 }}>A/C and heating repair</Link> — no cold air in an Indiana summer</li>
+          <li><Link href="/services/transmission-repair" style={{ color: "#c92f3b", fontWeight: 600 }}>Transmission repair</Link> — a repair that can grow quickly if it waits</li>
+          <li><Link href="/services/engine-repair" style={{ color: "#c92f3b", fontWeight: 600 }}>Engine repair</Link> — from a leak or misfire to a larger job</li>
+          <li><Link href="/services/ac-heating-repair" style={{ color: "#c92f3b", fontWeight: 600 }}>A/C and heating repair</Link> — no cold air in an Indiana summer</li>
           <li>Any diagnosis that turns into a larger-than-expected repair</li>
         </ul>
         <p style={{ lineHeight: 1.8, color: "#444" }}>
@@ -125,7 +126,7 @@ export default function Financing() {
         <h2 style={{ fontSize: "28px", marginBottom: "24px", marginTop: "40px" }}>How it works — three simple steps</h2>
         {STEPS.map((step) => (
           <div key={step.n} style={{ display: "flex", gap: "16px", marginBottom: "24px", alignItems: "flex-start" }}>
-            <div style={{ background: "#e63946", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{step.n}</div>
+            <div style={{ background: "#c92f3b", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{step.n}</div>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "6px", fontSize: "17px" }}>{step.title}</div>
               <div style={{ color: "#555", lineHeight: 1.7 }}>{step.body}</div>
@@ -155,17 +156,17 @@ export default function Financing() {
       </section>
 
       <section style={{ padding: "40px 24px", maxWidth: "800px", margin: "0 auto" }}>
-        <p style={{ fontSize: "13px", color: "#777", lineHeight: 1.7, borderTop: "1px solid #e0e0e0", paddingTop: "20px" }}>
+        <p style={{ fontSize: "13px", color: "#666", lineHeight: 1.7, borderTop: "1px solid #e0e0e0", paddingTop: "20px" }}>
           Financing is provided by third-party lenders (Affirm, Klarna, and Sunbit) and is subject to credit approval. Rates and terms are shown by the lender at the time of application. R Complete Auto Care does not provide financing directly and does not determine approval, rates, or terms.
         </p>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Have a repair that shouldn&apos;t wait?</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>Call us or book — and ask about pay-over-time options when you get your estimate.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>Call us or book — and ask about pay-over-time options when you get your estimate.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
         <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+          <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
             📞 Call (219) 262-2711
           </a>
           <BookButton style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.6)", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>

@@ -1,4 +1,5 @@
 "use client";
+import { productionBuild } from "@/lib/deployment";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
@@ -22,6 +23,8 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Let the bundler also remove the fixed production form URL from preview code.
+    if (process.env.RC_LIVE_BUILD !== "1") return;
     if (submissionPending.current) return;
     // Belt and braces on top of the native `required` attributes: a
     // whitespace-only value passes browser validation but is useless to us.
@@ -62,19 +65,19 @@ export default function Contact() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>Crown Point, Indiana</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "16px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "16px" }}>
           Contact R Complete Auto Care in Crown Point, IN
         </h1>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Call us, email us, or fill out the form below. We&apos;re here Monday through Saturday and happy to help.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
@@ -105,7 +108,7 @@ export default function Contact() {
               <div key={item.label} style={{ background: "#f9f9f9", borderRadius: "8px", padding: "20px", marginBottom: "16px" }}>
                 <div style={{ fontSize: "28px", marginBottom: "8px" }}>{item.icon}</div>
                 <div style={{ fontWeight: "bold", fontSize: "16px", marginBottom: "4px" }}>{item.label}</div>
-                <a href={item.href} style={{ color: "#e63946", fontSize: "15px", textDecoration: "none" }}>{item.value}</a>
+                <a href={item.href} style={{ color: "#c92f3b", fontSize: "15px", textDecoration: "none" }}>{item.value}</a>
               </div>
             ))}
             <div style={{ background: "#f9f9f9", borderRadius: "8px", padding: "20px" }}>
@@ -126,7 +129,7 @@ export default function Contact() {
               <div role="status" style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: "8px", padding: "32px", textAlign: "center" }}>
                 <div style={{ fontSize: "48px", marginBottom: "16px" }}>✅</div>
                 <div style={{ fontWeight: "bold", fontSize: "20px", marginBottom: "8px" }}>Request Received!</div>
-                <p style={{ color: "#555" }}>We&apos;ll call you back shortly to confirm your appointment. If you need immediate assistance, call us at <a href="tel:2192622711" style={{ color: "#e63946" }}>(219) 262-2711</a>.</p>
+                <p style={{ color: "#555" }}>We&apos;ll call you back shortly to confirm your appointment. If you need immediate assistance, call us at <a href="tel:2192622711" style={{ color: "#c92f3b" }}>(219) 262-2711</a>.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -184,19 +187,19 @@ export default function Contact() {
                     {!form.name.trim() || !form.phone.trim()
                       ? "Please enter your name and phone number, then try again."
                       : "Something went wrong on our end. Please try again,"}{" "}
-                    or call us at <a href="tel:2192622711" style={{ color: "#e63946", fontWeight: "bold" }}>(219) 262-2711</a>.
+                    or call us at <a href="tel:2192622711" style={{ color: "#c92f3b", fontWeight: "bold" }}>(219) 262-2711</a>.
                   </div>
                 )}
                 <button
                   type="submit"
-                  disabled={sending}
+                  disabled={!productionBuild || sending}
                   aria-busy={sending}
-                  style={{ background: "#e63946", color: "#fff", padding: "14px", borderRadius: "6px", fontWeight: "bold", fontSize: "16px", border: "none", cursor: sending ? "not-allowed" : "pointer", opacity: sending ? 0.7 : 1 }}
+                  style={{ background: "#c92f3b", color: "#fff", padding: "14px", borderRadius: "6px", fontWeight: "bold", fontSize: "16px", border: "none", cursor: sending ? "not-allowed" : "pointer", opacity: sending ? 0.7 : 1 }}
                 >
-                  {sending ? "Sending…" : "📅 Request Service Appointment"}
+                  {!productionBuild ? "Preview only — submission disabled" : sending ? "Sending…" : "📅 Request Service Appointment"}
                 </button>
-                <p style={{ fontSize: "12px", color: "#888", textAlign: "center", margin: 0 }}>
-                  We&apos;ll call you back to confirm. For same-day service call <a href="tel:2192622711" style={{ color: "#e63946" }}>(219) 262-2711</a>.
+                <p style={{ fontSize: "12px", color: "#666", textAlign: "center", margin: 0 }}>
+                  We&apos;ll call you back to confirm. For same-day service call <a href="tel:2192622711" style={{ color: "#c92f3b", textDecoration: "underline" }}>(219) 262-2711</a>.
                 </p>
               </form>
             )}

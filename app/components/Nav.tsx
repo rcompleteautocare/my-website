@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RATING } from "@/lib/rating";
@@ -26,6 +26,22 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      // Dismiss hover too, without moving focus from an unrelated control.
+      const activeMenu = document.activeElement?.closest("#desktop-services-menu, #mobile-services-menu");
+      if (activeMenu) {
+        event.preventDefault();
+        document.querySelector<HTMLButtonElement>('button[aria-controls="' + activeMenu.id + '"]')?.focus();
+      }
+      setServicesOpen(false);
+    }
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, [servicesOpen]);
 
   return (
     <>
@@ -94,7 +110,7 @@ export default function Nav() {
           <Link href="/about" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>About</Link>
           <Link href="/contact" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>Contact</Link>
           <a href="tel:2192622711" style={{ color: "#1a1a1a", textDecoration: "none", fontWeight: "bold", fontSize: "14px" }}>(219) 262-2711</a>
-          <BookButton style={{ background: "#e63946", color: "#fff", padding: "12px 20px", borderRadius: "6px", border: "none", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}>Schedule Service Online</BookButton>
+          <BookButton style={{ background: "#c92f3b", color: "#fff", padding: "12px 20px", borderRadius: "6px", border: "none", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}>Schedule Service Online</BookButton>
         </nav>
 
         {/* Mobile hamburger */}
@@ -142,7 +158,7 @@ export default function Nav() {
               <BookButton style={{ width: "100%", background: "#1a1a1a", color: "#fff", padding: "14px", borderRadius: "6px", border: "none", fontWeight: "bold", textAlign: "center", fontSize: "16px", cursor: "pointer" }}>
                 📅 Book Your Appointment
               </BookButton>
-              <a href="tel:2192622711" style={{ display: "block", background: "#e63946", color: "#fff", padding: "14px", borderRadius: "6px", textDecoration: "none", fontWeight: "bold", textAlign: "center", fontSize: "16px" }}>
+              <a href="tel:2192622711" style={{ display: "block", background: "#c92f3b", color: "#fff", padding: "14px", borderRadius: "6px", textDecoration: "none", fontWeight: "bold", textAlign: "center", fontSize: "16px" }}>
                 📞 Call (219) 262-2711
               </a>
             </div>
