@@ -26,7 +26,35 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), usb=(), geolocation=(self)" },
 ];
 
+// A production optimization build alone never grants permission to run integrations.
+const liveBuild = process.env.VERCEL_ENV === "production"
+  && (process.env.VERCEL_TARGET_ENV ?? "production") === "production";
+
+if (!liveBuild) {
+  securityHeaders.push(
+    { key: "X-Robots-Tag", value: "noindex, nofollow" },
+    // Also block native form submission before hydration and third-party embeds.
+    { key: "Content-Security-Policy", value: [
+      "default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:", "font-src 'self' data:", "connect-src 'self'",
+      "frame-src 'none'", "object-src 'none'", "form-action 'none'", "base-uri 'self'",
+    ].join("; ") },
+  );
+}
+
 const nextConfig: NextConfig = {
+  env: {
+    RC_LIVE_BUILD: liveBuild ? "1" : "0",
+    // Turbopack may retain inactive branches. Never embed shared public settings there.
+    ...(!liveBuild && {
+      NEXT_PUBLIC_ADS_CONTACT_CONVERSION_LABEL: "",
+      NEXT_PUBLIC_ADS_PHONE_CONVERSION_LABEL: "",
+      NEXT_PUBLIC_ADS_TAG_ID: "",
+      NEXT_PUBLIC_FORMSPREE_FORM_ID: "",
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "",
+      NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: "",
+    }),
+  },
   // Do not advertise the framework in an X-Powered-By header.
   poweredByHeader: false,
   images: {

@@ -1,3 +1,4 @@
+import { liveServer, skipPreview } from "@/lib/production-server";
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 
@@ -11,6 +12,7 @@ function validSecret(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!liveServer()) return skipPreview();
   if (!validSecret(request)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   let submission: Record<string, unknown>
   try {

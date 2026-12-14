@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import Link from 'next/link'
 import ServiceSchema from '../components/ServiceSchema'
 import FaqAccordion from '../components/FaqAccordion'
@@ -26,7 +27,7 @@ export const metadata = {
     description: "Car overheating in Crown Point, IN? Pull over and call us. Same-day diagnostics — we find the root cause before recommending repairs. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 const FAQS = [

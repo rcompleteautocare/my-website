@@ -116,7 +116,7 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ gu
       <div style={{ background: "#f9f9f9", borderLeft: "4px solid #e63946", borderRadius: 6, padding: 24, marginTop: 40 }}>
         <h2 style={{ fontSize: 22, margin: "0 0 10px" }}>Have this checked in Crown Point</h2>
         <p style={{ ...p, marginBottom: 12 }}>
-          R Complete Auto Care is a diagnostic-first shop at 1305 E Summit St, Crown Point, IN 46307. Call <a href="tel:2192622711" style={{ color: "#e63946", fontWeight: 700 }}>(219) 262-2711</a> or <Link href="/book" style={{ color: "#e63946", fontWeight: 700 }}>book an appointment</Link>.
+          R Complete Auto Care is a diagnostic-first shop at 1305 E Summit St, Crown Point, IN 46307. Call <a href="tel:2192622711" style={{ color: "#c92f3b", fontWeight: 700 }}>(219) 262-2711</a> or <Link href="/book" style={{ color: "#c92f3b", fontWeight: 700 }}>book an appointment</Link>.
         </p>
         <p style={{ margin: 0, lineHeight: 1.8 }}>
           <Link href={g.service}>{g.serviceLabel}</Link> · <Link href="/inspection-checklist">Our inspection process</Link> · <Link href="/repair-guides">All repair guides</Link> · <Link href="/contact">Contact us</Link>

@@ -36,7 +36,7 @@ export default function ShopAddressCard() {
         </div>
         1305 E Summit St<br />
         Crown Point, IN 46307<br />
-        <a href="tel:2192622711" style={{ color: "#e63946", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ color: "#c92f3b", fontWeight: "bold", textDecoration: "none" }}>
           (219) 262-2711
         </a>
       </div>
@@ -55,7 +55,7 @@ export default function ShopAddressCard() {
         target="_blank"
         rel="noopener noreferrer"
         style={{
-          background: "#e63946",
+          background: "#c92f3b",
           color: "#fff",
           padding: "14px 24px",
           borderRadius: "6px",

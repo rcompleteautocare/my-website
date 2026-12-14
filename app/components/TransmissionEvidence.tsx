@@ -33,7 +33,7 @@ const OPTIONS = [
   },
 ] as const;
 
-const label = { fontSize: "12px", fontWeight: "bold", letterSpacing: "0.06em", textTransform: "uppercase", color: "#e63946", margin: "14px 0 4px" } as const;
+const label = { fontSize: "12px", fontWeight: "bold", letterSpacing: "0.06em", textTransform: "uppercase", color: "#c92f3b", margin: "14px 0 4px" } as const;
 const body = { fontSize: "14px", color: "#555", lineHeight: 1.7, margin: 0 } as const;
 
 export function RepairRebuildReplace() {

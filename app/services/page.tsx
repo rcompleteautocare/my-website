@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import { MAKE_DIRECTORY } from "@/lib/make-pages";
 import { SERVICE_AREAS } from "@/lib/business";
@@ -21,7 +22,7 @@ export const metadata = {
     description: "Full list of auto repair services at R Complete Auto Care in Crown Point, IN.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 };
 
 const services = [
@@ -80,7 +81,7 @@ export default function ServicesIndex() {
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "12px" }}>
           Crown Point, Indiana
         </p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           Auto Repair Services in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
@@ -89,15 +90,15 @@ export default function ServicesIndex() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Every repair starts with a proper diagnostic. We find the real problem, give you a clear estimate, and fix it right the first time.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, Indiana
       </section>
 
@@ -141,10 +142,10 @@ export default function ServicesIndex() {
         </div>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Not Sure Which Service You Need?</h2>
-        <p style={{ marginBottom: "24px", opacity: 0.9 }}>Call us with the symptom. We&apos;ll start with a diagnostic and tell you exactly what your vehicle needs.</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <p style={{ marginBottom: "24px", color: "inherit" }}>Call us with the symptom. We&apos;ll start with a diagnostic and tell you exactly what your vehicle needs.</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

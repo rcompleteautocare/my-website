@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Honda Repair Crown Point, IN | R Complete Auto Care",
   description: "Honda diagnostics, maintenance, and repair in Crown Point, IN. Explore model-specific service, engine, transmission, A/C, brake, and timing-belt guidance.",
   alternates: { canonical: url },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
   openGraph: { title: "Honda Repair in Crown Point, IN", description: "Diagnostic-first Honda service for Crown Point and nearby Northwest Indiana communities.", url, siteName: "R Complete Auto Care", type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: "Honda Repair in Crown Point, IN", description: "Diagnostic-first Honda service at R Complete Auto Care.", images: ["/og.png"] },
 };
