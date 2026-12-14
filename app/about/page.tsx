@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import Image from "next/image";
 import { RATING } from "@/lib/rating";
@@ -25,7 +26,7 @@ export const metadata = {
     description: `R Complete Auto Care in Crown Point, IN — diagnostic-first auto repair. ${EXPERIENCE_CLAIM}. ASE certified since 1993. (219) 262-2711.`,
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 };
 
 export default function About() {
@@ -36,21 +37,21 @@ export default function About() {
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "12px" }}>
           Crown Point, Indiana
         </p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "16px", lineHeight: 1.2 }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "16px", lineHeight: 1.2 }}>
           About R Complete Auto Care
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "620px", margin: "0 auto 32px" }}>
           Crown Point&apos;s diagnostic-first auto repair shop — located at 1305 E Summit St, Crown Point, IN 46307. {EXPERIENCE_CLAIM}. Honest communication and repairs done right.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, Indiana
       </section>
 
@@ -72,43 +73,43 @@ export default function About() {
           <h2 style={{ fontSize: "24px", marginBottom: "20px" }}>Our Credentials &amp; Experience</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "20px" }}>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>ASE Certified Technicians</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>ASE Certified Technicians</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>Dave (ASE certified since 1993, 35+ years experience) &amp; Dave R (15 years experience) — both certified by the National Institute for Automotive Service Excellence</div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>BBB Accredited</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>BBB Accredited</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>
                 <a href="https://www.bbb.org/us/in/crown-point/profile/auto-repair/r-complete-auto-care-0352-90173711" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a" }}>Better Business Bureau member</a> — Crown Point, Indiana
               </div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>Chamber of Commerce</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Chamber of Commerce</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>
                 <a href="https://www.chamberofcommerce.com/business-directory/indiana/crown-point/auto-repair-shop/2034231063-r-complete-auto-care" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a" }}>Crown Point Chamber of Commerce member</a>
               </div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>Technician Experience</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Technician Experience</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>{EXPERIENCE_CLAIM} — diagnostic-first auto repair since day one</div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>Customer Rating</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Customer Rating</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>
-                <a href="https://www.google.com/maps/place/R+Complete+Auto+Care/@41.4270614,-87.3410824,17z" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a" }}>{RATING} stars on Google</a> — built on honest work and real results
+                <a href="https://www.google.com/maps/place/R+Complete+Auto+Care/@41.4270614,-87.3410824,17z" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a", textDecoration: "underline" }}>{RATING} stars on Google</a> — built on honest work and real results
               </div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>Extended Warranty Approved</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Extended Warranty Approved</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>Licensed repair facility — accepted by CarShield, Endurance, CARS Protection Plus, AmTrust, and all major extended warranty providers</div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>Yelp &amp; Facebook</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Yelp &amp; Facebook</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>
                 <a href="https://www.yelp.com/biz/r-complete-auto-care-crown-point" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a" }}>Find us on Yelp</a> · <a href="https://www.facebook.com/RCompleteAutoCare/" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a" }}>Facebook</a>
               </div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", color: "#e63946", marginBottom: "6px" }}>Service Area</div>
+              <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Service Area</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>Crown Point, St. John, Schererville, Merrillville, Cedar Lake — all of Lake County, IN</div>
             </div>
           </div>
@@ -156,15 +157,15 @@ export default function About() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "24px" }}>
             <div>
-              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#e63946" }}>📍 Address</div>
+              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>📍 Address</div>
               <div style={{ lineHeight: 1.8, color: "#444" }}>1305 E Summit St<br />Crown Point, IN 46307</div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#e63946" }}>🕐 Hours</div>
+              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>🕐 Hours</div>
               <div style={{ lineHeight: 1.8, color: "#444" }}>Mon–Fri: 8:00 AM – 6:00 PM<br />Saturday: 8:00 AM – 2:00 PM<br />Sunday: Closed</div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#e63946" }}>📞 Phone</div>
+              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>📞 Phone</div>
               <div style={{ lineHeight: 1.8 }}>
                 <a href="tel:2192622711" style={{ color: "#1a1a1a", fontWeight: "bold" }}>(219) 262-2711</a><br />
                 <a href={`mailto:${OWNER_EMAIL}`} style={{ color: "#666", fontSize: "13px" }}>{OWNER_EMAIL}</a>
@@ -194,11 +195,11 @@ export default function About() {
         </div>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Ready to Experience the Difference?</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>Honest diagnostics. Expert repairs. Crown Point, IN.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>Honest diagnostics. Expert repairs. Crown Point, IN.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

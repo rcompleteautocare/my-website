@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import FaqSchema from "@/app/components/FaqSchema";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
@@ -26,7 +27,7 @@ export const metadata = {
     description: "Auto repair near Schererville, IN — R Complete Auto Care in Crown Point. Honest diagnostics, expert repairs, extended warranty accepted. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 };
 
 // Single source for this page's FAQ: rendered in the FAQ section below and
@@ -48,24 +49,24 @@ export default function Schererville() {
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "12px" }}>
           Serving Schererville, Indiana
         </p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "16px", lineHeight: 1.2 }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "16px", lineHeight: 1.2 }}>
           Auto Repair Near Schererville, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Schererville drivers trust R Complete Auto Care in Crown Point for honest diagnostics, expert repairs, and extended warranty work. Just minutes away.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
         </BookButton>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · About 15 minutes from Schererville · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
         ✓ Diagnostic-First &nbsp;|&nbsp; ✓ Foreign & Domestic &nbsp;|&nbsp; ✓ Extended Warranty Accepted &nbsp;|&nbsp; ✓ {EXPERIENCE_SHORT}
       </section>
 
@@ -111,15 +112,15 @@ export default function Schererville() {
           <h2 style={{ fontSize: "24px", marginBottom: "20px" }}>Find Us From Schererville</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "24px" }}>
             <div>
-              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#e63946" }}>📍 Address</div>
+              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>📍 Address</div>
               <div style={{ lineHeight: 1.8, color: "#444" }}>1305 E Summit St<br />Crown Point, IN 46307<br /><span style={{ fontSize: "13px", color: "#666" }}>~15 min from Schererville</span></div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#e63946" }}>🕐 Hours</div>
+              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>🕐 Hours</div>
               <div style={{ lineHeight: 1.8, color: "#444" }}>Mon–Fri: 8:00 AM – 6:00 PM<br />Saturday: 8:00 AM – 2:00 PM<br />Sunday: Closed</div>
             </div>
             <div>
-              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#e63946" }}>📞 Phone</div>
+              <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>📞 Phone</div>
               <div><a href="tel:2192622711" style={{ color: "#1a1a1a", fontWeight: "bold", fontSize: "18px" }}>(219) 262-2711</a></div>
             </div>
           </div>
@@ -134,11 +135,11 @@ export default function Schererville() {
         ))}
       </section>
 
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Schererville Drivers — Call Us Today!</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>Just 15 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>Just 15 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>

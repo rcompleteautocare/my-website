@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 import CityPage, { type CityPageData } from "@/app/components/CityPage";
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 };
 
 const DATA: CityPageData = {

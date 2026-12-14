@@ -1,3 +1,4 @@
+import { liveServer, skipPreview } from "@/lib/production-server";
 import { auth } from "@/auth";
 import { getPrisma } from "@/lib/prisma";
 
@@ -16,6 +17,7 @@ const PER_TYPE = 5;
 const contains = (value: string) => ({ contains: value, mode: "insensitive" as const });
 
 export async function GET(request: Request) {
+  if (!liveServer()) return skipPreview();
   const session = await auth();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
 

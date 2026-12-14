@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Transmission Repair Crown Point, IN | R Complete Auto Care',
   description: 'Transmission slipping in Crown Point? Get a real diagnosis before spending thousands. We have saved customers from unnecessary rebuilds. Call (219) 262-2711.',
@@ -18,7 +19,7 @@ export const metadata = {
     description: "Transmission slipping in Crown Point? Get a real diagnosis before spending thousands. We have saved customers from unnecessary rebuilds. Call (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 import RelatedServices from "@/app/components/RelatedServices";
@@ -47,7 +48,7 @@ export default function TransmissionRepair() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>CROWN POINT, INDIANA</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Transmission Repair in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Transmission repair scope depends entirely on the actual problem — a solenoid or sensor fix is a far smaller repair than the full rebuild it becomes later. We diagnose first so you don&apos;t authorize a rebuild you don&apos;t need. Transmission repairs are among the most commonly covered items on extended warranty plans.
@@ -55,7 +56,7 @@ export default function TransmissionRepair() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Transmission problems are serious — but the wrong diagnosis makes them even worse. We find the real cause before recommending a rebuild or replacement.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
@@ -70,7 +71,7 @@ export default function TransmissionRepair() {
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
@@ -106,7 +107,7 @@ export default function TransmissionRepair() {
       {/* CTA 2 */}
       <section style={{ background: "#f5f5f5", padding: "40px 24px", textAlign: "center" }}>
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "12px" }}>Get a real diagnosis before spending thousands.</p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           Call (219) 262-2711 →
         </a>
       </section>
@@ -148,7 +149,7 @@ export default function TransmissionRepair() {
             { step: "5", title: "Repair & Verification", desc: "After the repair, we road test the vehicle through the complete drive cycle to confirm the problem is fully resolved. We re-scan all modules before returning the vehicle to you." },
           ].map(item => (
             <div key={item.step} style={{ display: "flex", gap: "16px", marginBottom: "28px", alignItems: "flex-start" }}>
-              <div style={{ background: "#e63946", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{item.step}</div>
+              <div style={{ background: "#c92f3b", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{item.step}</div>
               <div>
                 <div style={{ fontWeight: "bold", marginBottom: "6px", fontSize: "17px" }}>{item.title}</div>
                 <div style={{ color: "#555", lineHeight: 1.7 }}>{item.desc}</div>
@@ -175,7 +176,7 @@ export default function TransmissionRepair() {
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "24px" }}>
           Call us with your warranty information before you bring the vehicle in. We&apos;ll verify your coverage, communicate directly with your warranty company, and handle all the paperwork. We&apos;ve helped dozens of Crown Point drivers get major transmission repairs covered — don&apos;t assume you&apos;re not covered without checking first.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           📞 Verify Your Coverage — Call (219) 262-2711
         </a>
       </section>
@@ -185,11 +186,11 @@ export default function TransmissionRepair() {
       <ServiceFaqHub slug="transmission-repair" faqs={FAQS} />
 
       {/* Final CTA */}
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Transmission Problems in Crown Point? Call Us Today.</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>Diagnose before you spend. Honest answers. No pressure.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>Diagnose before you spend. Honest answers. No pressure.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

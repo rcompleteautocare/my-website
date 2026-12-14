@@ -1,58 +1,53 @@
 "use client";
+import { productionBuild } from "@/lib/deployment";
+import { submitIntake } from "@/lib/submit-intake";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import NeighborhoodMap from "../components/NeighborhoodMap";
 import { SERVICE_AREAS, OWNER_EMAIL, SERVICE_TYPES } from "@/lib/business";
 
+const contactAction = process.env.RC_LIVE_BUILD === "1" ? "https://formspree.io/f/xykbqraj" : undefined;
+
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "invalid" | "rejected" | "unknown">("idle");
   const submitted = status === "success";
   const sending = status === "sending";
   // Double-submit guard. A ref flips synchronously, so a second submit fired
   // before React re-renders with the "sending" state is still ignored.
   const submissionPending = useRef(false);
-  const [form, setForm] = useState({
-    name: "", phone: "", email: "", vehicle: "", service: "", message: ""
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (submissionPending.current) return;
-    // Belt and braces on top of the native `required` attributes: a
-    // whitespace-only value passes browser validation but is useless to us.
-    if (!form.name.trim() || !form.phone.trim()) {
-      setStatus("error");
+    if (!contactAction || submissionPending.current) return;
+    // Autofill can change the rendered controls without firing React change events.
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    if (!name || !phone) {
+      setStatus("invalid");
       return;
     }
     submissionPending.current = true;
     setStatus("sending");
+    const result = await submitIntake(contactAction, JSON.stringify({
+      name, phone, email: data.get("email"), vehicle: data.get("vehicle"),
+      service: data.get("service"), message: data.get("message"),
+    }));
+    if (result !== "accepted") {
+      submissionPending.current = result === "unknown";
+      setStatus(result);
+      return;
+    }
+    setStatus("success");
     try {
-      const res = await fetch("https://formspree.io/f/xykbqraj", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(form),
-      });
-      // fetch() only rejects on network failure; a 4xx/5xx from Formspree
-      // resolves normally, so success must be decided by res.ok.
-      if (!res.ok) {
-        setStatus("error");
-        return;
-      }
-      setStatus("success");
       // Track only requests Formspree actually accepted.
       trackEvent("generate_lead", { method: "contact_form" });
       const tagId = process.env.NEXT_PUBLIC_ADS_TAG_ID;
       const label = process.env.NEXT_PUBLIC_ADS_CONTACT_CONVERSION_LABEL;
       if (tagId && label) trackEvent("conversion", { send_to: `${tagId}/${label}` });
     } catch {
-      setStatus("error");
-    } finally {
-      submissionPending.current = false;
+      // Optional tracking cannot undo an accepted request.
     }
   };
 
@@ -62,19 +57,19 @@ export default function Contact() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>Crown Point, Indiana</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "16px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "16px" }}>
           Contact R Complete Auto Care in Crown Point, IN
         </h1>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Call us, email us, or fill out the form below. We&apos;re here Monday through Saturday and happy to help.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
@@ -105,7 +100,7 @@ export default function Contact() {
               <div key={item.label} style={{ background: "#f9f9f9", borderRadius: "8px", padding: "20px", marginBottom: "16px" }}>
                 <div style={{ fontSize: "28px", marginBottom: "8px" }}>{item.icon}</div>
                 <div style={{ fontWeight: "bold", fontSize: "16px", marginBottom: "4px" }}>{item.label}</div>
-                <a href={item.href} style={{ color: "#e63946", fontSize: "15px", textDecoration: "none" }}>{item.value}</a>
+                <a href={item.href} style={{ color: "#c92f3b", fontSize: "15px", textDecoration: "none" }}>{item.value}</a>
               </div>
             ))}
             <div style={{ background: "#f9f9f9", borderRadius: "8px", padding: "20px" }}>
@@ -126,10 +121,10 @@ export default function Contact() {
               <div role="status" style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: "8px", padding: "32px", textAlign: "center" }}>
                 <div style={{ fontSize: "48px", marginBottom: "16px" }}>✅</div>
                 <div style={{ fontWeight: "bold", fontSize: "20px", marginBottom: "8px" }}>Request Received!</div>
-                <p style={{ color: "#555" }}>We&apos;ll call you back shortly to confirm your appointment. If you need immediate assistance, call us at <a href="tel:2192622711" style={{ color: "#e63946" }}>(219) 262-2711</a>.</p>
+                <p style={{ color: "#555" }}>We&apos;ll call you back shortly to confirm your appointment. If you need immediate assistance, call us at <a href="tel:2192622711" style={{ color: "#c92f3b" }}>(219) 262-2711</a>.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <form method="post" action={contactAction} onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 {[
                   { name: "name", label: "Your Name *", type: "text", placeholder: "John Smith", required: true, autoComplete: "name" },
                   { name: "phone", label: "Phone Number *", type: "tel", placeholder: "(219) 555-0000", required: true, autoComplete: "tel" },
@@ -146,8 +141,6 @@ export default function Contact() {
                       aria-required={field.required}
                       autoComplete={field.autoComplete}
                       placeholder={field.placeholder}
-                      value={form[field.name as keyof typeof form]}
-                      onChange={handleChange}
                       style={{ width: "100%", padding: "10px 14px", border: "1px solid #ddd", borderRadius: "6px", fontSize: "15px", boxSizing: "border-box" }}
                     />
                   </div>
@@ -157,8 +150,6 @@ export default function Contact() {
                   <select
                     id="contact-service"
                     name="service"
-                    value={form.service}
-                    onChange={handleChange}
                     style={{ width: "100%", padding: "10px 14px", border: "1px solid #ddd", borderRadius: "6px", fontSize: "15px", boxSizing: "border-box" }}
                   >
                     <option value="">Select a service...</option>
@@ -172,31 +163,30 @@ export default function Contact() {
                     id="contact-message"
                     name="message"
                     placeholder="Tell us what your vehicle is doing..."
-                    value={form.message}
-                    onChange={handleChange}
                     rows={4}
                     style={{ width: "100%", padding: "10px 14px", border: "1px solid #ddd", borderRadius: "6px", fontSize: "15px", boxSizing: "border-box", resize: "vertical" }}
                   />
                 </div>
-                {status === "error" && (
+                {(status === "invalid" || status === "rejected" || status === "unknown") && (
                   <div role="alert" style={{ background: "#fef2f2", border: "1px solid #e63946", borderRadius: "8px", padding: "16px", color: "#1a1a1a", fontSize: "14px", lineHeight: 1.6 }}>
-                    <strong>Your request was not sent.</strong>{" "}
-                    {!form.name.trim() || !form.phone.trim()
+                    {status === "unknown"
+                    ? "We could not confirm delivery. Please check with the shop before sending again."
+                    : status === "invalid"
                       ? "Please enter your name and phone number, then try again."
-                      : "Something went wrong on our end. Please try again,"}{" "}
-                    or call us at <a href="tel:2192622711" style={{ color: "#e63946", fontWeight: "bold" }}>(219) 262-2711</a>.
+                      : "Your request was not accepted. Check the details or try later."}{" "}
+                  Call <a href="tel:2192622711" style={{ color: "#c92f3b", fontWeight: "bold" }}>(219) 262-2711</a>.
                   </div>
                 )}
                 <button
                   type="submit"
-                  disabled={sending}
+                  disabled={!productionBuild || sending || status === "unknown"}
                   aria-busy={sending}
-                  style={{ background: "#e63946", color: "#fff", padding: "14px", borderRadius: "6px", fontWeight: "bold", fontSize: "16px", border: "none", cursor: sending ? "not-allowed" : "pointer", opacity: sending ? 0.7 : 1 }}
+                  style={{ background: "#c92f3b", color: "#fff", padding: "14px", borderRadius: "6px", fontWeight: "bold", fontSize: "16px", border: "none", cursor: sending ? "not-allowed" : "pointer", opacity: sending ? 0.7 : 1 }}
                 >
-                  {sending ? "Sending…" : "📅 Request Service Appointment"}
+                  {!productionBuild ? "Preview only — submission disabled" : sending ? "Sending…" : "📅 Request Service Appointment"}
                 </button>
-                <p style={{ fontSize: "12px", color: "#888", textAlign: "center", margin: 0 }}>
-                  We&apos;ll call you back to confirm. For same-day service call <a href="tel:2192622711" style={{ color: "#e63946" }}>(219) 262-2711</a>.
+                <p style={{ fontSize: "12px", color: "#666", textAlign: "center", margin: 0 }}>
+                  We&apos;ll call you back to confirm. For same-day service call <a href="tel:2192622711" style={{ color: "#c92f3b", textDecoration: "underline" }}>(219) 262-2711</a>.
                 </p>
               </form>
             )}

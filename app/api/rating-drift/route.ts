@@ -1,3 +1,4 @@
+import { liveServer, skipPreview } from "@/lib/production-server";
 import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import { PLACE_ID } from "@/lib/place";
 import { safeEqual } from "@/lib/safe-equal";
@@ -82,8 +83,7 @@ function notifyCheckFailed(error: string, message: string, detail?: string) {
 }
 
 export async function GET(req: Request) {
-  // No webhook alert for this one: it runs before authentication, so alerting
-  // here would let any anonymous request trigger webhook POSTs.
+  if (!liveServer()) return skipPreview();
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     console.error("rating-drift: missing CRON_SECRET env var");

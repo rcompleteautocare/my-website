@@ -1,5 +1,6 @@
 "use server";
 
+import { liveServer } from "@/lib/production-server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { auth } from "@/auth";
@@ -24,6 +25,7 @@ export async function saveSettings(_: unknown, formData: FormData): Promise<Save
   // Server actions are public POST endpoints: anyone who knows the action id
   // can call this without ever loading the Command Center, so the layout's
   // auth check does not protect it. Check the session here.
+  if (!liveServer()) return { success: false, message: "Settings disabled in preview." };
   const values = Object.fromEntries([...formData].filter((entry): entry is [string, string] => typeof entry[1] === "string" && !entry[0].startsWith("$")));
   const session = await auth();
   if (!session?.user) {

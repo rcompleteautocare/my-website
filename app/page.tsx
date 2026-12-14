@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     description: "Diagnostic-first auto repair. Honest answers. No guesswork.",
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 };
 
 const services = [

@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Extended Warranty Repairs | R Complete Auto Care',
   description: 'Extended warranty auto repair in Crown Point, IN. We verify coverage and handle pre-authorisation, documentation, and claim paperwork. (219) 262-2711.',
@@ -18,7 +19,7 @@ export const metadata = {
     description: "Extended warranty auto repair in Crown Point, IN. We verify coverage and handle pre-authorisation, documentation, and claim paperwork. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 import Link from "next/link";
@@ -45,7 +46,7 @@ export default function ExtendedWarrantyRepair() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>CROWN POINT, INDIANA</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Extended Warranty Repairs — How We Do Warranty Work
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: We work with CarShield, Endurance, CARS Protection Plus, AmTrust, and most providers. We verify coverage, document the failure, obtain pre-authorisation, and explain the plan&apos;s customer responsibility before authorized work.
@@ -53,14 +54,14 @@ export default function ExtendedWarrantyRepair() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           This is our operational warranty page. For urgent help with a denied or stuck claim, see our <Link href="/extended-warranty-auto-repair-crown-point-in" style={{ color: "#fff", textDecoration: "underline" }}>warranty claim help page →</Link>
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
@@ -108,7 +109,7 @@ export default function ExtendedWarrantyRepair() {
       {/* CTA 2 */}
       <section style={{ background: "#f5f5f5", padding: "40px 24px", textAlign: "center" }}>
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "12px" }}>Have an extended warranty? Call us before you bring it in.</p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           Call (219) 262-2711 →
         </a>
       </section>
@@ -124,7 +125,7 @@ export default function ExtendedWarrantyRepair() {
           { step: "5", title: "Coverage and Responsibility Confirmed", desc: "We submit the final documentation to the warranty company and explain the covered work and any customer responsibility defined by your contract before pickup." },
         ].map(item => (
           <div key={item.step} style={{ display: "flex", gap: "16px", marginBottom: "28px", alignItems: "flex-start" }}>
-            <div style={{ background: "#e63946", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{item.step}</div>
+            <div style={{ background: "#c92f3b", color: "#fff", borderRadius: "50%", width: "36px", height: "36px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>{item.step}</div>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "6px", fontSize: "17px" }}>{item.title}</div>
               <div style={{ color: "#555", lineHeight: 1.7 }}>{item.desc}</div>
@@ -197,11 +198,11 @@ export default function ExtendedWarrantyRepair() {
       <ServiceFaqHub slug="extended-warranty-repair" faqs={FAQS} />
 
       {/* Final CTA */}
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Extended Warranty Repair in Crown Point? Call Us First.</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>We verify coverage and explain the authorized repair process before you bring it in.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>We verify coverage and explain the authorized repair process before you bring it in.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

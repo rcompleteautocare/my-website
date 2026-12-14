@@ -278,3 +278,22 @@ summary.faq-question:focus-visible {
   h2 { font-size: 22px !important; }
   section { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* Keep oversized public headings readable when a single word exceeds its box. */
+main h1:where(:not(.cc *)) { overflow-wrap: anywhere; }
+
+/* Leave room for the sticky header and mobile call bar on keyboard focus. */
+main :where(form input, form select, form textarea, form button):not(.cc *) {
+  scroll-margin-block: 128px min(240px, 30vh);
+}
+
+/* Short windows need room for the full focused control and its caret. */
+@media (max-height: 600px) {
+  body:has(main form, main button[aria-busy]) > header { top: auto !important; }
+  main :where(form input, form select, form textarea, form button):not(.cc *) { scroll-margin-block: 0; }
+  html:has(main form textarea:focus) { scroll-padding-block: 25vh; }
+}
+
+/* Use the full scroll area for vehicle notes so cursor movement does not recenter the page. */
+html:has(#primary_concern:focus, #additional_concerns:focus) { scroll-padding-block: 0; }
+main :is(#primary_concern, #additional_concerns) { scroll-margin-block: 0; }

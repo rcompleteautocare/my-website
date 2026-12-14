@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, CircleAlert, Clock3, Gauge, ShieldCheck, Wrench } from "lucide-react";
@@ -14,7 +15,7 @@ export function modelMetadata(page: ModelPageData): Metadata {
     title: page.title,
     description: page.description,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: publicRobots,
     openGraph: { title: page.title, description: page.description, url, siteName: "R Complete Auto Care", type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: ["/og.png"] },
   };

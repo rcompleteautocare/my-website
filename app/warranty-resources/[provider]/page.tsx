@@ -103,7 +103,7 @@ export default async function ProviderGuide({ params }: { params: Promise<{ prov
       {/* Owner-verified provider facts. Renders only once lib/warranty-providers.ts has them. */}
       {hasVerifiedFacts(v) && (
         <>
-          <h2 style={h2}>{p.name} claim details we have verified</h2>
+          <h2 style={h2}>{p.name} claims contact details</h2>
           <dl style={{ lineHeight: 1.75, margin: "0 0 16px" }}>
             {v.administratorName && (<><dt style={{ fontWeight: 700 }}>Claims administrator</dt><dd style={{ margin: "0 0 10px" }}>{v.administratorName}</dd></>)}
             {v.claimsPhone && (<><dt style={{ fontWeight: 700 }}>Claims phone</dt><dd style={{ margin: "0 0 10px" }}>{v.claimsPhone}</dd></>)}
@@ -111,7 +111,7 @@ export default async function ProviderGuide({ params }: { params: Promise<{ prov
             {v.claimsUrl && (<><dt style={{ fontWeight: 700 }}>Start or check a claim</dt><dd style={{ margin: "0 0 10px" }}><a href={v.claimsUrl} rel="nofollow external">{v.claimsUrl}</a></dd></>)}
             {v.shopNotes && (<><dt style={{ fontWeight: 700 }}>From our experience</dt><dd style={{ margin: "0 0 10px" }}>{v.shopNotes}</dd></>)}
           </dl>
-          {v.lastVerified && <p style={{ fontSize: 13, color: "#666" }}>Last verified {v.lastVerified}. Confirm current details with {p.name} before relying on them.</p>}
+          {v.lastVerified && <p style={{ fontSize: 13, color: "#666" }}>Contact details taken from {p.name}&apos;s official website; last checked {v.lastVerified}. Confirm current details with {p.name} before relying on them.</p>}
         </>
       )}
 
@@ -134,7 +134,7 @@ export default async function ProviderGuide({ params }: { params: Promise<{ prov
       <div style={{ background: "#f9f9f9", borderLeft: "4px solid #e63946", borderRadius: 6, padding: 24, marginTop: 40 }}>
         <h2 style={{ fontSize: 22, margin: "0 0 10px" }}>Start with a documented diagnosis</h2>
         <p style={{ ...para, marginBottom: 12 }}>
-          R Complete Auto Care, 1305 E Summit St, Crown Point, IN 46307. Call <a href="tel:2192622711" style={{ color: "#e63946", fontWeight: 700 }}>(219) 262-2711</a> with your contract details before you bring the vehicle in.
+          R Complete Auto Care, 1305 E Summit St, Crown Point, IN 46307. Call <a href="tel:2192622711" style={{ color: "#c92f3b", fontWeight: 700 }}>(219) 262-2711</a> with your contract details before you bring the vehicle in.
         </p>
         <p style={{ margin: 0, lineHeight: 1.8 }}>
           <Link href="/services/extended-warranty-repair">Our warranty repair process</Link> · <Link href="/warranty-resources">All provider guides</Link> · <Link href="/contact">Contact the shop</Link> · <a href={p.site} rel="nofollow external">{p.name}&apos;s official site</a>

@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import FaqSchema from '../components/FaqSchema'
 import ServiceSchema from '../components/ServiceSchema'
 import Link from 'next/link'
@@ -27,7 +28,7 @@ export const metadata = {
     description: "Denied claim, stuck warranty or turned away by a shop in Crown Point, IN? We rescue extended warranty claims with documented diagnostics. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 const FAQS = [

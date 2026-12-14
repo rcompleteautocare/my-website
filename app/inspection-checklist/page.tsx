@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'What We Check on Every Inspection | Crown Point, IN',
   description: 'See the 10-section vehicle inspection we perform in Crown Point, IN: real measurements, color-coded results and photos of every red item. (219) 262-2711.',
@@ -18,7 +19,7 @@ export const metadata = {
     description: "See the 10-section vehicle inspection we perform in Crown Point, IN: real measurements, color-coded results and photos of every red item. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 import Link from "next/link";
@@ -145,7 +146,7 @@ export default function InspectionChecklist() {
       {/* Hero */}
       <section style={{ background: "#1a1a1a", color: "#fff", padding: "60px 24px", textAlign: "center" }}>
         <p style={{ color: "#f1626f", fontWeight: "bold", fontSize: "13px", letterSpacing: "1px", marginBottom: "12px" }}>CROWN POINT, INDIANA</p>
-        <h1 style={{ fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
+        <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           What We Check on Every Inspection
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: A full inspection covers 10 sections with real measurements, color-coded results, and a photo on every Red item. No guesswork, no upsell — you see what we see.
@@ -153,14 +154,14 @@ export default function InspectionChecklist() {
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "640px", margin: "0 auto 32px" }}>
           Below is the exact checklist our techs work through on a full vehicle inspection. Every item is documented so you can make informed decisions about your car.
         </p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
-        <p style={{ color: "#666", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
       </section>
 
       {/* Serving bar */}
-      <section style={{ background: "#e63946", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
         📍 Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
@@ -179,15 +180,15 @@ export default function InspectionChecklist() {
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>How We Grade Each Item</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginBottom: "40px" }}>
           <div style={{ border: "1px solid #e0e0e0", borderLeft: "4px solid #2a9d4a", borderRadius: "4px", padding: "16px" }}>
-            <div style={{ fontWeight: "bold", marginBottom: "6px", color: "#2a9d4a" }}>✅ Green — No issues</div>
+            <div style={{ fontWeight: "bold", marginBottom: "6px", color: "#207a39" }}>✅ Green — No issues</div>
             <div style={{ fontSize: "14px", color: "#555", lineHeight: 1.6 }}>In spec, functioning as designed. Nothing to do.</div>
           </div>
           <div style={{ border: "1px solid #e0e0e0", borderLeft: "4px solid #d9a209", borderRadius: "4px", padding: "16px" }}>
-            <div style={{ fontWeight: "bold", marginBottom: "6px", color: "#b38700" }}>⚠️ Yellow — Monitor</div>
+            <div style={{ fontWeight: "bold", marginBottom: "6px", color: "#876600" }}>⚠️ Yellow — Monitor</div>
             <div style={{ fontSize: "14px", color: "#555", lineHeight: 1.6 }}>Worn but safe. Plan for future service — not an emergency.</div>
           </div>
           <div style={{ border: "1px solid #e0e0e0", borderLeft: "4px solid #e63946", borderRadius: "4px", padding: "16px" }}>
-            <div style={{ fontWeight: "bold", marginBottom: "6px", color: "#e63946" }}>❌ Red — Immediate attention</div>
+            <div style={{ fontWeight: "bold", marginBottom: "6px", color: "#c92f3b" }}>❌ Red — Immediate attention</div>
             <div style={{ fontSize: "14px", color: "#555", lineHeight: 1.6 }}>Out of spec, unsafe, or will cause damage. Photo or video attached.</div>
           </div>
         </div>
@@ -196,7 +197,7 @@ export default function InspectionChecklist() {
       {/* CTA 2 */}
       <section style={{ background: "#f5f5f5", padding: "40px 24px", textAlign: "center" }}>
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "12px" }}>Want a documented inspection on your vehicle?</p>
-        <a href="tel:2192622711" style={{ background: "#e63946", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
+        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           Call (219) 262-2711 →
         </a>
       </section>
@@ -257,21 +258,21 @@ export default function InspectionChecklist() {
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
           <h2 style={{ fontSize: "24px", marginBottom: "16px" }}>Related Services</h2>
           <ul style={{ lineHeight: 2, paddingLeft: "20px" }}>
-            <li><Link href="/services/diagnostics" style={{ color: "#e63946" }}>Vehicle Diagnostics Crown Point, IN</Link></li>
-            <li><Link href="/services/brake-repair" style={{ color: "#e63946" }}>Brake Repair Crown Point, IN</Link></li>
-            <li><Link href="/services/check-engine-light" style={{ color: "#e63946" }}>Check Engine Light Diagnostics Crown Point, IN</Link></li>
-            <li><Link href="/services/extended-warranty-repair" style={{ color: "#e63946" }}>Extended Warranty Repairs Crown Point, IN</Link></li>
-            <li><Link href="/auto-repair-crown-point-in" style={{ color: "#e63946" }}>Auto Repair Crown Point, IN</Link></li>
+            <li><Link href="/services/diagnostics" style={{ color: "#c92f3b" }}>Vehicle Diagnostics Crown Point, IN</Link></li>
+            <li><Link href="/services/brake-repair" style={{ color: "#c92f3b" }}>Brake Repair Crown Point, IN</Link></li>
+            <li><Link href="/services/check-engine-light" style={{ color: "#c92f3b" }}>Check Engine Light Diagnostics Crown Point, IN</Link></li>
+            <li><Link href="/services/extended-warranty-repair" style={{ color: "#c92f3b" }}>Extended Warranty Repairs Crown Point, IN</Link></li>
+            <li><Link href="/auto-repair-crown-point-in" style={{ color: "#c92f3b" }}>Auto Repair Crown Point, IN</Link></li>
           </ul>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section style={{ background: "#e63946", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
+      <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Ready for a Real Inspection?</h2>
-        <p style={{ marginBottom: "8px", opacity: 0.9 }}>Honest findings. Clear measurements. No pressure.</p>
-        <p style={{ marginBottom: "24px", opacity: 0.75, fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#e63946", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>Honest findings. Clear measurements. No pressure.</p>
+        <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
+        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
       </section>

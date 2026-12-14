@@ -72,7 +72,7 @@ export default function TekmetricBooking() {
   }, [])
 
   return (
-    <div style={{ padding: 'clamp(28px,6vw,56px) 24px', textAlign: 'center' }}>
+    <div style={{ padding: 'clamp(28px,6vw,56px) clamp(4px, 44px - 1.25rem, 24px)', textAlign: 'center' }}>
       <h2 style={{ margin: '0 0 10px', fontSize: '1.6rem', color: '#1a1a1a' }}>Pick your service and time</h2>
       <p style={{ margin: '0 auto 24px', maxWidth: 520, color: '#444' }}>
         Choose drop-off or wait, tell us about your vehicle, and you’ll get a confirmation by text and email.
@@ -85,8 +85,10 @@ export default function TekmetricBooking() {
         style={{
           border: 0,
           borderRadius: 10,
-          padding: '18px 40px',
-          background: '#e63946',
+          padding: '18px clamp(5px, 75px - 2.1875rem, 40px)',
+          maxWidth: '100%',
+          overflowWrap: 'anywhere',
+          background: '#c92f3b',
           color: '#fff',
           font: 'inherit',
           fontSize: '1.15rem',
