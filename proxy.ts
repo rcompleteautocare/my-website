@@ -1,3 +1,4 @@
+import { liveServer } from "@/lib/production-server";
 import { NextResponse } from 'next/server';
 import type { NextFetchEvent, NextMiddleware, NextRequest } from 'next/server';
 import { auth } from '@/auth';
@@ -39,6 +40,10 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   // of analytics (see components/SiteTracking.tsx). Applies to ALL paths.
   if (isMalformedUrlPath(path)) {
     return new NextResponse(null, { status: 410 });
+  }
+
+  if ((isCommandCenterPath(path) || path === "/login") && !liveServer()) {
+    return new NextResponse(null, { status: 404 });
   }
 
   if (isCommandCenterPath(path)) {

@@ -1,10 +1,10 @@
+import { productionBuild, publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import SiteTracking from "@/components/SiteTracking";
-import LeadTracking from "./components/LeadTracking";
 import { AREA_SERVED_SCHEMA, OWNER_EMAIL } from "@/lib/business";
 import { SITE_OPEN_GRAPH, SITE_TWITTER } from "@/lib/seo";
 
@@ -59,6 +59,7 @@ const phoneConversionBootstrap = (tagId: string, label: string) => `
 `;
 
 export const metadata: Metadata = {
+  ...(!productionBuild && { robots: publicRobots }),
   metadataBase: new URL("https://www.rcompleteautocare.com"),
   // Site-wide share-card defaults (site name, locale, 1200x630 image) for any
   // page that does not set its own. No default og:title/og:url on purpose: a
@@ -91,7 +92,7 @@ const SCHEMA = {
     postalCode: "46307",
     addressCountry: "US",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 41.427312, longitude: -87.344627 },
+  geo: { "@type": "GeoCoordinates", latitude: 41.4270614, longitude: -87.3410824 },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -195,7 +196,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body style={{ margin: 0, fontFamily: "sans-serif" }}>
-        {ADS_TAG_ID && ADS_PHONE_LABEL ? (
+        {productionBuild && ADS_TAG_ID && ADS_PHONE_LABEL ? (
           <script
             dangerouslySetInnerHTML={{
               __html: phoneConversionBootstrap(ADS_TAG_ID, ADS_PHONE_LABEL),
@@ -213,8 +214,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main>{children}</main>
         <Footer />
-        <SiteTracking adsTagId={ADS_TAG_ID} gaMeasurementId={GA_MEASUREMENT_ID} />
-        <LeadTracking />
+        {productionBuild && <SiteTracking adsTagId={ADS_TAG_ID} gaMeasurementId={GA_MEASUREMENT_ID} />}
       </body>
     </html>
   );

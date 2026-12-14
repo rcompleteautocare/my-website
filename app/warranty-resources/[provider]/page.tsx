@@ -134,7 +134,7 @@ export default async function ProviderGuide({ params }: { params: Promise<{ prov
       <div style={{ background: "#f9f9f9", borderLeft: "4px solid #e63946", borderRadius: 6, padding: 24, marginTop: 40 }}>
         <h2 style={{ fontSize: 22, margin: "0 0 10px" }}>Start with a documented diagnosis</h2>
         <p style={{ ...para, marginBottom: 12 }}>
-          R Complete Auto Care, 1305 E Summit St, Crown Point, IN 46307. Call <a href="tel:2192622711" style={{ color: "#e63946", fontWeight: 700 }}>(219) 262-2711</a> with your contract details before you bring the vehicle in.
+          R Complete Auto Care, 1305 E Summit St, Crown Point, IN 46307. Call <a href="tel:2192622711" style={{ color: "#c92f3b", fontWeight: 700 }}>(219) 262-2711</a> with your contract details before you bring the vehicle in.
         </p>
         <p style={{ margin: 0, lineHeight: 1.8 }}>
           <Link href="/services/extended-warranty-repair">Our warranty repair process</Link> · <Link href="/warranty-resources">All provider guides</Link> · <Link href="/contact">Contact the shop</Link> · <a href={p.site} rel="nofollow external">{p.name}&apos;s official site</a>

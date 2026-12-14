@@ -1,3 +1,4 @@
+import { productionBuild } from "@/lib/deployment";
 import { Clock3, ExternalLink, MapPin, Navigation } from "lucide-react";
 import styles from "./NeighborhoodMap.module.css";
 import InteractiveShopMap from "./InteractiveShopMap";
@@ -44,7 +45,7 @@ export default function NeighborhoodMap() {
         </aside>
 
         <div className={styles.map}>
-          <InteractiveShopMap apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} />
+          {productionBuild && <InteractiveShopMap apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} />}
           <a
             className={styles.openMap}
             href="https://www.google.com/maps?cid=13417684656168194405"

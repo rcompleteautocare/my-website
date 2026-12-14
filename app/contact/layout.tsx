@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     description: "Contact R Complete Auto Care in Crown Point, IN. Call, email, or fill out our form. Serving Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 };
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

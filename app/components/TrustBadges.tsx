@@ -1,3 +1,4 @@
+import { productionBuild } from "@/lib/deployment";
 import Image from "next/image";
 
 // Trust / certification badges strip.
@@ -62,7 +63,7 @@ export default function TrustBadges() {
         */}
 
         {/* BBB Accredited — dynamic seal, hot-linked as-is (do NOT download) */}
-        <a
+        {productionBuild && <a
           href="https://www.bbb.org/us/in/crown-point/profile/auto-repairs/r-complete-auto-care-0352-90173711/#sealclick"
           target="_blank"
           rel="nofollow"
@@ -79,7 +80,7 @@ export default function TrustBadges() {
             style={{ border: 0, height: BADGE_HEIGHT, width: "auto", display: "block" }}
             alt="R Complete Auto Care BBB Business Review"
           />
-        </a>
+        </a>}
       </div>
     </section>
   );

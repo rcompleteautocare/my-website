@@ -1,3 +1,4 @@
+import { publicRobots } from "@/lib/deployment";
 import FaqSchema from '../components/FaqSchema'
 import ServiceSchema from '../components/ServiceSchema'
 import Link from 'next/link'
@@ -27,7 +28,7 @@ export const metadata = {
     description: "Check engine light flashing in Crown Point, IN? Stop driving — every mile risks your catalytic converter. Same-day diagnostics. (219) 262-2711.",
     images: ["/logo.png"],
   },
-  robots: { index: true, follow: true },
+  robots: publicRobots,
 }
 
 const FAQS = [

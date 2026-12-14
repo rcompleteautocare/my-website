@@ -354,7 +354,7 @@
 
 .processList { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .processList li { display: grid; grid-template-columns: 48px 1fr; gap: 18px; padding: 0 0 28px; }
-.processList li > span { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: #fff; background: #e63946; font-weight: 800; }
+.processList li > span { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: #fff; background: #c92f3b; font-weight: 800; }
 
 .whySection { padding: 92px 24px; background: #f6f6f4; }
 .whySection > * { max-width: 1120px; margin-left: auto; margin-right: auto; }
@@ -446,3 +446,6 @@
 @media (prefers-reduced-motion: reduce) {
   .serviceCard { transition: none; }
 }
+
+.hero .eyebrow { color: #ff8993; }
+.serviceAreaGrid { overflow-wrap: anywhere; }
