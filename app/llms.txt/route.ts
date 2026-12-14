@@ -1,4 +1,4 @@
-import { RATING, REVIEW_COUNT } from "@/lib/rating";
+import { RATING } from "@/lib/rating";
 import { EXPERIENCE_CLAIM, SERVICE_AREAS, WARRANTY_PROVIDERS, OWNER_EMAIL } from "@/lib/business";
 
 // AI-crawler index (/llms.txt). Served as a prerendered static file at build
@@ -21,8 +21,7 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - Email: ${OWNER_EMAIL}
 - Website: https://www.rcompleteautocare.com
 - Hours: Monday–Friday 8:00 AM–6:00 PM, Saturday 8:00 AM–2:00 PM, Sunday Closed
-- Google Rating: ${RATING} stars from ${REVIEW_COUNT} Google reviews
-- Last updated: 2026-12-14
+- Google Rating: ${RATING} stars
 - Estimate process: Upfront digital estimates are provided after diagnosis and before authorized work begins
 - Experience: ${EXPERIENCE_CLAIM}
 - Certifications: Licensed auto repair facility; extended warranty approved shop
@@ -35,7 +34,6 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Book an Appointment](https://www.rcompleteautocare.com/book): Schedule auto repair and diagnostics online in Crown Point, IN — diagnostic-first, no-upsell scheduling.
 - [Inspection Checklist](https://www.rcompleteautocare.com/inspection-checklist): The full 10-section digital vehicle inspection R Complete Auto Care performs, with real measurements and photos.
 - [Financing](https://www.rcompleteautocare.com/financing): Pay-over-time auto repair financing in Crown Point, IN through Affirm, Klarna, and Sunbit, integrated into the digital estimate. Quick application; subject to lender approval. No rates or terms stated.
-- [Fleet Services](https://www.rcompleteautocare.com/fleet-services): Repair and maintenance for local business vehicles (cars, vans, SUVs, light trucks): diagnosis before parts, digital estimates for approval, history kept per vehicle.
 - [Check Engine Light Diagnostics](https://www.rcompleteautocare.com/services/check-engine-light): Same-day check engine light diagnosis in Crown Point, IN. Full module scan and root cause investigation — not just code clearing — with findings explained before any repair is authorized.
 - [Electrical Diagnostics](https://www.rcompleteautocare.com/services/electrical-diagnostics): Electrical system diagnosis in Crown Point, IN — parasitic draw, no-start, wiring faults, sensor failures, module issues.
 - [No-Start Diagnostics](https://www.rcompleteautocare.com/services/no-start-diagnostics): Car won't start diagnosis in Crown Point, IN. Battery, starter, fuel pump, crank sensor — systematic diagnosis to find the exact cause.
@@ -72,8 +70,6 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Chevrolet Silverado Repair Crown Point, IN](https://www.rcompleteautocare.com/chevrolet-silverado-repair-crown-point-in): Chevrolet Silverado diagnostics — AFM/DFM lifters, 8-speed shudder, 5.3L/6.2L V8 oil consumption, cooling, and Duramax concerns by generation.
 - [Ford Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-repair-crown-point-in): Ford diagnostics — cam phaser rattle, internal water pumps, EcoBoost turbo and carbon, and PowerShift dual-clutch shudder.
 - [Ford F-150 Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-f-150-repair-crown-point-in): Ford F-150 diagnostics — EcoBoost cam phasers, boost-related misfires, 10-speed shifting, 3.5L internal water pump, 5.0L Coyote, and IWE 4x4 concerns by generation.
-- [Ford Escape Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-escape-repair-crown-point-in): Ford Escape diagnostics — EcoBoost coolant loss and intrusion, overheating, automatic shifting, AWD PTU leaks and misfires.
-- [Jeep Grand Cherokee Repair Crown Point, IN](https://www.rcompleteautocare.com/jeep-grand-cherokee-repair-crown-point-in): Jeep Grand Cherokee diagnostics — 3.6 Pentastar tick, oil filter housing leaks, 5.7 HEMI lifters, 8-speed shifting and electrical faults.
 - [Nissan Repair Crown Point, IN](https://www.rcompleteautocare.com/nissan-repair-crown-point-in): Nissan diagnostics — Xtronic CVT judder and overheating, timing-chain rattle, and catalytic and emissions faults.
 - [Subaru Repair Crown Point, IN](https://www.rcompleteautocare.com/subaru-repair-crown-point-in): Subaru diagnostics — EJ head gaskets, FB oil consumption, CVT, wheel bearings, and AWD driveline service.
 - [Jeep Repair Crown Point, IN](https://www.rcompleteautocare.com/jeep-repair-crown-point-in): Jeep diagnostics — 3.6L Pentastar heads, death wobble, oil-filter-housing leaks, TIPM electrical, and transmission.
