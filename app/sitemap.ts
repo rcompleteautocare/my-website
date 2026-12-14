@@ -29,7 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/book`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/financing`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/fleet-services`, lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/services`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/diagnostics`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/check-engine-light`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
