@@ -11,26 +11,12 @@ export function generateStaticParams() {
   return Object.keys(repairGuides).map((guide) => ({ guide }));
 }
 
-// Search-result titles for guides that rank on page one but draw few clicks
-// (Search Console, Nov 15 - Dec 12, 2026). The page H1 stays g.title.
-const META_OVERRIDES: Partial<Record<RepairGuideSlug, { title: string; description: string }>> = {
-  "ford-escape-coolant-intrusion": {
-    title: "Ford Escape Losing Coolant, No Leak? | Crown Point, IN",
-    description: "Escape losing coolant with no visible leak, or a rough cold start? How EcoBoost coolant intrusion is confirmed and what the repair options are.",
-  },
-  "jeep-36-pentastar-tick": {
-    title: "Jeep 3.6 Pentastar Ticking: Common Causes | Crown Point, IN",
-    description: "What a tick from a Jeep 3.6 Pentastar often comes from (rocker arms, lifters, exhaust leaks), how it is diagnosed and when to stop driving.",
-  },
-};
-
 export async function generateMetadata({ params }: { params: Promise<{ guide: string }> }): Promise<Metadata> {
   const { guide } = await params;
   const g = repairGuides[guide as RepairGuideSlug];
   if (!g) return {};
-  const override = META_OVERRIDES[guide as RepairGuideSlug];
-  const title = override?.title ?? `${g.title} | Crown Point, IN`;
-  const description = override?.description ?? `${g.title}: symptoms, common causes, how it is diagnosed and when to stop driving. From a diagnostic-first shop in Crown Point, IN.`;
+  const title = `${g.title} | Crown Point, IN`;
+  const description = `${g.title}: symptoms, common causes, how it is diagnosed and when to stop driving. From a diagnostic-first shop in Crown Point, IN.`;
   return {
     title,
     description,

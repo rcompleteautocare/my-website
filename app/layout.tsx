@@ -138,22 +138,7 @@ const SCHEMA = {
     "https://www.youtube.com/channel/UCYw967Mku6eZQBC-7jaVSYA",
     "https://x.com/rcompleteac",
     "https://www.instagram.com/rcompleteautocare",
-    "https://repairpal.com/auto-repair-near-me/auto-repair-in-crown-point-indiana/r-complete-auto-care",
-    // Add when ready: "https://www.carfax.com/..."
-  ],
-  hasCredential: [
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "RepairPal Certified",
-      credentialCategory: "certification",
-      recognizedBy: { "@type": "Organization", name: "RepairPal", url: "https://repairpal.com" },
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "BBB Accredited Business",
-      credentialCategory: "accreditation",
-      recognizedBy: { "@type": "Organization", name: "Better Business Bureau", url: "https://www.bbb.org" },
-    },
+    // Add when ready: "https://www.carfax.com/...", "https://repairpal.com/..."
   ],
   description: "Crown Point, Indiana diagnostic-first auto repair shop. Specializing in complex diagnostics, extended warranty repairs, and issues other shops misdiagnose.",
   areaServed: AREA_SERVED_SCHEMA,

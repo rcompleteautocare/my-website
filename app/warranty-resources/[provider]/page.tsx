@@ -11,28 +11,14 @@ export function generateStaticParams() {
   return Object.keys(warrantyProviders).map((provider) => ({ provider }));
 }
 
-// Search-result titles for provider pages that rank on page one but draw few
-// clicks (Search Console, Nov 15 - Dec 12, 2026). Page content is unchanged.
-const META_OVERRIDES: Partial<Record<WarrantySlug, { title: string; description: string }>> = {
-  carshield: {
-    title: "CarShield Repairs in Crown Point, IN | Claim Guide",
-    description: "Using a CarShield contract at a Crown Point repair shop: how claims are authorized, waiting periods, pre-existing conditions and what you may owe.",
-  },
-  silverrock: {
-    title: "SilverRock Warranty Repairs in Crown Point, IN | Claim Guide",
-    description: "How SilverRock service contract repairs work at a Crown Point shop: inspections, parts and labor allowances, authorization and what you may owe.",
-  },
-};
-
 export async function generateMetadata({ params }: { params: Promise<{ provider: string }> }): Promise<Metadata> {
   const { provider } = await params;
   const p = warrantyProviders[provider as WarrantySlug];
   if (!p) return {};
   // "Fidelity Warranty Services Warranty Repair Guide" ran past 60 characters, so
   // names that already contain "Warranty" do not get the word twice.
-  const override = META_OVERRIDES[provider as WarrantySlug];
-  const title = override?.title ?? `${providerGuideName(p.name)} | Crown Point, IN`;
-  const description = override?.description ?? `Independent guide to ${p.name} service contract repairs in Crown Point, IN: diagnosis, claim authorization, estimates and what you may owe.`;
+  const title = `${providerGuideName(p.name)} | Crown Point, IN`;
+  const description = `Independent guide to ${p.name} service contract repairs in Crown Point, IN: diagnosis, claim authorization, estimates and what you may owe.`;
   return {
     title,
     description,
