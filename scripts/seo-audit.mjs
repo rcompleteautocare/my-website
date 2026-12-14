@@ -24,6 +24,7 @@ const PATHS = [
   '/hyundai-repair-crown-point-in', '/kia-repair-crown-point-in', '/bmw-repair-crown-point-in',
   '/mercedes-benz-repair-crown-point-in',
   '/chevrolet-silverado-repair-crown-point-in', '/ford-f-150-repair-crown-point-in',
+  '/ford-escape-repair-crown-point-in', '/jeep-grand-cherokee-repair-crown-point-in', '/fleet-services',
 ];
 
 const UNIQUE_COPY_PATHS = PATHS.filter(p =>

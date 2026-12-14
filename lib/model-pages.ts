@@ -247,6 +247,208 @@ const models: ModelPageData[] = [
       { href: "/chevrolet-silverado-repair-crown-point-in", label: "Chevrolet Silverado repair" },
     ],
   },
+  {
+    slug: "ford-escape-repair-crown-point-in",
+    make: "Ford",
+    makeSlug: "ford-repair-crown-point-in",
+    model: "Escape",
+    shortName: "Ford Escape",
+    title: "Ford Escape Repair Crown Point, IN | R Complete Auto Care",
+    description:
+      "Ford Escape diagnostics in Crown Point, IN: EcoBoost coolant loss, overheating, 6-speed and 8-speed shifting, AWD PTU leaks and misfires. (219) 262-2711.",
+    eyebrow: "Ford Escape service in Crown Point",
+    heading: "Ford Escape Repair and Diagnostics in Crown Point, IN",
+    tldr: "R Complete Auto Care diagnoses and repairs the Ford Escape at our Crown Point, IN shop, including the 1.5L, 1.6L and 2.0L EcoBoost engines, the 2.5L, and hybrid models. We confirm the exact engine and transmission and test before recommending parts, handle extended-warranty claims, and serve Crown Point, St. John, Schererville, Merrillville and Cedar Lake.",
+    intro:
+      "Escape engines and transmissions changed several times across model years, so coolant that disappears, a rough cold start or a harsh shift each call for a different test plan. We identify the engine and build before deciding what to test.",
+    problems: [
+      {
+        name: "Coolant loss and coolant intrusion on EcoBoost engines",
+        detail:
+          "Some 1.5L and 1.6L EcoBoost engines can lose coolant with no visible leak, sometimes with a rough cold start or misfire. We pressure-test the cooling system and check for coolant in the cylinders before deciding between an external leak repair and internal engine work. Our repair guide covers this in detail.",
+      },
+      {
+        name: "Overheating and cooling-system faults",
+        detail:
+          "Thermostat housings, water pumps, hoses and radiators age on higher-mileage Escapes. Because overheating can damage a turbocharged engine, we find the actual leak or flow problem rather than adding coolant and waiting.",
+      },
+      {
+        name: "Automatic-transmission shifting concerns",
+        detail:
+          "Harsh, delayed or slipping shifts can come from fluid condition, software, solenoids or internal wear. We road test, scan the transmission module and inspect the fluid with the correct procedure before recommending a repair.",
+      },
+      {
+        name: "AWD power transfer unit (PTU) leaks",
+        detail:
+          "On all-wheel-drive Escapes the PTU can leak or overheat its fluid, which may show as a burning smell or a drip near the passenger side. We confirm the source of the leak before recommending seals or a unit.",
+      },
+      {
+        name: "Misfires and turbo-related drivability",
+        detail:
+          "Ignition coils, spark plugs, boost leaks and fuel delivery can all cause hesitation or a check-engine light. We use misfire and fuel-trim data and a boost-system check to find the actual cause.",
+      },
+    ],
+    warningSigns: [
+      "Coolant level dropping with no visible leak",
+      "Temperature gauge rising or a low-coolant message",
+      "Rough running on a cold start or a flashing check-engine light",
+      "Harsh, delayed or slipping shifts",
+      "Burning smell or fluid drip after a drive on an AWD model",
+    ],
+    diagnostic:
+      "We identify the exact engine, transmission and drivetrain, review your description and service history, and road test when it is safe. Testing may include a cooling-system pressure test, a cylinder leak-down or borescope inspection, misfire and fuel-trim data, boost-leak testing, and transmission scans with fluid inspection.",
+    services: [
+      "Coolant-loss and overheating diagnosis",
+      "EcoBoost engine diagnosis and repair",
+      "Automatic-transmission diagnosis and service",
+      "AWD power transfer unit service",
+      "Check-engine light and misfire diagnosis",
+      "Brake, suspension and steering service",
+    ],
+    maintenance:
+      "Escape service needs vary by engine, transmission and whether the vehicle is AWD. We follow the owner's manual and vehicle-specific information, including the coolant and fluids Ford specifies, rather than a one-size interval.",
+    driving:
+      "If the temperature gauge rises, a low-coolant warning appears or the check-engine light flashes, stop driving and call us. Continuing to drive an overheating turbocharged engine can turn a smaller repair into a much larger one.",
+    timing:
+      "Straightforward inspections are often same-day. Confirming internal coolant intrusion can require added testing, and repair timing then depends on parts availability and the repair chosen.",
+    cost:
+      "The engine, whether the problem is an external leak or internal, the diagnostic time and parts access determine what an Escape repair involves. Diagnosis comes first so the estimate matches the demonstrated fault.",
+    warranty:
+      "Ford bulletins, recalls or extended coverage may apply to some Escape engines by VIN and build date, and many engine and transmission repairs are commonly covered by extended service contracts. We document the diagnosis and work with administrators while your contract governs coverage.",
+    faqs: [
+      {
+        question: "Do you repair the Ford Escape in Crown Point?",
+        answer:
+          "Yes. R Complete Auto Care diagnoses and repairs Escapes with EcoBoost, 2.5L and hybrid powertrains at our Crown Point, IN shop, and we serve St. John, Schererville, Merrillville and Cedar Lake.",
+      },
+      {
+        question: "My Escape keeps losing coolant but I see no leak. What is wrong?",
+        answer:
+          "It can be an external leak that evaporates on hot parts, or coolant entering a cylinder on some EcoBoost engines. We pressure-test the system and check the cylinders to tell the two apart before recommending a repair.",
+      },
+      {
+        question: "Is my Escape covered by a Ford bulletin or recall?",
+        answer:
+          "Coverage depends on the VIN and build date. Have the VIN checked by a Ford dealer and at NHTSA.gov; we can diagnose the vehicle and document the findings either way.",
+      },
+      {
+        question: "Can you handle my Escape extended warranty claim?",
+        answer:
+          "Yes. We document findings, contact your warranty administrator and respond to their requests. The contract's terms decide coverage and authorization.",
+      },
+    ],
+    relatedServices: [
+      { href: "/repair-guides/ford-escape-coolant-intrusion", label: "Ford Escape coolant intrusion guide" },
+      { href: "/services/engine-repair", label: "Engine repair" },
+      { href: "/services/transmission-repair", label: "Transmission repair" },
+      { href: "/car-overheating-crown-point-in", label: "Overheating diagnosis" },
+    ],
+    relatedModels: [
+      { href: "/ford-f-150-repair-crown-point-in", label: "Ford F-150 repair" },
+      { href: "/jeep-grand-cherokee-repair-crown-point-in", label: "Jeep Grand Cherokee repair" },
+    ],
+  },
+  {
+    slug: "jeep-grand-cherokee-repair-crown-point-in",
+    make: "Jeep",
+    makeSlug: "jeep-repair-crown-point-in",
+    model: "Grand Cherokee",
+    shortName: "Jeep Grand Cherokee",
+    title: "Jeep Grand Cherokee Repair Crown Point, IN | R Complete Auto Care",
+    description:
+      "Jeep Grand Cherokee diagnostics in Crown Point, IN: 3.6 Pentastar tick, oil cooler leaks, 5.7 HEMI lifters, 8-speed shifting and electrical faults. (219) 262-2711.",
+    eyebrow: "Jeep Grand Cherokee service in Crown Point",
+    heading: "Jeep Grand Cherokee Repair and Diagnostics in Crown Point, IN",
+    tldr: "R Complete Auto Care diagnoses and repairs the Jeep Grand Cherokee at our Crown Point, IN shop, including the 3.6L Pentastar and 5.7L HEMI. We confirm the exact engine, transmission and 4x4 system and test before recommending parts, handle extended-warranty claims, and serve Crown Point, St. John, Schererville, Merrillville and Cedar Lake.",
+    intro:
+      "A tick, an oil leak at the top of the engine, a harsh shift or an electrical fault on a Grand Cherokee can each have more than one cause. We identify the powertrain and test what the vehicle is actually doing before recommending parts.",
+    problems: [
+      {
+        name: "3.6L Pentastar valvetrain tick",
+        detail:
+          "A tick on the 3.6L Pentastar can come from rocker arms, lifters, an exhaust leak or an accessory. We isolate the noise and check for related misfire data before recommending valvetrain work. Our repair guide covers this in detail.",
+      },
+      {
+        name: "Oil filter housing and oil cooler leaks",
+        detail:
+          "On the 3.6L the oil filter housing and cooler sit in the valley of the engine and can leak oil or coolant as they age. We confirm the leak source before recommending the housing, since other gaskets nearby can leak too.",
+      },
+      {
+        name: "5.7L HEMI lifter and camshaft concerns",
+        detail:
+          "Some 5.7L HEMI engines develop a tick or misfire tied to lifters and camshaft wear. We confirm the affected cylinder with data and mechanical checks before recommending internal engine work.",
+      },
+      {
+        name: "8-speed automatic shifting concerns",
+        detail:
+          "Harsh or delayed shifts can come from software, fluid condition or internal faults. We road test and scan the transmission module before recommending a repair.",
+      },
+      {
+        name: "Electrical and power-distribution faults",
+        detail:
+          "No-start, stalling or accessory faults can trace to the power-distribution module, wiring, the battery or the charging system. We test the circuits and module behavior before condemning major electronic components.",
+      },
+    ],
+    warningSigns: [
+      "Ticking that gets louder with engine speed",
+      "Oil or coolant smell, or oil on top of the engine",
+      "Misfire or flashing check-engine light",
+      "Harsh, delayed or flaring shifts",
+      "Intermittent no-start, stalling or warning lights",
+    ],
+    diagnostic:
+      "We identify the exact engine, transmission and 4x4 system, review your description and service history, and road test when it is safe. Testing may include misfire data, noise isolation, oil and coolant leak tracing, a cooling-system pressure test, transmission scans, and voltage-drop testing on suspect circuits.",
+    services: [
+      "Engine noise and valvetrain diagnosis",
+      "Oil and coolant leak repair",
+      "Automatic-transmission diagnosis and service",
+      "Electrical and no-start diagnosis",
+      "Check-engine light and misfire diagnosis",
+      "Brake, suspension and 4x4 service",
+    ],
+    maintenance:
+      "Grand Cherokee service needs vary by engine, transmission and 4x4 system. We follow the owner's manual and vehicle-specific information, including the fluids Jeep specifies, rather than a one-size interval.",
+    driving:
+      "A steady tick with normal running may allow a careful trip for diagnosis, but a flashing check-engine light, an oil-pressure warning, overheating or a loss of power means stop and call us.",
+    timing:
+      "Straightforward inspections are often same-day. Intermittent electrical faults and internal engine concerns can require added testing, and repair timing then depends on parts availability and access.",
+    cost:
+      "The engine, the confirmed cause, the diagnostic time and parts access determine what a Grand Cherokee repair involves. Diagnosis comes first so the estimate matches the demonstrated fault.",
+    warranty:
+      "Many Grand Cherokee engine, transmission and electrical repairs are commonly covered by extended service contracts. We document the diagnosis and work with administrators while your contract governs coverage.",
+    faqs: [
+      {
+        question: "Do you repair the Jeep Grand Cherokee in Crown Point?",
+        answer:
+          "Yes. R Complete Auto Care diagnoses and repairs Grand Cherokees with the 3.6L Pentastar and 5.7L HEMI at our Crown Point, IN shop, and we serve St. John, Schererville, Merrillville and Cedar Lake.",
+      },
+      {
+        question: "My Grand Cherokee ticks. Does it need rocker arms?",
+        answer:
+          "Not always. A tick can come from rocker arms or lifters, but also from an exhaust leak or an accessory. We isolate the noise and check the data before recommending valvetrain work.",
+      },
+      {
+        question: "Why is there oil on top of my 3.6L engine?",
+        answer:
+          "A common source is the oil filter housing and cooler in the engine valley, but nearby gaskets can leak too. We trace the leak to its source before recommending a repair.",
+      },
+      {
+        question: "Can you handle my Grand Cherokee extended warranty claim?",
+        answer:
+          "Yes. We document findings, contact your warranty administrator and respond to their requests. The contract's terms decide coverage and authorization.",
+      },
+    ],
+    relatedServices: [
+      { href: "/repair-guides/jeep-36-pentastar-tick", label: "Jeep 3.6 Pentastar tick guide" },
+      { href: "/services/engine-repair", label: "Engine repair" },
+      { href: "/services/transmission-repair", label: "Transmission repair" },
+      { href: "/services/electrical-diagnostics", label: "Electrical diagnostics" },
+    ],
+    relatedModels: [
+      { href: "/ford-escape-repair-crown-point-in", label: "Ford Escape repair" },
+      { href: "/chevrolet-silverado-repair-crown-point-in", label: "Chevrolet Silverado repair" },
+    ],
+  },
 ];
 
 export const MODEL_PAGES = models;
