@@ -59,12 +59,23 @@ export type WarrantyProvider = {
   faqs: ProviderFaq[];
   /** Owner-verified provider facts. All TODO; see the note at the top of the file. */
   verified: VerifiedProviderFacts;
+  /**
+   * Optional search-result title/description for this page. When absent the
+   * page builds both from `name`. Title 60 characters or fewer, description 155
+   * or fewer. Same rule as the rest of this file: nothing about what the named
+   * company covers, charges, requires or approves.
+   */
+  meta?: { title: string; description: string };
 };
 
 export const warrantyProviders = {
   carshield: {
     name: "CarShield",
     site: "https://carshield.com",
+    meta: {
+      title: "CarShield Warranty Claims & Repairs | Crown Point, IN",
+      description: "Have a CarShield service contract? Independent guide to waiting periods and pre-existing conditions, plus documented diagnosis. Call (219) 262-2711.",
+    },
     summary: "Waiting periods and pre-existing conditions: why the date a problem started matters as much as what failed.",
     focusTitle: "Waiting periods and pre-existing conditions",
     focusIntro:
@@ -94,6 +105,10 @@ export const warrantyProviders = {
   silverrock: {
     name: "SilverRock",
     site: "https://www.silverrockinc.com",
+    meta: {
+      title: "SilverRock Warranty Claims & Repairs | Crown Point, IN",
+      description: "Have a SilverRock service contract? Independent guide to inspections, parts and labor allowances, plus documented diagnosis. Call (219) 262-2711.",
+    },
     summary: "Inspections, parts and labor allowances: what an administrator may send, approve and pay for, and where a gap can appear.",
     focusTitle: "Inspections, parts sourcing and labor allowances",
     focusIntro:

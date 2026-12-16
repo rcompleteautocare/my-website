@@ -3,7 +3,7 @@ import { productionBuild } from "@/lib/deployment";
 import { submitIntake } from "@/lib/submit-intake";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackLead } from "@/lib/analytics";
 import NeighborhoodMap from "../components/NeighborhoodMap";
 import { SERVICE_AREAS, OWNER_EMAIL, SERVICE_TYPES } from "@/lib/business";
 
@@ -42,7 +42,7 @@ export default function Contact() {
     setStatus("success");
     try {
       // Track only requests Formspree actually accepted.
-      trackEvent("generate_lead", { method: "contact_form" });
+      trackLead("contact_form");
       const tagId = process.env.NEXT_PUBLIC_ADS_TAG_ID;
       const label = process.env.NEXT_PUBLIC_ADS_CONTACT_CONVERSION_LABEL;
       if (tagId && label) trackEvent("conversion", { send_to: `${tagId}/${label}` });

@@ -6,15 +6,15 @@ import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT } from "@/lib/business";
 
 export const metadata = {
-  title: "Auto Repair in Schererville, IN | R Complete Auto Care",
-  description: "Auto repair near Schererville, IN — R Complete Auto Care in Crown Point. Honest diagnostics, expert repairs, extended warranty accepted. (219) 262-2711.",
+  title: "Schererville Auto Repair, 15 Min Away | R Complete Auto Care",
+  description: "Auto repair near Schererville, IN: diagnostic-first shop about 15 minutes away in Crown Point. Same-day diagnostics available. Call (219) 262-2711.",
   alternates: {
     canonical: "https://www.rcompleteautocare.com/auto-repair-schererville-in",
   },
 
   openGraph: {
-    title: "Auto Repair in Schererville, IN | R Complete Auto Care",
-    description: "Auto repair near Schererville, IN — R Complete Auto Care in Crown Point. Honest diagnostics, expert repairs, extended warranty accepted. (219) 262-2711.",
+    title: "Schererville Auto Repair, 15 Min Away | R Complete Auto Care",
+    description: "Auto repair near Schererville, IN: diagnostic-first shop about 15 minutes away in Crown Point. Same-day diagnostics available. Call (219) 262-2711.",
     url: "https://www.rcompleteautocare.com/auto-repair-schererville-in",
     siteName: "R Complete Auto Care",
     locale: "en_US",
@@ -23,8 +23,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Auto Repair in Schererville, IN | R Complete Auto Care",
-    description: "Auto repair near Schererville, IN — R Complete Auto Care in Crown Point. Honest diagnostics, expert repairs, extended warranty accepted. (219) 262-2711.",
+    title: "Schererville Auto Repair, 15 Min Away | R Complete Auto Care",
+    description: "Auto repair near Schererville, IN: diagnostic-first shop about 15 minutes away in Crown Point. Same-day diagnostics available. Call (219) 262-2711.",
     images: ["/logo.png"],
   },
   robots: publicRobots,
