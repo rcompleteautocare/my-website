@@ -4,6 +4,8 @@ import ServiceSchema from '../components/ServiceSchema'
 import FaqAccordion from '../components/FaqAccordion'
 import FaqSchema from '../components/FaqSchema'
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT, SERVICE_AREAS, SAME_DAY_COPY } from '@/lib/business'
+import BookButton from "@/components/BookButton";
+import ShopPhotos from "@/app/components/ShopPhotos";
 
 export const metadata = {
   title: "Car Won't Start in Crown Point, IN | R Complete Auto Care",
@@ -76,6 +78,7 @@ export default function CarWontStart() {
           Same-day appointments available. Extended warranty accepted.
         </p>
         <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — {SAME_DAY_COPY}</a>
+        <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
         <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
         <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
 
@@ -201,11 +204,14 @@ export default function CarWontStart() {
           <li><Link href="/extended-warranty-auto-repair-crown-point-in">Warranty Claim Help — Denied or Stuck Claims →</Link></li>
           <li><Link href="/auto-repair-crown-point-in">Auto Repair Crown Point, IN →</Link></li>
         </ul>
+        <ShopPhotos bare />
+
 
         <h2>Car Won&apos;t Start in Crown Point? Call Us Now.</h2>
         <p>Same-day diagnostics available. We find the real cause — not just the most likely part. Extended warranty accepted.</p>
         <p>1305 E Summit St, Crown Point, IN 46307</p>
         <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a>
+        <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       </div>
     
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Car Won't Start in Crown Point, IN\"}]}".replace(/</g, "\u003c") }} />

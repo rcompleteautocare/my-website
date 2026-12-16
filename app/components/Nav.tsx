@@ -53,6 +53,12 @@ export default function Nav() {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: block !important; }
           .header-hours { display: none !important; }
+          /* Phones: keep the header short so page content starts on the first
+             screen. The call action lives in the sticky bottom bar. */
+          .site-header { padding: 6px 16px !important; }
+          .site-logo { width: 104px !important; height: 45px !important; }
+          .trust-bar { gap: 14px !important; padding: 6px 12px !important; font-size: 12px !important; }
+          .trust-bar-extra { display: none !important; }
         }
         @media (min-width: 1001px) {
           .mobile-menu { display: none !important; }
@@ -65,10 +71,10 @@ export default function Nav() {
       </div>
 
       {/* Main header */}
-      <header style={{ background: "rgba(255,255,255,.97)", borderBottom: "2px solid #e63946", padding: "10px 20px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 5px 20px rgba(0,0,0,.07)", backdropFilter: "blur(12px)" }}>
+      <header className="site-header" style={{ background: "rgba(255,255,255,.97)", borderBottom: "2px solid #e63946", padding: "10px 20px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 5px 20px rgba(0,0,0,.07)", backdropFilter: "blur(12px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
           <Link href="/" style={{ textDecoration: "none" }}>
-            <Image src="/logo.png" alt="R Complete Auto Care" width={150} height={65} sizes="150px" quality={75} preload style={{ objectFit: "contain", filter: "brightness(0)" }} />
+            <Image src="/logo.png" alt="R Complete Auto Care" width={150} height={65} sizes="150px" quality={75} preload className="site-logo" style={{ objectFit: "contain", filter: "brightness(0)" }} />
           </Link>
           <div className="header-hours" style={{ paddingLeft: "18px", borderLeft: "1px solid #ddd", color: "#555", fontSize: "12px", lineHeight: 1.5 }}>
             <strong style={{ display: "block", color: "#1a1a1a" }}>Open Mon–Fri 8–6</strong>
@@ -167,7 +173,7 @@ export default function Nav() {
       )}
 
       {/* Trust Bar */}
-      <div style={{
+      <div className="trust-bar" style={{
         background: "#c92f3b",
         color: "#fff",
         textAlign: "center",
@@ -181,8 +187,8 @@ export default function Nav() {
       }}>
         <span>⭐ {RATING} Google Rating</span>
         <span>✓ Extended Warranty Accepted</span>
-        <span>✓ {SAME_DAY_COPY}</span>
-        <span>📞 <a href="tel:2192622711" style={{ color: "#fff", textDecoration: "none" }}>(219) 262-2711</a></span>
+        <span className="trust-bar-extra">✓ {SAME_DAY_COPY}</span>
+        <span className="trust-bar-extra">📞 <a href="tel:2192622711" style={{ color: "#fff", textDecoration: "none" }}>(219) 262-2711</a></span>
       </div>
     </>
   );

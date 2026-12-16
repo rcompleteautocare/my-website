@@ -24,7 +24,6 @@ import FaqAccordion from "./components/FaqAccordion";
 import FinancingPlaceholder from "./components/FinancingPlaceholder";
 import ReviewsWidget from "./components/ReviewsWidget";
 import ShopAddressCard from "./components/ShopAddressCard";
-import StickyMobileCta from "./components/StickyMobileCta";
 import TrustBadges from "./components/TrustBadges";
 import styles from "./home.module.css";
 import { SERVICE_AREAS, CITY_PAGE_HREFS, WARRANTY_PROVIDERS, SAME_DAY_COPY, SHOP_WARRANTY } from "@/lib/business";
@@ -426,7 +425,6 @@ export default function Home() {
           }).replace(/</g, "\\u003c"),
         }}
       />
-      <StickyMobileCta />
     </div>
   );
 }

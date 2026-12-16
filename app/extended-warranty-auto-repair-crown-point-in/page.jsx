@@ -4,6 +4,8 @@ import ServiceSchema from '../components/ServiceSchema'
 import Link from 'next/link'
 import FaqAccordion from '../components/FaqAccordion'
 import { SERVICE_AREAS, WARRANTY_PROVIDERS } from '@/lib/business'
+import BookButton from "@/components/BookButton";
+import ShopPhotos from "@/app/components/ShopPhotos";
 
 export const metadata = {
   title: 'Warranty Claim Help Crown Point, IN | R Complete Auto Care',
@@ -77,6 +79,7 @@ export default function ExtendedWarrantyRepair() {
           contract-defined customer responsibility. Call (219) 262-2711 before you do anything else.
         </p>
         <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — We&apos;ll Fight for Your Claim</a>
+        <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
         <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
         <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
 
@@ -199,11 +202,14 @@ export default function ExtendedWarrantyRepair() {
           <li><Link href="/car-overheating-crown-point-in">Car Overheating Crown Point →</Link></li>
           <li><Link href="/auto-repair-crown-point-in">Auto Repair Crown Point, IN →</Link></li>
         </ul>
+        <ShopPhotos bare />
+
 
         <h2>Extended Warranty Repair in Crown Point? Call Us First.</h2>
         <p>We verify your coverage before you bring the vehicle in and handle everything from pre-authorisation through final documentation.</p>
         <p>1305 E Summit St, Crown Point, IN 46307</p>
         <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a>
+        <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       </div>
     
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Warranty Claim Help Crown Point, IN\"}]}".replace(/</g, "\u003c") }} />

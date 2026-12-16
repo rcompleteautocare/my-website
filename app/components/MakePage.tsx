@@ -1,6 +1,8 @@
 import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { guidesForMake } from "@/lib/repair-guides";
 import { CheckCircle2, CircleAlert, Clock3, Gauge, ShieldCheck, Wrench } from "lucide-react";
 import MakeCta from "./MakeCta";
 import { getMakePage, MAKE_BASE_URL, MAKE_DIRECTORY, type MakePageData } from "@/lib/make-pages";
@@ -136,6 +138,11 @@ export default function MakePage({ slug }: { slug: string }) {
           <Link className={styles.textLink} href="/services/extended-warranty-repair">Learn about extended warranty repair support</Link>
         </section>
 
+        <div className={styles.photoBand}>
+          <figure><Image src="/images/repair-bay-1200x800.webp" alt="Service bays with vehicle lifts at R Complete Auto Care in Crown Point, IN" fill sizes="(max-width: 760px) 100vw, 50vw" quality={70} loading="lazy" /></figure>
+          <figure><Image src="/images/building-exterior-1200x800.webp" alt="Exterior of R Complete Auto Care auto repair shop in Crown Point, Indiana" fill sizes="(max-width: 760px) 100vw, 50vw" quality={70} loading="lazy" /></figure>
+        </div>
+
         <section className={styles.whySection}>
           <div><p className={styles.kicker}>Local, diagnostic-first care</p><h2>Why choose R Complete Auto Care?</h2></div>
           <div className={styles.whyGrid}>
@@ -164,6 +171,14 @@ export default function MakePage({ slug }: { slug: string }) {
           <div>
             {otherMakes.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
           </div>
+          {guidesForMake(page.make).length > 0 && (
+            <>
+              <p className={styles.kicker} style={{ marginTop: "8px" }}>{page.make} repair guides</p>
+              <div>
+                {guidesForMake(page.make).map((guide) => <Link key={guide.href} href={guide.href}>{guide.title}</Link>)}
+              </div>
+            </>
+          )}
         </section>
 
         <section className={styles.faqSection}>

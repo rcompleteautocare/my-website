@@ -4,6 +4,7 @@ import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT, CITY_PAGE_HREFS } from "@/lib/business";
+import ShopPhotos from "@/app/components/ShopPhotos";
 
 export const metadata = {
   title: "Crown Point Auto Repair | Same-Day Diagnostics Available",
@@ -143,6 +144,8 @@ export default function CrownPoint() {
           </div>
         ))}
       </section>
+
+      <ShopPhotos />
 
       <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Crown Point&apos;s Trusted Auto Repair Shop</h2>

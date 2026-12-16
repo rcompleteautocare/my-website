@@ -4,6 +4,8 @@ import ServiceSchema from '../components/ServiceSchema'
 import FaqAccordion from '../components/FaqAccordion'
 import FaqSchema from '../components/FaqSchema'
 import { SERVICE_AREAS, SAME_DAY_COPY } from '@/lib/business'
+import BookButton from "@/components/BookButton";
+import ShopPhotos from "@/app/components/ShopPhotos";
 export const metadata = {
   title: 'Car Overheating in Crown Point, IN | R Complete Auto Care',
   description:
@@ -76,6 +78,7 @@ export default function CarOverheating() {
         Do not keep driving.
       </p>
       <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — Pull Over First, Then Call</a>
+      <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
       <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
 
@@ -228,11 +231,14 @@ export default function CarOverheating() {
         <li><Link href="/auto-repair-crown-point-in">Auto Repair Crown Point, IN →</Link></li>
       </ul>
 
+      <ShopPhotos bare />
+
       {/* ── BOTTOM CTA ── */}
       <h2>Car Overheating in Crown Point? Pull Over and Call Us.</h2>
       <p>Same-day diagnostics. We find the root cause before recommending a single repair. Extended warranty accepted.</p>
       <p>1305 E Summit St, Crown Point, IN 46307</p>
       <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a></div>
+      <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Car Overheating in Crown Point, IN\"}]}".replace(/</g, "\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"name\":\"What to Do If Your Car Is Overheating\",\"description\":\"Immediate actions and diagnostic process for overheating in Crown Point, IN.\",\"totalTime\":\"PT1H\",\"step\":[{\"@type\":\"HowToStep\",\"position\":1,\"name\":\"Pull over safely and shut off the engine\",\"text\":\"Continued driving with the temp gauge in the red can warp the head and crack the block in minutes.\"},{\"@type\":\"HowToStep\",\"position\":2,\"name\":\"Do not open a hot radiator cap\",\"text\":\"Coolant under pressure at 230°F+ will scald. Wait at least 30 minutes before opening.\"},{\"@type\":\"HowToStep\",\"position\":3,\"name\":\"Call (219) 262-2711 for recovery advice\",\"text\":\"We can tell you whether a short drive to the shop is safe or if you need a tow.\"},{\"@type\":\"HowToStep\",\"position\":4,\"name\":\"Cooling system pressure test\",\"text\":\"We pressurize the system and look for external and internal leaks.\"},{\"@type\":\"HowToStep\",\"position\":5,\"name\":\"Thermostat, fan clutch, and water pump testing\",\"text\":\"We confirm mechanical components are doing their job before replacing them.\"},{\"@type\":\"HowToStep\",\"position\":6,\"name\":\"Head gasket and combustion leak test\",\"text\":\"A chemical block tester confirms or rules out combustion gases in the cooling system.\"},{\"@type\":\"HowToStep\",\"position\":7,\"name\":\"Root cause confirmed — approval — repair\",\"text\":\"We explain the fault, quote the repair, and fix it only after you approve.\"}]}".replace(/</g, "\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/car-overheating-crown-point-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/car-overheating-crown-point-in\",\"name\":\"Car Overheating in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
