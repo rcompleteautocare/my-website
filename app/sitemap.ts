@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "honda-ridgeline-repair-crown-point-in": "2026-11-19",
     "honda-check-engine-light-diagnostics-crown-point-in": "2026-11-19",
     "chevrolet-silverado-repair-crown-point-in": "2026-11-19",
+    "ford-escape-repair-crown-point-in": "2026-12-15",
+    "jeep-grand-cherokee-repair-crown-point-in": "2026-12-15",
   };
   const generatedDate = (slug: string) => GENERATED_OVERRIDES[slug] ?? GENERATED_DEFAULT;
 
