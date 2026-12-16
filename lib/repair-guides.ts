@@ -348,6 +348,10 @@ export const repairGuides = {
     system: "valvetrain or exhaust",
     service: "/services/engine-repair",
     serviceLabel: "Engine repair in Crown Point",
+    meta: {
+      title: "Jeep 3.6 Pentastar Ticking: Common Causes | Crown Point, IN",
+      description: "What a tick from a Jeep 3.6 Pentastar often comes from (rocker arms, lifters, exhaust leaks), how it is diagnosed and when to stop driving.",
+    },
     summary: "A rhythmic tick from the 3.6L Pentastar V6: telling normal injector noise from a failing rocker arm or an exhaust leak, and why a misfire code changes the urgency.",
     intro: "A ticking 3.6L Pentastar is not always a problem. Injectors and the purge valve tick normally. A tick that is new, getting louder, or accompanied by a misfire code often points to a failing rocker arm, and that should be confirmed before it damages the camshaft.",
     background: [

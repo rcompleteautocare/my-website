@@ -2,6 +2,7 @@ import { publicRobots } from "@/lib/deployment";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PLACE_CID } from "@/lib/place";
 import {
   ArrowRight,
   CalendarDays,
@@ -396,6 +397,20 @@ export default function Home() {
           <h2>Before you bring in your vehicle.</h2>
         </div>
         <FaqAccordion faqs={faqs} />
+      </section>
+
+      <section className={styles.section} aria-label="Google reviews and financing">
+        <div className={styles.sectionHeading}>
+          <p className={styles.kicker}>What customers say</p>
+          <h2>{RATING} stars from {REVIEW_COUNT} Google reviews.</h2>
+          <p>Read every review on Google, unfiltered. Need to spread out a repair? Pay-over-time options are available, subject to lender approval.</p>
+        </div>
+        <div className={styles.centeredLink}>
+          <a href={`https://www.google.com/maps?cid=${PLACE_CID}`} target="_blank" rel="noopener noreferrer">Read our Google reviews <ArrowRight aria-hidden="true" size={17} /></a>
+        </div>
+        <div className={styles.centeredLink}>
+          <Link href="/financing">See repair financing options <ArrowRight aria-hidden="true" size={17} /></Link>
+        </div>
       </section>
 
       <section className={styles.finalCta}>

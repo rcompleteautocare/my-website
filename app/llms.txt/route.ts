@@ -1,4 +1,4 @@
-import { RATING } from "@/lib/rating";
+import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import { EXPERIENCE_CLAIM, SERVICE_AREAS, WARRANTY_PROVIDERS, OWNER_EMAIL } from "@/lib/business";
 
 // AI-crawler index (/llms.txt). Served as a prerendered static file at build
@@ -21,7 +21,8 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - Email: ${OWNER_EMAIL}
 - Website: https://www.rcompleteautocare.com
 - Hours: Monday–Friday 8:00 AM–6:00 PM, Saturday 8:00 AM–2:00 PM, Sunday Closed
-- Google Rating: ${RATING} stars
+- Google Rating: ${RATING} stars from ${REVIEW_COUNT} Google reviews
+- Last updated: 2026-12-16
 - Estimate process: Upfront digital estimates are provided after diagnosis and before authorized work begins
 - Experience: ${EXPERIENCE_CLAIM}
 - Certifications: Licensed auto repair facility; extended warranty approved shop
