@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import StickyMobileCta from "./components/StickyMobileCta";
 import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import SiteTracking from "@/components/SiteTracking";
 import LeadTracking from "./components/LeadTracking";
@@ -215,6 +216,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main>{children}</main>
         <Footer />
+        <StickyMobileCta />
         {productionBuild && <SiteTracking adsTagId={ADS_TAG_ID} gaMeasurementId={GA_MEASUREMENT_ID} />}
         {productionBuild && <LeadTracking />}
       </body>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_SHORT } from "@/lib/business";
+import ShopPhotos from "@/app/components/ShopPhotos";
 
 export const metadata = {
   title: "Merrillville Auto Repair, 10 Min Away | R Complete Auto Care",
@@ -134,6 +135,8 @@ export default function Merrillville() {
           </div>
         ))}
       </section>
+
+      <ShopPhotos />
 
       <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Merrillville Drivers — Call Us Today!</h2>

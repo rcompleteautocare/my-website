@@ -154,6 +154,12 @@ Default to **server components** (no directive) — this keeps content in the
 server-rendered HTML for crawlers. Add `"use client"` only when a component
 needs state/effects/browser APIs (`Nav`, `Contact` form, `BookButton`,
 `ReviewsWidget`).
+- `StickyMobileCta` (the phone-only Call / Schedule bar) is rendered once in
+  the root layout, so every public page has it. It hides itself on `/book`,
+  `/login` and `/command-center`. Do not render it again inside a page.
+- `ServicePageExtras` (shop photos plus links to related repair guides and
+  warranty provider guides) goes on every service page above `ServiceFaqHub`;
+  `ShopPhotos` is the same photo block for city and symptom pages.
 - `FaqAccordion` is a **server component** built on native
   `<details>`/`<summary>`. Keep it that way: an earlier client version rendered
   answers as `<p hidden>`, which hid every answer from crawlers and no-JS users.

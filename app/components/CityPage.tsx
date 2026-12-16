@@ -3,6 +3,7 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import FaqSchema from "@/app/components/FaqSchema";
 import { SERVICE_AREAS, EXPERIENCE_SHORT } from "@/lib/business";
+import ShopPhotos from "@/app/components/ShopPhotos";
 
 // Shared layout for city landing pages (Dyer, Munster, Valparaiso). Same
 // sections and look as the hand-built city pages such as
@@ -139,6 +140,8 @@ export default function CityPage({ data }: { data: CityPageData }) {
           </div>
         ))}
       </section>
+
+      <ShopPhotos />
 
       <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>{city} Drivers — Call Us Today</h2>

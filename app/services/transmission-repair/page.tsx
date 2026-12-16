@@ -28,6 +28,7 @@ import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import { RepairRebuildReplace, TransmissionPhotos, TransmissionReviews } from "@/app/components/TransmissionEvidence";
 import { SERVICE_AREAS, AREA_SERVED_SCHEMA } from "@/lib/business";
+import ServicePageExtras from "@/app/components/ServicePageExtras";
 // This page's own FAQs. Rendered (and emitted as the page's single FAQPage
 // schema) by <ServiceFaqHub>, which appends the shared service questions this
 // page does not already answer — see lib/service-faqs.ts.
@@ -59,7 +60,7 @@ export default function TransmissionRepair() {
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
-        <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+        <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
         </BookButton>
         {/* Financing sits with the primary CTA: cost is the main objection on this page. */}
@@ -183,6 +184,8 @@ export default function TransmissionRepair() {
 
 
       <RelatedServices slug="transmission-repair" />
+      <ServicePageExtras slug="transmission-repair" />
+
       <ServiceFaqHub slug="transmission-repair" faqs={FAQS} />
 
       {/* Final CTA */}
@@ -193,6 +196,9 @@ export default function TransmissionRepair() {
         <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
+        <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+          Book Online
+        </BookButton>
       </section>
 
 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

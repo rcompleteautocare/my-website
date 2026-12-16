@@ -402,3 +402,23 @@ export const repairGuides = {
 } as const satisfies Record<string, RepairGuide>;
 
 export type RepairGuideSlug = keyof typeof repairGuides;
+
+export type GuideLink = { href: string; title: string };
+
+const GUIDE_ENTRIES = Object.entries(repairGuides) as [RepairGuideSlug, RepairGuide][];
+
+/** Repair guides written for a make, e.g. "Honda" → the Honda CR-V guide. */
+export function guidesForMake(make: string): GuideLink[] {
+  return GUIDE_ENTRIES.filter(([, guide]) => guide.vehicle.startsWith(make)).map(([slug, guide]) => ({
+    href: `/repair-guides/${slug}`,
+    title: guide.title,
+  }));
+}
+
+/** Repair guides whose related service page is `servicePath` (e.g. "/services/engine-repair"). */
+export function guidesForService(servicePath: string): GuideLink[] {
+  return GUIDE_ENTRIES.filter(([, guide]) => guide.service === servicePath).map(([slug, guide]) => ({
+    href: `/repair-guides/${slug}`,
+    title: guide.title,
+  }));
+}

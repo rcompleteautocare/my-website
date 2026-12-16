@@ -26,6 +26,8 @@ import RelatedServices from "@/app/components/RelatedServices";
 import ServiceFaqHub from "@/app/components/ServiceFaqHub";
 import FinancingCallout from "@/app/components/FinancingCallout";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT, SERVICE_AREAS, AREA_SERVED_SCHEMA } from "@/lib/business";
+import BookButton from "@/components/BookButton";
+import ServicePageExtras from "@/app/components/ServicePageExtras";
 // This page's own FAQs. Rendered (and emitted as the page's single FAQPage
 // schema) by <ServiceFaqHub>, which appends the shared service questions this
 // page does not already answer — see lib/service-faqs.ts.
@@ -56,6 +58,9 @@ export default function EngineRepair() {
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
+        <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+          Book Online
+        </BookButton>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
       </section>
 
@@ -188,6 +193,8 @@ export default function EngineRepair() {
 
 
       <RelatedServices slug="engine-repair" />
+      <ServicePageExtras slug="engine-repair" />
+
       <ServiceFaqHub slug="engine-repair" faqs={FAQS} />
 
       {/* Final CTA */}
@@ -198,6 +205,9 @@ export default function EngineRepair() {
         <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
           📞 Call (219) 262-2711
         </a>
+        <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+          Book Online
+        </BookButton>
       </section>
 
 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

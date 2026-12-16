@@ -297,3 +297,15 @@ main :where(form input, form select, form textarea, form button):not(.cc *) {
 /* Use the full scroll area for vehicle notes so cursor movement does not recenter the page. */
 html:has(#primary_concern:focus, #additional_concerns:focus) { scroll-padding-block: 0; }
 main :is(#primary_concern, #additional_concerns) { scroll-margin-block: 0; }
+
+/* Secondary booking button beside .cta-button on the symptom pages. */
+.cta-button.cta-button-outline { background: transparent; color: #1a1a1a !important; border: 2px solid #1a1a1a; padding: 12px 26px; margin-left: 12px; }
+.cta-button.cta-button-outline:hover { background: #1a1a1a; color: #fff !important; }
+@media (max-width: 600px) {
+  .cta-button.cta-button-outline { margin-left: 0; }
+}
+/* Footer links are 13px text; on touch screens give each one a 24px+ target. */
+@media (max-width: 1000px) {
+  footer a { padding: 6px 0; }
+  footer a[aria-label] { padding: 6px; }
+}
