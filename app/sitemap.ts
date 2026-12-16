@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/auto-repair-merrillville-in`, lastModified: "2026-12-11", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-cedar-lake-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-lowell-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/auto-repair-hobart-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/auto-repair-hobart-in`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-dyer-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-munster-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/auto-repair-valparaiso-in`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
