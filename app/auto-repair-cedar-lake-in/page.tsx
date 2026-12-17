@@ -5,6 +5,8 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_SHORT } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Auto Repair in Cedar Lake, IN | R Complete Auto Care",
@@ -72,6 +74,8 @@ export default function CedarLake() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop Cedar Lake Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           Cedar Lake is a different driving environment than the commuter towns to the north. A lot of unpaved driveways and gravel shoulders, seasonal towing of boats and campers out to Lake Dalecarlia or the lake itself, and plenty of older pickups and SUVs still in daily service. The repair patterns reflect that — suspension and steering issues, cooling-system stress from towing, and trailer-hitch electrical problems are what we see most from Cedar Lake vehicles.
@@ -126,6 +130,8 @@ export default function CedarLake() {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area="Cedar Lake" />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near Cedar Lake, IN</h2>
         {FAQS.map(item => (

@@ -4,6 +4,8 @@ import ServiceSchema from "@/app/components/ServiceSchema";
 import FaqSchema from "@/app/components/FaqSchema";
 import { SERVICE_AREAS, EXPERIENCE_SHORT } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 // Shared layout for city landing pages (Dyer, Munster, Valparaiso). Same
 // sections and look as the hand-built city pages such as
@@ -89,6 +91,8 @@ export default function CityPage({ data }: { data: CityPageData }) {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>{data.introHeading}</h2>
         {data.intro.map((paragraph, i) => (
           <p key={i} style={{ lineHeight: 1.8, color: "#444", marginBottom: i === data.intro.length - 1 ? "40px" : "20px" }}>
@@ -131,6 +135,8 @@ export default function CityPage({ data }: { data: CityPageData }) {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area={city} />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near {city}, IN</h2>
         {faqs.map((item) => (

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { guidesForMake } from "@/lib/repair-guides";
 import { CheckCircle2, CircleAlert, Clock3, Gauge, ShieldCheck, Wrench } from "lucide-react";
 import MakeCta from "./MakeCta";
+import ShopFacts from "./ShopFacts";
+import { withDiagnosticAnchors } from "@/lib/diagnostic-info";
 import { getMakePage, MAKE_BASE_URL, MAKE_DIRECTORY, type MakePageData } from "@/lib/make-pages";
 import { MODEL_PAGES } from "@/lib/model-pages";
 import styles from "../honda.module.css";
@@ -53,7 +55,8 @@ const schema = (page: MakePageData) => {
 };
 
 export default function MakePage({ slug }: { slug: string }) {
-  const page = getMakePage(slug);
+  const base = getMakePage(slug);
+  const page = withDiagnosticAnchors(base, base.make);
   const schemas = schema(page);
   const otherMakes = MAKE_DIRECTORY.filter((entry) => entry.href !== `/${page.slug}`);
   const models = MODEL_PAGES.filter((entry) => entry.makeSlug === page.slug);
@@ -77,6 +80,8 @@ export default function MakePage({ slug }: { slug: string }) {
       </header>
 
       <div className={styles.content}>
+        <ShopFacts />
+
         <section className={styles.textSection}>
           <p className={styles.kicker}>Start with the exact vehicle</p>
           <h2>Diagnostic-first {page.make} service in Crown Point</h2>

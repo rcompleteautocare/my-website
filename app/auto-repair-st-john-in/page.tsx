@@ -4,6 +4,8 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Auto Repair in St. John, IN | R Complete Auto Care",
@@ -69,6 +71,8 @@ export default function StJohn() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop St. John Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           If you&apos;re looking for honest, expert auto repair near St. John, Indiana, R Complete Auto Care in Crown Point is just about 10 minutes away at 1305 E Summit St. We&apos;re a diagnostic-first shop — meaning we find the real problem before recommending any repair. No guesswork, no unnecessary work.
@@ -123,6 +127,8 @@ export default function StJohn() {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area="St. John" />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near St. John, IN</h2>
         {FAQS.map(item => (

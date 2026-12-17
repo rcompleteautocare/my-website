@@ -5,6 +5,8 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Schererville Auto Repair, 15 Min Away | R Complete Auto Care",
@@ -72,6 +74,8 @@ export default function Schererville() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop Schererville Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           If you&apos;re looking for honest, expert auto repair near Schererville, Indiana, R Complete Auto Care in Crown Point is just about 15 minutes away at 1305 E Summit St. We&apos;re a diagnostic-first shop — meaning we find the real problem before recommending any repair. No guesswork, no unnecessary work, just honest answers.
@@ -126,6 +130,8 @@ export default function Schererville() {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area="Schererville" />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near Schererville, IN</h2>
         {FAQS.map(item => (
