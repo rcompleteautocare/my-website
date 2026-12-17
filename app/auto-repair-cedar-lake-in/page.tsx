@@ -54,7 +54,7 @@ export default function CedarLake() {
           Auto Repair Near Cedar Lake, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
-          Diagnostic-first repair shop 10 minutes east of Lake Dalecarlia. Honest quotes on suspension, towing and trailer systems, and the kind of rural-road wear Cedar Lake drivers actually see.
+          R Complete Auto Care is a diagnostic-first repair shop about 12–15 minutes from Cedar Lake at 1305 E Summit St in Crown Point, via IN-2 or West 133rd Ave. We repair rural-road suspension wear and towing-related problems, can arrange a tow through local partners, and accept most extended warranties. Call (219) 262-2711.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
@@ -63,7 +63,7 @@ export default function CedarLake() {
           Book Online
         </BookButton>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
-          1305 E Summit St, Crown Point, IN 46307 · About 10 minutes from Cedar Lake · Mon–Fri 8am–6pm · Sat 8am–2pm
+          1305 E Summit St, Crown Point, IN 46307 · About 12–15 minutes from Cedar Lake · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
       </section>
 
@@ -86,7 +86,7 @@ export default function CedarLake() {
   Cedar Lake&apos;s rural roads and the IN-2 corridor see a different kind of wear than the highway commuters to the north — more gravel road debris, more pothole damage from county roads that don&apos;t get resurfaced as frequently, and more towing and hauling from trucks and SUVs used for Lake Dalecarlia and Cedar Lake access. Suspension and steering components take a beating on those roads, and we see it regularly in the vehicles that come in from that area.
 </p>
 <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
-  The drive from Cedar Lake to our shop is easy — IN-2 East straight into Crown Point, about 10 minutes from the Parrish Avenue area. We serve drivers from throughout the Cedar Lake, Lowell, and Hebron corridor who want a diagnostic-first shop rather than the nearest parts-swapper.
+  The drive from Cedar Lake to our shop is easy — take IN-2 east into Crown Point, about 12–15 minutes from most Cedar Lake neighborhoods. We serve drivers from throughout the Cedar Lake, Lowell, and Hebron corridor who want a diagnostic-first shop rather than the nearest parts-swapper.
 </p>
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Auto Repair Services for Cedar Lake Drivers</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "16px", marginBottom: "40px" }}>
@@ -114,7 +114,7 @@ export default function CedarLake() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "24px" }}>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>📍 Address</div>
-              <div style={{ lineHeight: 1.8, color: "#444" }}>1305 E Summit St<br />Crown Point, IN 46307<br /><span style={{ fontSize: "13px", color: "#666" }}>~10 min from Cedar Lake</span></div>
+              <div style={{ lineHeight: 1.8, color: "#444" }}>1305 E Summit St<br />Crown Point, IN 46307<br /><span style={{ fontSize: "13px", color: "#666" }}>~12–15 min from Cedar Lake</span></div>
             </div>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>🕐 Hours</div>
@@ -140,7 +140,7 @@ export default function CedarLake() {
 
       <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Cedar Lake Drivers — Call Us Today!</h2>
-        <p style={{ marginBottom: "8px", color: "inherit" }}>Just 10 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>About 12–15 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
         <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
         <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
@@ -152,7 +152,7 @@ export default function CedarLake() {
 
     <FaqSchema faqs={FAQS} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auto Repair Cedar Lake, IN\"}]}".replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-cedar-lake-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-cedar-lake-in\",\"name\":\"Auto Repair Cedar Lake, IN | R Complete Auto Care\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-cedar-lake-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-cedar-lake-in\",\"name\":\"Auto Repair Cedar Lake, IN | R Complete Auto Care\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
     <ServiceSchema name="Auto Repair Near Cedar Lake, IN" serviceType="Auto repair" path="/auto-repair-cedar-lake-in" />
   </div>
   );

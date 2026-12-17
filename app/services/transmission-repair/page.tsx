@@ -52,7 +52,8 @@ export default function TransmissionRepair() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Transmission Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Transmission repair scope depends entirely on the actual problem — a solenoid or sensor fix is a far smaller repair than the full rebuild it becomes later. We diagnose first so you don&apos;t authorize a rebuild you don&apos;t need. Transmission repairs are among the most commonly covered items on extended warranty plans.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care diagnoses and repairs automatic, manual and CVT transmissions in Crown Point, IN. A solenoid or sensor fix is a far smaller job than a rebuild, so we test first and you approve the estimate before any repair begins. Transmission repairs are among the most commonly covered items on extended warranty plans. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Transmission problems are serious — but the wrong diagnosis makes them even worse. We find the real cause before recommending a rebuild or replacement.
@@ -223,8 +224,8 @@ export default function TransmissionRepair() {
     { "@type": "ListItem", "position": 3, "name": "Transmission Repair" }
   ]
 }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/transmission-repair#service\",\"name\":\"Transmission Repair\",\"serviceType\":\"Transmission Repair\",\"url\":\"https://www.rcompleteautocare.com/services/transmission-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/transmission-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/transmission-repair\",\"name\":\"Transmission Repair in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/transmission-repair#service\",\"name\":\"Transmission Repair\",\"serviceType\":\"Transmission Repair\",\"url\":\"https://www.rcompleteautocare.com/services/transmission-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/transmission-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/transmission-repair\",\"name\":\"Transmission Repair in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

@@ -51,7 +51,8 @@ export default function OilChangeMaintenance() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Oil Change & Maintenance in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Oil service is matched to the vehicle&apos;s required oil specification and capacity and includes a multi-point inspection. Call ahead for same-day availability and an upfront estimate.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: Most oil changes at R Complete Auto Care in Crown Point, IN take 30–60 minutes. We match conventional or synthetic oil to your vehicle&apos;s required specification and include a multi-point inspection. Call ahead for same-day availability: (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Conventional and synthetic oil changes with a thorough multi-point inspection — so you know what&apos;s coming before it becomes an emergency.
@@ -217,8 +218,8 @@ export default function OilChangeMaintenance() {
     { "@type": "ListItem", "position": 3, "name": "Oil Change & Maintenance" }
   ]
 }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance#service\",\"name\":\"Oil Change & Maintenance\",\"serviceType\":\"Oil Change and Maintenance\",\"url\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance\",\"name\":\"Oil Change & Maintenance in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance#service\",\"name\":\"Oil Change & Maintenance\",\"serviceType\":\"Oil Change and Maintenance\",\"url\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/oil-change-maintenance\",\"name\":\"Oil Change & Maintenance in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

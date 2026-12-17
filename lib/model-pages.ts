@@ -48,7 +48,7 @@ const models: ModelPageData[] = [
       "Chevrolet Silverado diagnostics in Crown Point, IN — AFM/DFM lifters, 8-speed shudder, 5.3L/6.2L oil consumption, cooling and Duramax concerns. (219) 262-2711.",
     eyebrow: "Chevrolet Silverado service in Crown Point",
     heading: "Chevrolet Silverado Repair and Diagnostics in Crown Point, IN",
-    tldr: "R Complete Auto Care diagnoses and repairs the Chevrolet Silverado at our Crown Point, IN shop — from GMT800 and GMT900 trucks to K2XX and T1XX 5.3L, 6.2L, and Duramax platforms. We identify the exact engine and transmission and test the system before recommending parts, handle extended-warranty claims, and serve Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.",
+    tldr: "R Complete Auto Care diagnoses and repairs the Chevrolet Silverado at 1305 E Summit St, Crown Point, IN 46307, including 4.8L, 5.3L and 6.2L V8s and Duramax diesels. We test before recommending parts, straightforward inspections are often same-day, and we handle extended warranty claims. Call (219) 262-2711.",
     intro:
       "Silverado generations span very different engines, transmissions, and 4WD systems, so the right test plan for a lifter tick is not the same as for a shift shudder or a coolant smell. We confirm the exact powertrain — 4.8L, 5.3L, or 6.2L gas, or Duramax diesel — before testing what your truck is actually doing.",
     problems: [
@@ -58,7 +58,7 @@ const models: ModelPageData[] = [
           "Active Fuel Management and Dynamic Fuel Management lifters can collapse on many Silverado V8s, producing a tick, misfire, or a dead cylinder. We confirm the affected cylinder with scan data and mechanical testing before recommending lifter and camshaft work, rather than assuming every tick is the same failure.",
       },
       {
-        name: "8-speed (8L90/8L45) shudder or harsh shifting",
+        name: "8-speed (8L90) shudder or harsh shifting",
         detail:
           "The 8-speed automatic in K2XX and early T1XX trucks can shudder or shift harshly, often tied to fluid condition and valve-body wear. We road test, inspect the fluid using the correct procedure, and scan before recommending a fluid service or repair.",
       },
@@ -109,7 +109,17 @@ const models: ModelPageData[] = [
       {
         question: "Do you repair the Chevrolet Silverado in Crown Point?",
         answer:
-          "Yes. R Complete Auto Care diagnoses and repairs the Silverado — 4.8L, 5.3L, and 6.2L V8s and Duramax diesel — at our Crown Point, IN shop, and we serve St. John, Schererville, Merrillville, and Cedar Lake.",
+          "Yes. R Complete Auto Care repairs the Silverado, including 4.8L, 5.3L, and 6.2L V8s and Duramax diesels, at 1305 E Summit St, Crown Point, IN 46307. We are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711 or book online.",
+      },
+      {
+        question: "Which Silverado engines have AFM or DFM lifters?",
+        answer:
+          "Mainly the 5.3L and 6.2L V8s. Many 2007 and newer trucks use Active Fuel Management (AFM), and many 2019 and newer trucks use Dynamic Fuel Management (DFM). It varies by engine and year, so we confirm yours before testing for a lifter fault.",
+      },
+      {
+        question: "How long does Silverado diagnosis take?",
+        answer:
+          "Straightforward inspections are often same-day. An intermittent lifter, transmission, or diesel-emissions concern can need more testing, and repair time then depends on parts and access. We give you a timeline before you approve work.",
       },
       {
         question: "My Silverado has a lifter tick — does it need a camshaft?",
@@ -150,10 +160,10 @@ const models: ModelPageData[] = [
     shortName: "Ford F-150",
     title: "Ford F-150 Repair Crown Point, IN | R Complete Auto Care",
     description:
-      "Ford F-150 diagnostics in Crown Point, IN — EcoBoost cam phasers, boost misfires, 10-speed shifting, 3.5L water pump, and IWE 4x4 concerns. (219) 262-2711.",
+      "Ford F-150 diagnostics in Crown Point, IN — EcoBoost cam phasers, boost misfires, 10-speed shifting, coolant leaks, and IWE 4x4 concerns. (219) 262-2711.",
     eyebrow: "Ford F-150 service in Crown Point",
     heading: "Ford F-150 Repair and Diagnostics in Crown Point, IN",
-    tldr: "R Complete Auto Care diagnoses and repairs the Ford F-150 at our Crown Point, IN shop — 2.7L and 3.5L EcoBoost, 5.0L Coyote V8, and PowerBoost hybrid trucks. We confirm the exact engine and transmission and test the system before recommending parts, handle extended-warranty claims, and serve Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.",
+    tldr: "R Complete Auto Care diagnoses and repairs the Ford F-150 at 1305 E Summit St, Crown Point, IN 46307, including 2.7L and 3.5L EcoBoost, 5.0L Coyote and PowerBoost hybrid trucks. We test before recommending parts, straightforward inspections are often same-day, and we handle extended warranty claims. Call (219) 262-2711.",
     intro:
       "F-150 generations use very different engines and transmissions, so a cold-start rattle, a boost-related misfire, and a harsh shift each point to a different investigation. We confirm whether your truck is a 2.7L or 3.5L EcoBoost, a 5.0L Coyote, or a PowerBoost hybrid before testing what it is actually doing.",
     problems: [
@@ -173,9 +183,9 @@ const models: ModelPageData[] = [
           "The 10-speed automatic can shift harshly — often a 1-2 or downshift clunk — or shudder, tied to fluid condition, valve-body wear, or software. We road test, inspect the fluid, and scan before recommending a service or repair.",
       },
       {
-        name: "3.5L EcoBoost internal water pump and coolant loss",
+        name: "EcoBoost coolant leaks and coolant loss",
         detail:
-          "Some 3.5L EcoBoost engines use a timing-chain-driven internal water pump; a failure can allow coolant loss without an obvious external leak. We pressure-test and inspect for coolant intrusion before concluding the cause.",
+          "Coolant can escape from the water pump, hoses and fittings, the radiator, or the turbocharger coolant lines, and a small leak can burn off before it leaves a puddle. We pressure-test the system and find the source before recommending parts.",
       },
       {
         name: "IWE 4x4 grinding and electrical actuator faults",
@@ -214,7 +224,17 @@ const models: ModelPageData[] = [
       {
         question: "Do you repair the Ford F-150 in Crown Point?",
         answer:
-          "Yes. R Complete Auto Care diagnoses and repairs the F-150 — 2.7L and 3.5L EcoBoost, 5.0L Coyote, and PowerBoost hybrid — at our Crown Point, IN shop, and we serve St. John, Schererville, Merrillville, and Cedar Lake.",
+          "Yes. R Complete Auto Care repairs the F-150, including 2.7L and 3.5L EcoBoost, 5.0L Coyote, and PowerBoost hybrid trucks, at 1305 E Summit St, Crown Point, IN 46307. We are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711 or book online.",
+      },
+      {
+        question: "Why does my F-150 10-speed shift hard or clunk?",
+        answer:
+          "Fluid condition, valve-body wear, and software can all cause harsh or clunking shifts on the 10R80 10-speed. We road test, inspect the fluid, and scan the transmission before recommending a service or repair.",
+      },
+      {
+        question: "How long does F-150 diagnosis take?",
+        answer:
+          "Straightforward inspections are often same-day. An intermittent phaser, boost, transmission, or cooling concern can need more testing, and repair time then depends on parts and access. We give you a timeline before you approve work.",
       },
       {
         question: "My F-150 rattles at cold start — is it the cam phasers?",

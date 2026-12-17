@@ -52,7 +52,7 @@ const SCHEMA = {
   "url": "https://www.rcompleteautocare.com/services",
   "name": "Auto Repair Services in Crown Point, IN",
   "description": "All services offered by R Complete Auto Care in Crown Point, Indiana.",
-  "dateModified": "2026-04-18",
+  "dateModified": "2026-12-16",
   "about": { "@id": "https://www.rcompleteautocare.com/#business" },
   "mainEntity": {
     "@type": "ItemList",
@@ -85,7 +85,7 @@ export default function ServicesIndex() {
           Auto Repair Services in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
-          In short: A diagnostic-first shop offering 11 services — from check-engine-light diagnostics and brake repair to full engine/transmission work and extended-warranty claims — all under one roof at 1305 E Summit St, Crown Point, IN.
+          In short: R Complete Auto Care is a diagnostic-first auto repair shop at 1305 E Summit St, Crown Point, IN 46307. We offer 11 services, from check engine light diagnostics and brake repair to engine and transmission work and extended warranty claims. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Every repair starts with a proper diagnostic. We find the real problem, give you a clear estimate, and fix it right the first time.

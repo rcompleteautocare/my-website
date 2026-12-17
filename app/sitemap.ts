@@ -6,9 +6,11 @@ import { repairGuides } from "@/lib/repair-guides";
 import { warrantyProviders } from "@/lib/warranty-providers";
 
 // lastModified is the date of the page's last real content change, taken from
-// git (`git log -1 --format=%cs -- <page file>`; for generated pages, the newer
-// of the lib data file and the shared page component). Update it by hand when
-// a page's content changes, and do not bump dates for pages that did not change.
+// git (`git log -1 --format=%cs -- <page file>`; for generated pages, the date
+// that page's own entry in the lib data file last changed). Update it by hand
+// when a page's content changes, and do not bump dates for pages that did not
+// change. Edits to shared boilerplate (call-to-action, address line, layout) do
+// not count as a content change.
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.rcompleteautocare.com";
 
@@ -16,9 +18,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // date unless the individual page changed later. List those here.
   const GENERATED_DEFAULT = "2026-10-21";
   const GENERATED_OVERRIDES: Record<string, string> = {
-    "honda-ridgeline-repair-crown-point-in": "2026-11-19",
-    "honda-check-engine-light-diagnostics-crown-point-in": "2026-11-19",
-    "chevrolet-silverado-repair-crown-point-in": "2026-11-19",
+    "honda-civic-repair-crown-point-in": "2026-12-16",
+    "honda-accord-repair-crown-point-in": "2026-12-16",
+    "honda-cr-v-repair-crown-point-in": "2026-12-16",
+    "honda-pilot-repair-crown-point-in": "2026-12-16",
+    "honda-odyssey-repair-crown-point-in": "2026-12-16",
+    "honda-ridgeline-repair-crown-point-in": "2026-12-16",
+    "honda-hr-v-repair-crown-point-in": "2026-12-16",
+    "honda-passport-repair-crown-point-in": "2026-12-16",
+    "honda-timing-belt-service-crown-point-in": "2026-12-16",
+    "honda-transmission-repair-crown-point-in": "2026-12-16",
+    "honda-engine-repair-crown-point-in": "2026-12-16",
+    "honda-check-engine-light-diagnostics-crown-point-in": "2026-12-16",
+    "honda-ac-repair-crown-point-in": "2026-12-16",
+    "honda-brake-repair-crown-point-in": "2026-12-16",
+    "chevrolet-silverado-repair-crown-point-in": "2026-12-16",
+    "ford-f-150-repair-crown-point-in": "2026-12-16",
     "ford-escape-repair-crown-point-in": "2026-12-15",
     "jeep-grand-cherokee-repair-crown-point-in": "2026-12-15",
   };
@@ -33,14 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   const core: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: "2026-12-09", changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/book`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/financing`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/fleet-services`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/services`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/services`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/diagnostics`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/check-engine-light`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/electrical-diagnostics`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
@@ -67,8 +82,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/check-engine-light-flashing-crown-point`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/transmission-slipping-crown-point-in`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/extended-warranty-auto-repair-crown-point-in`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/mechanic-near-me-crown-point`, lastModified: "2026-12-09", changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/honda-repair-crown-point-in`, lastModified: "2026-10-21", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/mechanic-near-me-crown-point`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/honda-repair-crown-point-in`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     ...HONDA_PAGES.map((page) => ({
       url: `${baseUrl}/${page.slug}`,
       lastModified: generatedDate(page.slug),

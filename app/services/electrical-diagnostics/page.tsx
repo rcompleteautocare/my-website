@@ -52,7 +52,8 @@ export default function ElectricalDiagnostics() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           Electrical Diagnostics in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Electrical diagnostics in Crown Point are completed the same day in most cases. Testing covers the battery, alternator, parasitic draw, wiring faults, sensors, and module issues, with findings and an estimate provided before authorized work.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care in Crown Point, IN completes most electrical diagnostics the same day. We test the battery, alternator, parasitic draw, wiring, sensors and modules, then give you the findings and an estimate before any repair begins. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Electrical problems are complex. We have the tools, equipment, and expertise to find the exact cause — and fix it right.
@@ -158,8 +159,8 @@ export default function ElectricalDiagnostics() {
     { "@type": "ListItem", "position": 3, "name": "Electrical Diagnostics" }
   ]
 }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics#service\",\"name\":\"Electrical Diagnostics\",\"serviceType\":\"Automotive Electrical Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics\",\"name\":\"Electrical Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics#service\",\"name\":\"Electrical Diagnostics\",\"serviceType\":\"Automotive Electrical Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/electrical-diagnostics\",\"name\":\"Electrical Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

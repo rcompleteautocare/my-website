@@ -49,7 +49,8 @@ export default function NoStartDiagnostics() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Car Won&apos;t Start in Crown Point, IN? We Find the Cause.
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: No-start diagnostics are completed same day in most cases. We test battery, starter, fuel delivery, spark, and electronic signals to find the exact cause — not guess with parts. Fuel pump, starter, and sensor failures are often covered by extended warranties.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care in Crown Point, IN finds the cause of most no-starts the same day. We test the battery, starter, fuel delivery, spark and electronic signals instead of guessing with parts. Fuel pump, starter and sensor failures are often covered by extended warranties. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           A no-start condition can have dozens of causes. We don&apos;t guess and replace parts — we diagnose the exact reason your car won&apos;t start before recommending any repair.
@@ -194,8 +195,8 @@ export default function NoStartDiagnostics() {
   ]
 }).replace(/</g, "\u003c") }} />
 
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics#service\",\"name\":\"No-Start Diagnostics\",\"serviceType\":\"No-Start Vehicle Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics\",\"name\":\"No-Start Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics#service\",\"name\":\"No-Start Diagnostics\",\"serviceType\":\"No-Start Vehicle Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/no-start-diagnostics\",\"name\":\"No-Start Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

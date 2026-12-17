@@ -63,7 +63,7 @@ export default function Hobart() {
           Auto Repair Near Hobart, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "620px", margin: "0 auto 32px" }}>
-          Hobart drivers trust R Complete Auto Care in Crown Point for diagnostic-first repair — about 15 minutes south via SR-51 or I-65. Honest answers, extended warranty work, and repairs that actually fix the problem.
+          Hobart drivers can reach R Complete Auto Care at 1305 E Summit St in Crown Point in about 15 minutes, via SR-51 and US-30 or I-65. We diagnose the cause before recommending a repair, welcome second opinions, and accept most extended warranties. Call (219) 262-2711.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
@@ -156,7 +156,7 @@ export default function Hobart() {
         mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       }).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auto Repair Hobart, IN\"}]}".replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-hobart-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-hobart-in\",\"name\":\"Auto Repair Hobart, IN | R Complete Auto Care\",\"dateModified\":\"2026-12-15\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-hobart-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-hobart-in\",\"name\":\"Auto Repair Hobart, IN | R Complete Auto Care\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\\u003c") }} />
       <ServiceSchema name="Auto Repair Near Hobart, IN" serviceType="Auto repair" path="/auto-repair-hobart-in" />
     </div>
   );

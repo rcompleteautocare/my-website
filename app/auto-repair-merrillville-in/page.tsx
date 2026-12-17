@@ -8,14 +8,14 @@ import ShopPhotos from "@/app/components/ShopPhotos";
 
 export const metadata = {
   title: "Merrillville Auto Repair, 10 Min Away | R Complete Auto Care",
-  description: "Auto repair near Merrillville, IN: diagnostic-first shop about 10 minutes away in Crown Point. Extended warranties accepted. Call (219) 262-2711.",
+  description: "Auto repair near Merrillville, IN: diagnostic-first shop about 10–12 minutes away in Crown Point. Extended warranties accepted. Call (219) 262-2711.",
   alternates: {
     canonical: "https://www.rcompleteautocare.com/auto-repair-merrillville-in",
   },
 
   openGraph: {
     title: "Merrillville Auto Repair, 10 Min Away | R Complete Auto Care",
-    description: "Auto repair near Merrillville, IN: diagnostic-first shop about 10 minutes away in Crown Point. Extended warranties accepted. Call (219) 262-2711.",
+    description: "Auto repair near Merrillville, IN: diagnostic-first shop about 10–12 minutes away in Crown Point. Extended warranties accepted. Call (219) 262-2711.",
     url: "https://www.rcompleteautocare.com/auto-repair-merrillville-in",
     siteName: "R Complete Auto Care",
     locale: "en_US",
@@ -25,7 +25,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Merrillville Auto Repair, 10 Min Away | R Complete Auto Care",
-    description: "Auto repair near Merrillville, IN: diagnostic-first shop about 10 minutes away in Crown Point. Extended warranties accepted. Call (219) 262-2711.",
+    description: "Auto repair near Merrillville, IN: diagnostic-first shop about 10–12 minutes away in Crown Point. Extended warranties accepted. Call (219) 262-2711.",
     images: ["/logo.png"],
   },
   robots: publicRobots,
@@ -34,7 +34,7 @@ export const metadata = {
 // Single source for this page's FAQ: rendered in the FAQ section below and
 // emitted as the page's FAQPage schema, so the two always match.
 const FAQS = [
-  { q: "Is there a diagnostic-first auto repair shop near Merrillville, IN?", a: "R Complete Auto Care in Crown Point — about 10–12 minutes from Merrillville via Broadway or I-65 south to US-231. We diagnose before we repair and accept most extended warranties. Call (219) 262-2711." },
+  { q: "Is there a diagnostic-first auto repair shop near Merrillville, IN?", a: "R Complete Auto Care in Crown Point — about 10–12 minutes from Merrillville via Broadway, or 12–15 via I-65 south to US-231. We diagnose before we repair and accept most extended warranties. Call (219) 262-2711." },
   { q: "My car takes a beating on US-30 near Southlake Mall — what wears out first?", a: "Commuter traffic around Southlake Mall and the US-30 corridor is hard on brakes, suspension bushings, and cooling systems. We see front brake pads, control-arm bushings, and radiator fan failures earliest on cars that live on that stretch." },
   { q: "Do you handle I-65 commuter wear — the Chicago / south-shore run?", a: "Yes — long-haul I-65 vehicles show up with tire wear, wheel-bearing noise, and transmission complaints. We run the full diagnostic instead of guessing from the receipt of the last shop." },
   { q: "How fast can I get from Merrillville to your shop?", a: "10–12 minutes via Broadway south, or 12–15 via I-65 to US-231 west. Light traffic both directions outside rush hour." },
@@ -54,7 +54,7 @@ export default function Merrillville() {
           Auto Repair Near Merrillville, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
-          Crown Point repair shop 10 minutes west of Southlake Mall. Straight answers on commuter wear, extended warranty claims, and the major repairs big-box shops oversell.
+          R Complete Auto Care is at 1305 E Summit St in Crown Point, south of Merrillville: about 10–12 minutes via Broadway, or 12–15 via I-65 and US-231. We diagnose warning lights, commuter wear and major repairs before recommending parts, and accept most extended warranties. Call (219) 262-2711.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
@@ -63,7 +63,7 @@ export default function Merrillville() {
           Book Online
         </BookButton>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
-          1305 E Summit St, Crown Point, IN 46307 · About 10 minutes from Merrillville · Mon–Fri 8am–6pm · Sat 8am–2pm
+          1305 E Summit St, Crown Point, IN 46307 · About 10–12 minutes from Merrillville · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
       </section>
 
@@ -74,7 +74,7 @@ export default function Merrillville() {
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop Merrillville Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
-          Merrillville has some of the densest rush-hour traffic in Lake County — Broadway, US-30, and I-65 all converge here, and that kind of stop-and-go driving is hard on a car. Brake pads wear faster, transmission fluid breaks down sooner, and suspension components take more abuse than they would on open highway. R Complete Auto Care is 10 minutes west in Crown Point, and we see the specific wear patterns Merrillville commuters deal with every week.
+          Merrillville has some of the densest rush-hour traffic in Lake County — Broadway, US-30, and I-65 all converge here, and that kind of stop-and-go driving is hard on a car. Brake pads wear faster, transmission fluid breaks down sooner, and suspension components take more abuse than they would on open highway. R Complete Auto Care is just south in Crown Point, and we see the specific wear patterns Merrillville commuters deal with every week.
         </p>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           If you commute from Merrillville to Chicago, Gary, or elsewhere in the region, you need a shop that gets you back on the road without guessing. We diagnose first and repair second — so your money goes toward the actual problem instead of a parts-swap gamble. For a daily driver racking up 20,000+ miles a year, that difference adds up fast.
@@ -86,7 +86,7 @@ export default function Merrillville() {
   Merrillville&apos;s commercial strip along US-30 near Southlake Mall is one of the most heavily trafficked areas in Northwest Indiana. The constant stop-and-go past the hotels, big-box retailers, and restaurants puts real wear on brakes and transmissions. We regularly see Merrillville drivers who have been told by a national chain that they need a major repair — and find the actual fix is considerably simpler once we run a proper diagnostic.
 </p>
 <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "40px" }}>
-  From Merrillville, take US-30 West directly into Crown Point — it&apos;s a straight shot with no turns until Summit Street. Most Merrillville drivers are at our shop in 10–12 minutes. We also serve drivers from the Taft area and from the neighborhoods south of US-30 near Broadway.
+  From Merrillville, take Broadway south into Crown Point, about 10–12 minutes, or I-65 south to US-231 west, about 12–15 minutes. We also serve drivers from the Taft area and from the neighborhoods south of US-30 near Broadway.
 </p>
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Auto Repair Services for Merrillville Drivers</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "16px", marginBottom: "40px" }}>
@@ -114,7 +114,7 @@ export default function Merrillville() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "24px" }}>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>📍 Address</div>
-              <div style={{ lineHeight: 1.8, color: "#444" }}>1305 E Summit St<br />Crown Point, IN 46307<br /><span style={{ fontSize: "13px", color: "#666" }}>~10 min from Merrillville</span></div>
+              <div style={{ lineHeight: 1.8, color: "#444" }}>1305 E Summit St<br />Crown Point, IN 46307<br /><span style={{ fontSize: "13px", color: "#666" }}>~10–12 min from Merrillville</span></div>
             </div>
             <div>
               <div style={{ fontWeight: "bold", marginBottom: "8px", color: "#c92f3b" }}>🕐 Hours</div>
@@ -140,7 +140,7 @@ export default function Merrillville() {
 
       <section style={{ background: "#c92f3b", color: "#fff", textAlign: "center", padding: "60px 24px" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Merrillville Drivers — Call Us Today!</h2>
-        <p style={{ marginBottom: "8px", color: "inherit" }}>Just 10 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
+        <p style={{ marginBottom: "8px", color: "inherit" }}>About 10–12 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
         <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
         <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
@@ -152,7 +152,7 @@ export default function Merrillville() {
 
     <FaqSchema faqs={FAQS} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auto Repair Merrillville, IN\"}]}".replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-merrillville-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-merrillville-in\",\"name\":\"Auto Repair Merrillville, IN | R Complete Auto Care\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-merrillville-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-merrillville-in\",\"name\":\"Auto Repair Merrillville, IN | R Complete Auto Care\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
     <ServiceSchema name="Auto Repair Near Merrillville, IN" serviceType="Auto repair" path="/auto-repair-merrillville-in" />
   </div>
   );

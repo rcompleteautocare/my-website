@@ -25,6 +25,23 @@ const PATHS = [
   '/mercedes-benz-repair-crown-point-in',
   '/chevrolet-silverado-repair-crown-point-in', '/ford-f-150-repair-crown-point-in',
   '/fleet-services', '/ford-escape-repair-crown-point-in', '/jeep-grand-cherokee-repair-crown-point-in',
+  '/book', '/services', '/inspection-checklist', '/transmission-slipping-crown-point-in',
+  '/honda-repair-crown-point-in', '/honda-civic-repair-crown-point-in',
+  '/honda-accord-repair-crown-point-in', '/honda-cr-v-repair-crown-point-in',
+  '/honda-pilot-repair-crown-point-in', '/honda-odyssey-repair-crown-point-in',
+  '/honda-ridgeline-repair-crown-point-in', '/honda-hr-v-repair-crown-point-in',
+  '/honda-passport-repair-crown-point-in', '/honda-timing-belt-service-crown-point-in',
+  '/honda-transmission-repair-crown-point-in', '/honda-engine-repair-crown-point-in',
+  '/honda-check-engine-light-diagnostics-crown-point-in', '/honda-ac-repair-crown-point-in',
+  '/honda-brake-repair-crown-point-in',
+  '/repair-guides', '/repair-guides/honda-cr-v-turbocharger-problems',
+  '/repair-guides/ford-escape-coolant-intrusion', '/repair-guides/chevrolet-equinox-timing-chain-problems',
+  '/repair-guides/nissan-rogue-cvt-transmission-problems', '/repair-guides/bmw-oil-leak-repair',
+  '/repair-guides/jeep-36-pentastar-tick',
+  '/warranty-resources', '/warranty-resources/carshield',
+  '/warranty-resources/silverrock', '/warranty-resources/endurance',
+  '/warranty-resources/fidelity', '/warranty-resources/zurich',
+  '/warranty-resources/american-auto-shield', '/warranty-resources/carchex',
 ];
 
 const UNIQUE_COPY_PATHS = PATHS.filter(p =>

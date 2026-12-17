@@ -12,9 +12,10 @@ export default function MakeCta({ make, compact = false }: { make: string; compa
           <CalendarDays aria-hidden="true" size={19} /> Schedule {make} Service
         </BookButton>
         <a className={styles.secondaryCta} href="tel:2192622711">
-          <Phone aria-hidden="true" size={19} /> Call for {make} Diagnostics
+          <Phone aria-hidden="true" size={19} /> Call (219) 262-2711
         </a>
       </div>
+      <p>1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm · Sun closed</p>
     </div>
   );
 }
