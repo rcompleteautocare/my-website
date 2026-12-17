@@ -469,6 +469,323 @@ const models: ModelPageData[] = [
       { href: "/chevrolet-silverado-repair-crown-point-in", label: "Chevrolet Silverado repair" },
     ],
   },
+  {
+    slug: "chevrolet-equinox-repair-crown-point-in",
+    make: "Chevrolet",
+    makeSlug: "chevrolet-repair-crown-point-in",
+    model: "Equinox",
+    shortName: "Chevrolet Equinox",
+    title: "Equinox Repair Crown Point, IN | R Complete Auto Care",
+    description:
+      "Chevrolet Equinox diagnostics in Crown Point, IN — 2.4L oil use and timing chains, shifting, cooling, and turbo concerns. (219) 262-2711.",
+    eyebrow: "Chevrolet Equinox service in Crown Point",
+    heading: "Chevrolet Equinox Repair and Diagnostics in Crown Point, IN",
+    tldr: "R Complete Auto Care diagnoses and repairs the Chevrolet Equinox at 1305 E Summit St, Crown Point, IN 46307, including the 2.4L four-cylinder, V6, and turbocharged 1.5L and 2.0L engines. We test before recommending parts, straightforward inspections are often same-day, and we handle extended warranty claims. Call (219) 262-2711.",
+    intro:
+      "Equinox generations use different engines and transmissions, so a start-up rattle, a shift problem, and a coolant smell each need a different test plan. We confirm the exact engine and model year before testing, then work from what your Equinox is actually doing.",
+    problems: [
+      {
+        name: "2.4L oil consumption and timing-chain wear",
+        detail:
+          "The 2.4L four-cylinder used in many 2010 to 2017 Equinox models can use oil between changes, and low oil speeds up timing-chain and tensioner wear. We measure consumption over distance and check the oil level history before concluding the chain or engine needs work.",
+      },
+      {
+        name: "Cam and crank timing codes (P0016, P0017, P0011, P0014)",
+        detail:
+          "P0016 and P0017 mean the camshaft and crankshaft positions no longer correlate, and P0011 and P0014 flag camshaft timing that is over-advanced or out of range. A worn chain is only one cause; low oil or a sticking oil control solenoid can set the same codes. We test the control side and the chain before recommending a repair.",
+      },
+      {
+        name: "Automatic-transmission shifting concerns",
+        detail:
+          "Hesitation, flaring, or harsh shifts can come from fluid condition, a sensor, or internal wear. We road test, scan transmission data, and inspect the fluid with the correct procedure before recommending service or repair.",
+      },
+      {
+        name: "Cooling-system leaks and overheating",
+        detail:
+          "Water pumps, hoses, radiators, and thermostat housings can leak as an Equinox ages. Because overheating can damage the engine, we pressure-test the cooling system and find the leak instead of topping off coolant.",
+      },
+      {
+        name: "Turbo boost, PCV, and misfire concerns on 1.5L and 2.0L engines",
+        detail:
+          "On turbocharged Equinox engines, a boost leak, a PCV fault, or a failing ignition part can cause reduced power or a misfire. We use scan data and smoke or pressure testing to confirm the cause first.",
+      },
+    ],
+    warningSigns: [
+      "A rattle for a few seconds on a cold start",
+      "Oil level dropping between changes with no visible leak",
+      "Check-engine light with timing or misfire codes",
+      "Hesitation, flaring, or harsh automatic shifts",
+      "Coolant loss, a sweet smell, or a rising temperature gauge",
+    ],
+    diagnostic:
+      "We identify the exact engine and transmission, review your description and oil-change history, and road test when it is safe. Testing may include scan and cam-timing data, an oil-level and consumption check, a cooling-system pressure test, boost or smoke testing on turbo engines, and transmission fluid inspection.",
+    services: [
+      "Timing-chain and cam-timing diagnosis",
+      "Oil-consumption and PCV diagnosis",
+      "Automatic-transmission diagnosis and service",
+      "Cooling-system and water-pump repair",
+      "Turbo, misfire, and check-engine diagnosis",
+      "Brake, suspension, and A/C service",
+    ],
+    maintenance:
+      "Equinox service needs vary by engine, model year, and how the vehicle is driven. We follow the owner's manual and vehicle-specific information, and on engines that use oil we check the level between changes rather than waiting for the next interval.",
+    driving:
+      "A steady check-engine light with otherwise normal driving may allow a careful trip for diagnosis, but an oil-pressure or low-oil warning, overheating, a brake warning, a flashing check-engine light, or a loud rattle means stop and call us.",
+    timing:
+      "Straightforward inspections are often same-day. Intermittent timing, shifting, or boost concerns can require added testing, and repair timing then depends on parts availability and access.",
+    cost:
+      "The engine, the diagnostic time, parts access, and whether low oil or overheating has affected another part determine what an Equinox repair involves. Diagnosis comes first so the estimate matches the demonstrated fault.",
+    warranty:
+      "Many Equinox engine, transmission, and cooling repairs are commonly covered by extended service contracts. We document the diagnosis and work with administrators while your contract governs coverage.",
+    faqs: [
+      {
+        question: "Do you repair the Chevrolet Equinox in Crown Point?",
+        answer:
+          "Yes. R Complete Auto Care repairs the Equinox, including 2.4L, V6, and turbocharged engines, at 1305 E Summit St, Crown Point, IN 46307. We are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711 or book online.",
+      },
+      {
+        question: "Why does my Equinox rattle when it starts?",
+        answer:
+          "A short rattle on a cold start can come from a worn timing chain or tensioner, especially on engines that run low on oil. It can also come from other parts, so we check oil level and test cam-timing data before recommending chain work.",
+      },
+      {
+        question: "My Equinox is using oil. Is the engine bad?",
+        answer:
+          "Not necessarily. Some 2.4L engines use oil between changes through the rings or the PCV system. We measure the consumption and inspect crankcase ventilation first, because low oil is also what wears the timing chain.",
+      },
+      {
+        question: "How long does Equinox diagnosis take?",
+        answer:
+          "Straightforward inspections are often same-day. An intermittent timing, shifting, or boost concern can need more testing, and repair time then depends on parts and access. We give you a timeline before you approve work.",
+      },
+      {
+        question: "Can you handle my Equinox extended warranty claim?",
+        answer:
+          "Yes. We document findings, contact your warranty administrator, and respond to their requests. The contract's terms decide coverage and authorization.",
+      },
+    ],
+    relatedServices: [
+      { href: "/services/engine-repair", label: "Engine repair" },
+      { href: "/services/check-engine-light", label: "Check engine light diagnostics" },
+      { href: "/services/transmission-repair", label: "Transmission repair" },
+    ],
+    relatedModels: [
+      { href: "/chevrolet-silverado-repair-crown-point-in", label: "Chevrolet Silverado repair" },
+      { href: "/ford-escape-repair-crown-point-in", label: "Ford Escape repair" },
+    ],
+  },
+  {
+    slug: "ford-explorer-repair-crown-point-in",
+    make: "Ford",
+    makeSlug: "ford-repair-crown-point-in",
+    model: "Explorer",
+    shortName: "Ford Explorer",
+    title: "Ford Explorer Repair Crown Point, IN | R Complete Auto Care",
+    description:
+      "Ford Explorer diagnostics in Crown Point, IN — 3.5L water pump and coolant intrusion, AWD PTU leaks, shifting, and electrical faults. (219) 262-2711.",
+    eyebrow: "Ford Explorer service in Crown Point",
+    heading: "Ford Explorer Repair and Diagnostics in Crown Point, IN",
+    tldr: "R Complete Auto Care diagnoses and repairs the Ford Explorer at 1305 E Summit St, Crown Point, IN 46307, including 3.5L V6, EcoBoost, and AWD models. We test before recommending parts, straightforward inspections are often same-day, and we handle extended warranty claims. Call (219) 262-2711.",
+    intro:
+      "Explorer generations differ in engine, transmission, and all-wheel-drive hardware, so a coolant loss, a drivetrain noise, and a shifting complaint each point to a different test. We confirm the exact engine and drivetrain before testing what your Explorer is actually doing.",
+    problems: [
+      {
+        name: "Internal water pump and coolant intrusion on 3.5L V6 engines",
+        detail:
+          "On many 3.5L Explorers the water pump sits inside the engine and is driven by the timing chain, so a leak can send coolant into the oil. We pressure-test the cooling system, check the oil for coolant, and confirm the source before recommending any repair.",
+      },
+      {
+        name: "AWD power transfer unit (PTU) leaks and noise on 2011–2019 models",
+        detail:
+          "Many AWD Explorers from the 2011 to 2019 generation use a power transfer unit that can leak fluid or make noise as it ages. We inspect for the leak, check fluid condition, and road test to confirm the PTU is the source before recommending service. Other generations use different AWD hardware, so we confirm yours first.",
+      },
+      {
+        name: "Automatic-transmission shifting concerns",
+        detail:
+          "Many 2011 to 2019 Explorers use a six-speed automatic, 2020 and newer models use a ten-speed, and earlier generations used other automatics. Harsh, delayed, or erratic shifts can come from fluid condition, a sensor, or internal wear, so we confirm the transmission first, then road test and scan before recommending service.",
+      },
+      {
+        name: "Overheating and heater problems",
+        detail:
+          "A rising temperature gauge or a heater that blows cool air can come from low coolant, a failing thermostat, or air in the system. We test the cooling system and find the cause before replacing parts.",
+      },
+      {
+        name: "Electrical and infotainment faults",
+        detail:
+          "Warning messages, a blank or frozen touchscreen, or a battery that drains can trace to a module, wiring, or software condition. We scan the modules and test the circuit before recommending a replacement.",
+      },
+    ],
+    warningSigns: [
+      "Coolant level dropping, or milky or foamy oil",
+      "Fluid leaking near the rear of the transmission on an AWD Explorer",
+      "Harsh, delayed, or erratic automatic shifts",
+      "A temperature gauge that climbs or a heater that stays cool",
+      "Warning messages, a frozen screen, or a battery that keeps going flat",
+    ],
+    diagnostic:
+      "We identify the exact engine, transmission, and AWD system, review your description and service history, and road test when it is safe. Testing may include a cooling-system pressure test, an oil check for coolant, scan and module data, a PTU leak inspection, and transmission road testing with fluid inspection.",
+    services: [
+      "Cooling-system and water-pump diagnosis",
+      "AWD and PTU diagnosis and service",
+      "Automatic-transmission diagnosis and service",
+      "Check-engine and electrical diagnosis",
+      "Heater and A/C repair",
+      "Brake, suspension, and maintenance service",
+    ],
+    maintenance:
+      "Explorer service needs vary by engine, transmission, and AWD equipment. We follow the owner's manual and vehicle-specific information, including the correct fluids, rather than a one-size interval.",
+    driving:
+      "A steady check-engine light with otherwise normal driving may allow a careful trip for diagnosis, but overheating, milky oil, an oil-pressure or brake warning, a flashing check-engine light, or a loud drivetrain noise means stop and call us.",
+    timing:
+      "Straightforward inspections are often same-day. Intermittent cooling, drivetrain, or electrical concerns can require added testing, and repair timing then depends on parts availability and access.",
+    cost:
+      "The engine and drivetrain, the diagnostic time, parts access, and whether coolant or low oil has affected another system determine what an Explorer repair involves. Diagnosis comes first so the estimate matches the demonstrated fault.",
+    warranty:
+      "Many Explorer engine, transmission, and cooling repairs are commonly covered by extended service contracts. We document the diagnosis and work with administrators while your contract governs coverage.",
+    faqs: [
+      {
+        question: "Do you repair the Ford Explorer in Crown Point?",
+        answer:
+          "Yes. R Complete Auto Care repairs the Explorer, including 3.5L V6, EcoBoost, and AWD models, at 1305 E Summit St, Crown Point, IN 46307. We are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711 or book online.",
+      },
+      {
+        question: "Can coolant get into the oil on a 3.5L Explorer?",
+        answer:
+          "It can. Many 3.5L engines use an internal water pump, and a leak there can mix coolant with the oil. We pressure-test the cooling system and check the oil before recommending a repair.",
+      },
+      {
+        question: "Why is my AWD Explorer leaking fluid near the transmission?",
+        answer:
+          "On many 2011 to 2019 AWD Explorers the power transfer unit can leak as it ages, but other seals can leak in the same area. We trace the leak to its source and check fluid condition before recommending service.",
+      },
+      {
+        question: "How long does Explorer diagnosis take?",
+        answer:
+          "Straightforward inspections are often same-day. An intermittent cooling, drivetrain, or electrical concern can need more testing, and repair time then depends on parts and access. We give you a timeline before you approve work.",
+      },
+      {
+        question: "Can you handle my Explorer extended warranty claim?",
+        answer:
+          "Yes. We document findings, contact your warranty administrator, and respond to their requests. The contract's terms decide coverage and authorization.",
+      },
+    ],
+    relatedServices: [
+      { href: "/services/engine-repair", label: "Engine repair" },
+      { href: "/services/transmission-repair", label: "Transmission repair" },
+      { href: "/services/electrical-diagnostics", label: "Electrical diagnostics" },
+      { href: "/services/diagnostics", label: "Auto diagnostics" },
+    ],
+    relatedModels: [
+      { href: "/ford-f-150-repair-crown-point-in", label: "Ford F-150 repair" },
+      { href: "/ford-escape-repair-crown-point-in", label: "Ford Escape repair" },
+    ],
+  },
+  {
+    slug: "toyota-rav4-repair-crown-point-in",
+    make: "Toyota",
+    makeSlug: "toyota-repair-crown-point-in",
+    model: "RAV4",
+    shortName: "Toyota RAV4",
+    title: "Toyota RAV4 Repair Crown Point, IN | R Complete Auto Care",
+    description:
+      "Toyota RAV4 diagnostics in Crown Point, IN — oil consumption, water pump leaks, hybrid system faults, misfires, and shifting. (219) 262-2711.",
+    eyebrow: "Toyota RAV4 service in Crown Point",
+    heading: "Toyota RAV4 Repair and Diagnostics in Crown Point, IN",
+    tldr: "R Complete Auto Care diagnoses and repairs the Toyota RAV4 at 1305 E Summit St, Crown Point, IN 46307, including gas and hybrid models. We test before recommending parts, straightforward inspections are often same-day, and we handle extended warranty claims. Call (219) 262-2711.",
+    intro:
+      "RAV4 generations use different engines, and hybrid models add a high-voltage system, so an oil-level question, a coolant smell, and a hybrid warning each need a different test plan. We confirm the exact engine and whether it is a hybrid before testing what your RAV4 is actually doing.",
+    problems: [
+      {
+        name: "Oil consumption on some four-cylinder engines",
+        detail:
+          "Some RAV4 four-cylinder engines can use oil between changes through the rings or the PCV system. We measure consumption over distance and inspect crankcase ventilation before concluding the engine needs internal work.",
+      },
+      {
+        name: "Water pump and cooling-system leaks",
+        detail:
+          "Water pumps, hoses, and radiators can leak as a RAV4 ages, and a pink crust or coolant smell is a common sign. We pressure-test the cooling system and pinpoint the leak instead of topping off coolant.",
+      },
+      {
+        name: "Hybrid system warnings and hybrid battery concerns",
+        detail:
+          "On hybrid RAV4s, a warning message, reduced power, or a failing cooling fan for the hybrid battery can each point to a different part. We scan the hybrid modules and test the system before recommending any battery work.",
+      },
+      {
+        name: "Rough idle and misfires from intake deposits",
+        detail:
+          "Some newer RAV4 engines use both port and direct fuel injection, and intake deposits can still contribute to a rough idle or a misfire. We start from the symptom and confirm the cause with scan data and inspection before recommending a cleaning service.",
+      },
+      {
+        name: "Automatic-transmission shifting concerns",
+        detail:
+          "Hesitation, harsh shifts, or a shudder can come from fluid condition, software, or internal wear. We road test, scan, and inspect the fluid with the correct procedure before recommending service.",
+      },
+    ],
+    warningSigns: [
+      "Oil level dropping between changes with no visible leak",
+      "Coolant loss, a sweet smell, or a pink crust near the engine",
+      "A hybrid system warning or reduced power on a hybrid RAV4",
+      "A rough idle or a check-engine light with misfire codes",
+      "Hesitation, harsh shifts, or a shudder from the transmission",
+    ],
+    diagnostic:
+      "We identify the exact engine and whether the RAV4 is gas or hybrid, review your description and service history, and road test when it is safe. Testing may include scan and hybrid-module data, an oil-consumption check, a cooling-system pressure test, misfire and fuel-trim analysis, and transmission fluid inspection.",
+    services: [
+      "Oil-consumption and PCV diagnosis",
+      "Cooling-system and water-pump repair",
+      "Hybrid-system diagnosis",
+      "Misfire, rough-idle, and check-engine diagnosis",
+      "Automatic-transmission diagnosis and service",
+      "Brake, suspension, and A/C service",
+    ],
+    maintenance:
+      "RAV4 service needs vary by engine, gas or hybrid, and model year. We follow the owner's manual and vehicle-specific information, including the correct fluids, rather than a one-size interval.",
+    driving:
+      "A steady check-engine light with otherwise normal driving may allow a careful trip for diagnosis, but overheating, an oil-pressure or low-oil warning, a brake warning, a flashing check-engine light, or any hybrid system warning means stop and call us.",
+    timing:
+      "Straightforward inspections are often same-day. Intermittent oil, cooling, or hybrid-system concerns can require added testing, and repair timing then depends on parts availability and access.",
+    cost:
+      "The engine and whether the RAV4 is gas or hybrid, the diagnostic time, parts access, and whether one failure has affected another system determine what a RAV4 repair involves. Diagnosis comes first so the estimate matches the demonstrated fault.",
+    warranty:
+      "Many RAV4 engine, transmission, and cooling repairs are commonly covered by extended service contracts. We document the diagnosis and work with administrators while your contract governs coverage.",
+    faqs: [
+      {
+        question: "Do you repair the Toyota RAV4 in Crown Point?",
+        answer:
+          "Yes. R Complete Auto Care repairs the RAV4, including gas and hybrid models, at 1305 E Summit St, Crown Point, IN 46307. We are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711 or book online.",
+      },
+      {
+        question: "My RAV4 is using oil. Does it need an engine?",
+        answer:
+          "Not necessarily. Some four-cylinder engines use oil through the rings or the PCV system. We measure the consumption and inspect crankcase ventilation first, then explain whether internal work is warranted.",
+      },
+      {
+        question: "Do you work on hybrid RAV4s?",
+        answer:
+          "Yes. We scan the hybrid modules and test the system to confirm the actual fault before recommending any major component, including the hybrid battery.",
+      },
+      {
+        question: "How long does RAV4 diagnosis take?",
+        answer:
+          "Straightforward inspections are often same-day. An intermittent oil, cooling, or hybrid-system concern can need more testing, and repair time then depends on parts and access. We give you a timeline before you approve work.",
+      },
+      {
+        question: "Can you handle my RAV4 extended warranty claim?",
+        answer:
+          "Yes. We document findings, contact your warranty administrator, and respond to their requests. The contract's terms decide coverage and authorization.",
+      },
+    ],
+    relatedServices: [
+      { href: "/services/engine-repair", label: "Engine repair" },
+      { href: "/services/check-engine-light", label: "Check engine light diagnostics" },
+      { href: "/services/transmission-repair", label: "Transmission repair" },
+      { href: "/services/diagnostics", label: "Auto diagnostics" },
+    ],
+    relatedModels: [
+      { href: "/honda-cr-v-repair-crown-point-in", label: "Honda CR-V repair" },
+      { href: "/ford-escape-repair-crown-point-in", label: "Ford Escape repair" },
+    ],
+  },
 ];
 
 export const MODEL_PAGES = models;

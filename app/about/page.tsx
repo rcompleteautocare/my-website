@@ -1,3 +1,4 @@
+import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import Image from "next/image";
@@ -45,7 +46,7 @@ export default function About() {
           Crown Point&apos;s diagnostic-first auto repair shop — located at 1305 E Summit St, Crown Point, IN 46307. {EXPERIENCE_CLAIM}. Honest communication and repairs done right.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
@@ -56,7 +57,7 @@ export default function About() {
       </section>
 
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
-        📍 Serving {SERVICE_AREAS.join(" · ")}, Indiana
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Serving {SERVICE_AREAS.join(" · ")}, Indiana
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>

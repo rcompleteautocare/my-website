@@ -5,6 +5,8 @@ import Link from "next/link";
 import { guidesForMake } from "@/lib/repair-guides";
 import { CheckCircle2, CircleAlert, Clock3, Gauge, ShieldCheck, Wrench } from "lucide-react";
 import MakeCta from "./MakeCta";
+import ShopFacts from "./ShopFacts";
+import { withDiagnosticAnchors } from "@/lib/diagnostic-info";
 import { getModelPage, MODEL_BASE_URL, type ModelPageData } from "@/lib/model-pages";
 import styles from "../honda.module.css";
 import { SERVICE_AREAS } from "@/lib/business";
@@ -54,7 +56,8 @@ const schema = (page: ModelPageData) => {
 };
 
 export default function ModelPage({ slug }: { slug: string }) {
-  const page = getModelPage(slug);
+  const base = getModelPage(slug);
+  const page = withDiagnosticAnchors(base, base.shortName);
   const schemas = schema(page);
 
   return (
@@ -77,6 +80,8 @@ export default function ModelPage({ slug }: { slug: string }) {
       </header>
 
       <div className={styles.content}>
+        <ShopFacts />
+
         <section className={styles.textSection}>
           <p className={styles.kicker}>Start with the exact vehicle</p>
           <h2>Diagnostic-first {page.shortName} service in Crown Point</h2>

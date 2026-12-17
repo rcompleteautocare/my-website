@@ -6,6 +6,8 @@ import { guidesForMake } from "@/lib/repair-guides";
 import { CheckCircle2, CircleAlert, Clock3, Gauge, ShieldCheck, Wrench } from "lucide-react";
 import HondaBreadcrumbs from "./HondaBreadcrumbs";
 import HondaCta from "./HondaCta";
+import ShopFacts from "./ShopFacts";
+import { withDiagnosticAnchors } from "@/lib/diagnostic-info";
 import { getHondaPage, HONDA_BASE_URL, type HondaPageData } from "@/lib/honda-pages";
 import styles from "../honda.module.css";
 import { AREA_SERVED_SCHEMA } from "@/lib/business";
@@ -71,7 +73,10 @@ function ListSection({ title, items, icon: Icon }: { title: string; items: strin
 }
 
 export default function HondaPage({ slug }: { slug: string }) {
-  const page = getHondaPage(slug);
+  const base = getHondaPage(slug);
+  // Service pages (timing belt, A/C, ...) are not a single model, so the
+  // diagnostic FAQ names the make instead of the page title.
+  const page = withDiagnosticAnchors(base, base.kind === "service" ? "Honda" : base.shortName);
   const schemas = schema(page);
   return (
     <article className={styles.page}>
@@ -86,6 +91,8 @@ export default function HondaPage({ slug }: { slug: string }) {
       </header>
 
       <div className={styles.content}>
+        <ShopFacts />
+
         <section className={styles.textSection}>
           <p className={styles.kicker}>Start with the exact vehicle</p>
           <h2>Test first, then repair</h2>

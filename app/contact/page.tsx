@@ -1,4 +1,5 @@
 "use client";
+import { MapPin, Phone } from "lucide-react";
 import { productionBuild } from "@/lib/deployment";
 import { submitIntake } from "@/lib/submit-intake";
 import Image from "next/image";
@@ -64,13 +65,13 @@ export default function Contact() {
           Call us, email us, or fill out the form below. We&apos;re here Monday through Saturday and happy to help.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
       </section>
 
       {/* Serving bar */}
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
-        📍 Serving {SERVICE_AREAS.join(" · ")}, IN
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
       {/* Contact info + Form */}

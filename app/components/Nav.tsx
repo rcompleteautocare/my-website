@@ -1,4 +1,5 @@
 "use client";
+import { Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -165,7 +166,7 @@ export default function Nav() {
                 📅 Book Your Appointment
               </BookButton>
               <a href="tel:2192622711" style={{ display: "block", background: "#c92f3b", color: "#fff", padding: "14px", borderRadius: "6px", textDecoration: "none", fontWeight: "bold", textAlign: "center", fontSize: "16px" }}>
-                📞 Call (219) 262-2711
+                <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
               </a>
             </div>
           </div>
@@ -188,7 +189,7 @@ export default function Nav() {
         <span>⭐ {RATING} Google Rating</span>
         <span>✓ Extended Warranty Accepted</span>
         <span className="trust-bar-extra">✓ {SAME_DAY_COPY}</span>
-        <span className="trust-bar-extra">📞 <a href="tel:2192622711" style={{ color: "#fff", textDecoration: "none" }}>(219) 262-2711</a></span>
+        <span className="trust-bar-extra"><Phone aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> <a href="tel:2192622711" style={{ color: "#fff", textDecoration: "none" }}>(219) 262-2711</a></span>
       </div>
     </>
   );

@@ -36,6 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "ford-f-150-repair-crown-point-in": "2026-12-16",
     "ford-escape-repair-crown-point-in": "2026-12-15",
     "jeep-grand-cherokee-repair-crown-point-in": "2026-12-15",
+    "chevrolet-equinox-repair-crown-point-in": "2026-12-17",
+    "ford-explorer-repair-crown-point-in": "2026-12-17",
+    "toyota-rav4-repair-crown-point-in": "2026-12-17",
   };
   const generatedDate = (slug: string) => GENERATED_OVERRIDES[slug] ?? GENERATED_DEFAULT;
 

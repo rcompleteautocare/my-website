@@ -1,3 +1,4 @@
+import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Engine Repair in Crown Point, IN | R Complete Auto Care',
@@ -50,14 +51,14 @@ export default function EngineRepair() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Engine Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
           In short: R Complete Auto Care repairs and replaces engines in Crown Point, IN, and confirms the failure before recommending either. Same-day diagnostics are available, you get a clear estimate before any repair begins, and extended warranties often cover engine repairs. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           From minor engine repairs to major overhauls — we diagnose the real problem first so you only pay for what your vehicle actually needs.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
@@ -67,7 +68,7 @@ export default function EngineRepair() {
 
       {/* Serving bar */}
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
-        📍 Serving {SERVICE_AREAS.join(" · ")}, IN
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
       <FinancingCallout />
@@ -187,7 +188,7 @@ export default function EngineRepair() {
             We&apos;ll verify your coverage, handle the claim directly with your warranty company, and keep you informed throughout the process. Many of our customers with engine problems pay little to nothing out of pocket. Don&apos;t assume you&apos;re not covered — call us first.
           </p>
           <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
-            📞 Verify Your Coverage — Call (219) 262-2711
+            <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Verify Your Coverage — Call (219) 262-2711
           </a>
         </div>
       </section>

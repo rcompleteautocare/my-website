@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import FaqSchema from '../components/FaqSchema'
 import ServiceSchema from '../components/ServiceSchema'
@@ -78,7 +79,7 @@ export default function CheckEngineLightFlashing() {
           in minutes. Pull over safely and call R Complete Auto Care immediately.
           Same-day diagnostics available. Extended warranty accepted.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — This Is Urgent</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — This Is Urgent</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
         <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
         <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
@@ -128,7 +129,7 @@ export default function CheckEngineLightFlashing() {
           We confirm the exact cause and check for mechanical root causes before recommending any
           repair. We do not clear the code and send you home.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — {SAME_DAY_COPY}</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — {SAME_DAY_COPY}</a>
 
         <h2>What Causes a Flashing Check Engine Light in Crown Point?</h2>
         <ul>
@@ -199,7 +200,7 @@ export default function CheckEngineLightFlashing() {
           pre-authorisation call, repair, and claim submission, then explain the authorization before work.
           Call us at (219) 262-2711 with your warranty provider name before bringing the vehicle in.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — Extended Warranty Accepted</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — Extended Warranty Accepted</a>
 
         <h2>Frequently Asked Questions — Check Engine Light Flashing in Crown Point, IN</h2>
         <FaqAccordion faqs={FAQS} />
@@ -220,7 +221,7 @@ export default function CheckEngineLightFlashing() {
         <h2>Check Engine Light Flashing in Crown Point? Call Now — Don&apos;t Keep Driving.</h2>
         <p>Every mile makes the repair more involved. Same-day diagnostics available. Extended warranty accepted.</p>
         <p>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       </div>
     

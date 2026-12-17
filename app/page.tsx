@@ -25,6 +25,7 @@ import FinancingPlaceholder from "./components/FinancingPlaceholder";
 import ReviewsWidget from "./components/ReviewsWidget";
 import ShopAddressCard from "./components/ShopAddressCard";
 import TrustBadges from "./components/TrustBadges";
+import VehicleLinks from "./components/VehicleLinks";
 import styles from "./home.module.css";
 import { SERVICE_AREAS, CITY_PAGE_HREFS, WARRANTY_PROVIDERS, SAME_DAY_COPY, SHOP_WARRANTY } from "@/lib/business";
 
@@ -310,7 +311,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${styles.photoFeature} ${styles.photoFeatureCompact}`} aria-labelledby="waiting-area-heading">
+      <section className={styles.photoFeature} aria-labelledby="waiting-area-heading">
         <div className={styles.photoFrame}>
           <Image
             src="/images/waiting-room-1200x800.webp"
@@ -389,6 +390,10 @@ export default function Home() {
       </section>
 
       <FinancingPlaceholder />
+
+      <section aria-label="Vehicles we service" style={{ maxWidth: "1100px", margin: "0 auto", padding: "56px 24px 0" }}>
+        <VehicleLinks area="Northwest Indiana" />
+      </section>
 
       <section id="faq" className={styles.faqSection}>
         <div className={styles.sectionHeading}>

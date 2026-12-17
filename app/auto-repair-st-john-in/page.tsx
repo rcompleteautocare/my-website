@@ -1,9 +1,12 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Auto Repair in St. John, IN | R Complete Auto Care",
@@ -53,12 +56,14 @@ export default function StJohn() {
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           R Complete Auto Care is a diagnostic-first auto repair shop at 1305 E Summit St in Crown Point, about 10 minutes from St. John via US-41 or 109th Ave. We find the cause before recommending a repair, give you an estimate to approve first, and work with most extended warranties. Call (219) 262-2711.
         </p>
-        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
-        </a>
-        <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          Book Online
-        </BookButton>
+        <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
+          </a>
+          <BookButton style={{ background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            Book Online
+          </BookButton>
+        </div>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · About 10 minutes from St. John · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
@@ -69,6 +74,8 @@ export default function StJohn() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop St. John Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           If you&apos;re looking for honest, expert auto repair near St. John, Indiana, R Complete Auto Care in Crown Point is just about 10 minutes away at 1305 E Summit St. We&apos;re a diagnostic-first shop — meaning we find the real problem before recommending any repair. No guesswork, no unnecessary work.
@@ -124,6 +131,8 @@ export default function StJohn() {
           </div>
         </div>
 
+        <VehicleLinks area="St. John" />
+
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near St. John, IN</h2>
         {FAQS.map(item => (
           <div key={item.q} style={{ marginBottom: "20px", borderBottom: "1px solid #e0e0e0", paddingBottom: "20px" }}>
@@ -139,12 +148,14 @@ export default function StJohn() {
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>St. John Drivers — Call Us Today!</h2>
         <p style={{ marginBottom: "8px", color: "inherit" }}>Just 10 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
         <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
-        </a>
-        <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          Book Online
-        </BookButton>
+        <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            📞 Call (219) 262-2711
+          </a>
+          <BookButton style={{ background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            Book Online
+          </BookButton>
+        </div>
       </section>
 
     <script
