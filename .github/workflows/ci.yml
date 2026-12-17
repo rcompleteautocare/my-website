@@ -20,6 +20,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Dummy URL for schema validation; no real database credentials.
+      - name: Validate Prisma schema
+        env:
+          DATABASE_URL: postgresql://x:x@127.0.0.1:5432/none
+        run: npx --no-install prisma validate
+
       - name: Lint
         run: npm run lint
 
