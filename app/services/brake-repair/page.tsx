@@ -51,7 +51,8 @@ export default function BrakeRepair() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Brake Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Brake repair starts with pad, rotor, caliper, fluid, and hardware measurements. We show you what is worn, explain what is urgent, and provide a clear estimate before authorized work.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care repairs brakes in Crown Point, IN, and same-day appointments are often available. We measure the pads and rotors, check the calipers, fluid and hardware, show you what is urgent and what can wait, and give you a clear estimate before any repair begins. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Your brakes are the most important safety system on your vehicle. We perform thorough inspections with actual measurements — not a quick visual and an upsell.
@@ -220,8 +221,8 @@ export default function BrakeRepair() {
       ]
     }).replace(/</g, "\u003c") }} />
     
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/brake-repair#service\",\"name\":\"Brake Repair\",\"serviceType\":\"Brake Repair\",\"url\":\"https://www.rcompleteautocare.com/services/brake-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/brake-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/brake-repair\",\"name\":\"Brake Repair in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/brake-repair#service\",\"name\":\"Brake Repair\",\"serviceType\":\"Brake Repair\",\"url\":\"https://www.rcompleteautocare.com/services/brake-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/brake-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/brake-repair\",\"name\":\"Brake Repair in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

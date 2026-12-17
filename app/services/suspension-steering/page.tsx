@@ -50,7 +50,8 @@ export default function SuspensionSteering() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Suspension &amp; Steering Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Struts, ball joints, tie rod ends, wheel bearings, and alignment concerns require a measured inspection. We document the worn components and provide an upfront estimate before authorized work — especially when Indiana pothole damage affects more than one part.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care repairs suspension and steering in Crown Point, IN, including struts, ball joints, tie rod ends, wheel bearings and alignment. We measure the wear, document which parts are worn, and give you an upfront estimate before any repair begins. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Indiana roads are hard on suspension. Potholes, frost heaves, and rough pavement wear out struts, shocks, and steering components faster than anywhere else. We keep your ride safe, stable, and in control.
@@ -222,8 +223,8 @@ export default function SuspensionSteering() {
     { "@type": "ListItem", "position": 3, "name": "Suspension & Steering Repair" }
   ]
 }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/suspension-steering#service\",\"name\":\"Suspension & Steering Repair\",\"image\":\"https://www.rcompleteautocare.com/images/shop/hunter-wheel-alignment-machine.webp\",\"serviceType\":\"Suspension and Steering Repair\",\"url\":\"https://www.rcompleteautocare.com/services/suspension-steering\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/suspension-steering#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/suspension-steering\",\"name\":\"Suspension & Steering Repair in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/suspension-steering#service\",\"name\":\"Suspension & Steering Repair\",\"image\":\"https://www.rcompleteautocare.com/images/shop/hunter-wheel-alignment-machine.webp\",\"serviceType\":\"Suspension and Steering Repair\",\"url\":\"https://www.rcompleteautocare.com/services/suspension-steering\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/suspension-steering#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/suspension-steering\",\"name\":\"Suspension & Steering Repair in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

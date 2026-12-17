@@ -41,7 +41,7 @@ export default function MechanicNearMe() {
           Mechanic Near Me — Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "640px", margin: "0 auto 16px" }}>
-          R Complete Auto Care is the closest diagnostic-first mechanic to Crown Point, St. John, Schererville, Merrillville, and Cedar Lake. {RATING} stars on Google. Same-day diagnostics available.
+          R Complete Auto Care is a diagnostic-first mechanic at 1305 E Summit St, Crown Point, IN 46307, rated {RATING} stars on Google. Same-day diagnostics are available, and we are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "15px", color: "#aaa", maxWidth: "560px", margin: "0 auto 32px" }}>
           1305 E Summit St, Crown Point, IN 46307 — minutes from downtown Crown Point and easily accessible from all of Lake County.
@@ -98,11 +98,11 @@ export default function MechanicNearMe() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", marginBottom: "40px" }}>
           {[
             { city: "Crown Point, IN", distance: "0–5 min", note: "We're right here on Summit St" },
-            { city: "St. John, IN", distance: "~10 min", note: "Via US-41 North" },
-            { city: "Schererville, IN", distance: "~12 min", note: "Via US-30 East" },
-            { city: "Merrillville, IN", distance: "~15 min", note: "Via US-30 West" },
-            { city: "Cedar Lake, IN", distance: "~15 min", note: "Via IN-2 West" },
-            { city: "Lowell, IN", distance: "~20 min", note: "Via IN-2 South" },
+            { city: "St. John, IN", distance: "~10 min", note: "Via US-41 or 109th Ave" },
+            { city: "Schererville, IN", distance: "~15 min", note: "Via US-30 or 109th Ave" },
+            { city: "Merrillville, IN", distance: "~10–12 min", note: "Via Broadway" },
+            { city: "Cedar Lake, IN", distance: "~12–15 min", note: "Via IN-2 or W 133rd Ave" },
+            { city: "Lowell, IN", distance: "~15 min", note: "Via I-65 or Colfax St" },
             { city: "Hobart, IN", distance: "~15 min", note: "Via SR-51 or I-65" },
             { city: "Dyer, IN", distance: "~25 min", note: "Via US-30 East" },
             { city: "Munster, IN", distance: "~30 min", note: "Via I-80/94 and I-65" },
@@ -306,7 +306,7 @@ export default function MechanicNearMe() {
   }).replace(/</g, "\u003c")}}
 />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Mechanic Near Me Crown Point\"}]}".replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/mechanic-near-me-crown-point#webpage\",\"url\":\"https://www.rcompleteautocare.com/mechanic-near-me-crown-point\",\"name\":\"Mechanic Near Me Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/mechanic-near-me-crown-point#webpage\",\"url\":\"https://www.rcompleteautocare.com/mechanic-near-me-crown-point\",\"name\":\"Mechanic Near Me Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
     <ServiceSchema name="Auto Repair and Diagnostics in Crown Point, IN" serviceType="Auto repair" path="/mechanic-near-me-crown-point" />
   </div>
   );

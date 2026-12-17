@@ -112,10 +112,11 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Your local Crown Point shop</p>
-          <h1>We find the real problem before replacing parts.</h1>
-          <p className={styles.heroCopy}>
-            Diagnostic-first auto repair with straight answers, a clear estimate, and no work
-            performed until you approve it.
+          <h1>Auto repair in Crown Point, IN that finds the real problem first.</h1>
+          <p className={`${styles.heroCopy} speakable`}>
+            R Complete Auto Care is a diagnostic-first auto repair shop at 1305 E Summit St, Crown
+            Point, IN 46307. We test before replacing parts, give you a clear estimate, and start
+            no repair until you approve it. Call (219) 262-2711.
           </p>
           <div className={styles.heroActions}>
             <BookButton className={styles.primaryButton}>
@@ -276,7 +277,7 @@ export default function Home() {
         <div className={styles.processIntro}>
           <p className={styles.kicker}>How it works</p>
           <h2>Answers first. Repairs second.</h2>
-          <p className="speakable">
+          <p>
             R Complete Auto Care is a diagnostic-first family shop. We run the appropriate test
             protocol before recommending a repair, explain what is urgent and what can wait, and
             provide a clear estimate before work begins.

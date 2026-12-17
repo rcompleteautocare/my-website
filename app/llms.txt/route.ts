@@ -1,5 +1,7 @@
 import { RATING } from "@/lib/rating";
-import { EXPERIENCE_CLAIM, SERVICE_AREAS, WARRANTY_PROVIDERS, OWNER_EMAIL } from "@/lib/business";
+import { EXPERIENCE_CLAIM, SERVICE_AREAS, SHOP_WARRANTY, WARRANTY_PROVIDERS, OWNER_EMAIL } from "@/lib/business";
+import { repairGuides } from "@/lib/repair-guides";
+import { providerGuideName, warrantyProviders } from "@/lib/warranty-providers";
 
 // AI-crawler index (/llms.txt). Served as a prerendered static file at build
 // time (`force-static`), so it's byte-for-byte cacheable like a public asset —
@@ -8,6 +10,17 @@ import { EXPERIENCE_CLAIM, SERVICE_AREAS, WARRANTY_PROVIDERS, OWNER_EMAIL } from
 export const dynamic = "force-static";
 
 const AREA_LIST = `${SERVICE_AREAS.slice(0, -1).join(", ")}, and ${SERVICE_AREAS[SERVICE_AREAS.length - 1]}`
+
+const SITE = "https://www.rcompleteautocare.com";
+
+// Generated from the same data files as the pages, so new guides are listed
+// here automatically.
+const REPAIR_GUIDE_LIST = Object.entries(repairGuides)
+  .map(([slug, guide]) => `- [${guide.title}](${SITE}/repair-guides/${slug}): ${guide.summary}`)
+  .join("\n");
+const WARRANTY_GUIDE_LIST = Object.entries(warrantyProviders)
+  .map(([slug, provider]) => `- [${providerGuideName(provider.name)}](${SITE}/warranty-resources/${slug})`)
+  .join("\n");
 
 const body = `# R Complete Auto Care
 
@@ -24,7 +37,9 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - Google Rating: ${RATING} stars
 - Estimate process: Upfront digital estimates are provided after diagnosis and before authorized work begins
 - Experience: ${EXPERIENCE_CLAIM}
-- Certifications: Licensed auto repair facility; extended warranty approved shop
+- Certifications: ASE-certified technicians; licensed auto repair facility; extended warranty approved shop
+- Repair warranty: ${SHOP_WARRANTY}
+- Book online: https://www.rcompleteautocare.com/book
 
 ## Pages
 
@@ -35,6 +50,7 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Inspection Checklist](https://www.rcompleteautocare.com/inspection-checklist): The full 10-section digital vehicle inspection R Complete Auto Care performs, with real measurements and photos.
 - [Financing](https://www.rcompleteautocare.com/financing): Pay-over-time auto repair financing in Crown Point, IN through Affirm, Klarna, and Sunbit, integrated into the digital estimate. Quick application; subject to lender approval. No rates or terms stated.
 - [Fleet Services](https://www.rcompleteautocare.com/fleet-services): Repair and maintenance for local business vehicles (cars, vans, SUVs, light trucks): diagnosis before parts, digital estimates for approval, history kept per vehicle.
+- [All Services](https://www.rcompleteautocare.com/services): Index of every repair and diagnostic service offered at the Crown Point shop.
 - [Check Engine Light Diagnostics](https://www.rcompleteautocare.com/services/check-engine-light): Same-day check engine light diagnosis in Crown Point, IN. Full module scan and root cause investigation — not just code clearing — with findings explained before any repair is authorized.
 - [Electrical Diagnostics](https://www.rcompleteautocare.com/services/electrical-diagnostics): Electrical system diagnosis in Crown Point, IN — parasitic draw, no-start, wiring faults, sensor failures, module issues.
 - [No-Start Diagnostics](https://www.rcompleteautocare.com/services/no-start-diagnostics): Car won't start diagnosis in Crown Point, IN. Battery, starter, fuel pump, crank sensor — systematic diagnosis to find the exact cause.
@@ -70,7 +86,7 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Chevrolet Repair Crown Point, IN](https://www.rcompleteautocare.com/chevrolet-repair-crown-point-in): Chevrolet diagnostics — AFM/DFM lifter failure, 8-speed shudder, 3.6L timing chains, oil consumption, and turbo concerns.
 - [Chevrolet Silverado Repair Crown Point, IN](https://www.rcompleteautocare.com/chevrolet-silverado-repair-crown-point-in): Chevrolet Silverado diagnostics — AFM/DFM lifters, 8-speed shudder, 5.3L/6.2L V8 oil consumption, cooling, and Duramax concerns by generation.
 - [Ford Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-repair-crown-point-in): Ford diagnostics — cam phaser rattle, internal water pumps, EcoBoost turbo and carbon, and PowerShift dual-clutch shudder.
-- [Ford F-150 Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-f-150-repair-crown-point-in): Ford F-150 diagnostics — EcoBoost cam phasers, boost-related misfires, 10-speed shifting, 3.5L internal water pump, 5.0L Coyote, and IWE 4x4 concerns by generation.
+- [Ford F-150 Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-f-150-repair-crown-point-in): Ford F-150 diagnostics — EcoBoost cam phasers, boost-related misfires, 10-speed shifting, coolant leaks, 5.0L Coyote, and IWE 4x4 concerns by generation.
 - [Ford Escape Repair Crown Point, IN](https://www.rcompleteautocare.com/ford-escape-repair-crown-point-in): Ford Escape diagnostics — EcoBoost coolant loss and intrusion, overheating, automatic shifting, AWD PTU leaks and misfires.
 - [Jeep Grand Cherokee Repair Crown Point, IN](https://www.rcompleteautocare.com/jeep-grand-cherokee-repair-crown-point-in): Jeep Grand Cherokee diagnostics — 3.6 Pentastar tick, oil filter housing leaks, 5.7 HEMI lifters, 8-speed shifting and electrical faults.
 - [Nissan Repair Crown Point, IN](https://www.rcompleteautocare.com/nissan-repair-crown-point-in): Nissan diagnostics — Xtronic CVT judder and overheating, timing-chain rattle, and catalytic and emissions faults.
@@ -88,7 +104,7 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 
 - [Honda Civic Repair](https://www.rcompleteautocare.com/honda-civic-repair-crown-point-in): Honda Civic diagnostics — CVT symptoms, A/C, engine-mount vibration, charging, brakes, and suspension.
 - [Honda Accord Repair](https://www.rcompleteautocare.com/honda-accord-repair-crown-point-in): Honda Accord diagnostics — turbo drivability, oil leaks, VTC timing noise, transmission, and A/C.
-- [Honda CR-V Repair](https://www.rcompleteautocare.com/honda-cr-v-repair-crown-point-in): Honda CR-V diagnostics — turbo/oil-dilution, CVT, AWD, catalytic efficiency, A/C, and suspension.
+- [Honda CR-V Repair](https://www.rcompleteautocare.com/honda-cr-v-repair-crown-point-in): Honda CR-V diagnostics — 1.5L turbo and oil dilution, CVT judder, AWD noise, cold-start rattle, A/C, and suspension.
 - [Honda Pilot Repair](https://www.rcompleteautocare.com/honda-pilot-repair-crown-point-in): Honda Pilot diagnostics — timing-belt service, misfires/VCM, transmission, oil leaks, and AWD.
 - [Honda Odyssey Repair](https://www.rcompleteautocare.com/honda-odyssey-repair-crown-point-in): Honda Odyssey diagnostics — power sliding doors, timing belts, misfires, transmission, and dual-zone A/C.
 - [Honda Ridgeline Repair](https://www.rcompleteautocare.com/honda-ridgeline-repair-crown-point-in): Honda Ridgeline diagnostics — AWD service, timing belts, transmission, cooling, and towing maintenance.
@@ -100,6 +116,16 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Honda Check Engine Light Diagnostics](https://www.rcompleteautocare.com/honda-check-engine-light-diagnostics-crown-point-in): Honda check-engine-light diagnosis — codes, freeze-frame and live data, circuit, smoke, and compression testing.
 - [Honda A/C Repair](https://www.rcompleteautocare.com/honda-ac-repair-crown-point-in): Honda A/C diagnosis — weak or warm cooling, leaks, compressors, condensers, and blend doors.
 - [Honda Brake Repair](https://www.rcompleteautocare.com/honda-brake-repair-crown-point-in): Honda brake inspection and repair — pads, rotors, calipers, hoses, fluid, ABS, vibration, and noise.
+
+## Vehicle Repair Guides
+
+- [All Repair Guides](https://www.rcompleteautocare.com/repair-guides): Symptoms, causes, testing, and driving guidance for specific vehicle problems.
+${REPAIR_GUIDE_LIST}
+
+## Extended Warranty Provider Guides
+
+- [Warranty Resource Center](https://www.rcompleteautocare.com/warranty-resources): Diagnosis, documentation, authorization, and customer responsibilities for vehicle service contracts.
+${WARRANTY_GUIDE_LIST}
 
 ## Topics
 

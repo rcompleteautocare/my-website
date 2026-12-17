@@ -50,7 +50,8 @@ export default function CheckEngineLight() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Check Engine Light Diagnostics in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Check engine light diagnostics are completed the same day in most cases. We test the system behind the code and explain the findings before authorized work. A solid light may allow a brief careful drive; a flashing light means pull over and call us immediately.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care in Crown Point, IN diagnoses most check engine lights the same day by testing the system behind the code. A solid light may allow a brief, careful drive; a flashing light means pull over and call (219) 262-2711 right away.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Don&apos;t ignore that warning light. Our diagnostic-first approach finds the real problem — fast. We trace fault codes to their root cause, not just clear them and hope for the best.
@@ -194,8 +195,8 @@ export default function CheckEngineLight() {
     { "@type": "ListItem", "position": 3, "name": "Check Engine Light Diagnostics" }
   ]
 }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/check-engine-light#service\",\"name\":\"Check Engine Light Diagnostics\",\"serviceType\":\"Check Engine Light Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/check-engine-light\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/check-engine-light#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/check-engine-light\",\"name\":\"Check Engine Light Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/check-engine-light#service\",\"name\":\"Check Engine Light Diagnostics\",\"serviceType\":\"Check Engine Light Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/check-engine-light\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/check-engine-light#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/check-engine-light\",\"name\":\"Check Engine Light Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

@@ -54,7 +54,8 @@ export default function Diagnostics() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           Auto Diagnostics in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: We complete most diagnostics the same day. We scan the relevant vehicle modules, test the affected system, identify the root cause, and call you with the findings and a clear estimate before authorized work.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care in Crown Point, IN completes most vehicle diagnostics the same day. We scan the relevant modules, test the affected system to find the root cause, and call you with a clear estimate before any repair begins. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           We diagnose before we repair. Every time. No guesswork — just accurate answers and honest recommendations.
@@ -106,7 +107,7 @@ export default function Diagnostics() {
             { title: "You Only Pay for What You Need", desc: "Without a proper diagnosis, repairs are guesswork. We identify the exact problem so you don't pay for parts you don't need." },
             { title: "Problems Get Fixed Right", desc: "When you know the root cause, the repair sticks. Guessing leads to repeat visits and wasted money." },
             { title: "You Get Clear Answers", desc: "We explain exactly what's wrong, what caused it, and what your options are — in plain language." },
-            { title: "No Surprises on Your Bill", desc: "We give you a complete estimate after diagnosis and get your approval before touching anything." },
+            { title: "No Surprises on Your Bill", desc: "We give you a complete estimate after diagnosis and get your approval before any repair begins." },
           ].map(item => (
             <div key={item.title} style={{ border: "1px solid #e0e0e0", borderLeft: "4px solid #e63946", borderRadius: "6px", padding: "16px" }}>
               <div style={{ fontWeight: "bold", marginBottom: "8px" }}>{item.title}</div>
@@ -156,7 +157,7 @@ export default function Diagnostics() {
     { "@type": "HowToStep", "position": 1, "name": "Full Module Scan", "text": "We scan all vehicle modules — not just the engine — for fault codes, live data, and system health." },
     { "@type": "HowToStep", "position": 2, "name": "Root Cause Investigation", "text": "We perform hands-on inspection to find the actual failed component, not just the symptom." },
     { "@type": "HowToStep", "position": 3, "name": "Clear Explanation", "text": "We call you with exactly what we found, what's urgent, and what can wait — in plain language." },
-    { "@type": "HowToStep", "position": 4, "name": "Your Approval, Then Repair", "text": "You approve the estimate before any work begins. We fix it right and verify the repair before returning the vehicle." }
+    { "@type": "HowToStep", "position": 4, "name": "Your Approval, Then Repair", "text": "You approve the estimate before any repair begins. We fix it right and verify the repair before returning the vehicle." }
   ]
 }).replace(/</g, "\u003c") }} />
 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -168,8 +169,8 @@ export default function Diagnostics() {
     { "@type": "ListItem", "position": 3, "name": "Auto Diagnostics" }
   ]
 }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/diagnostics#service\",\"name\":\"Auto Diagnostics\",\"serviceType\":\"Auto Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/diagnostics\",\"name\":\"Auto Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/diagnostics#service\",\"name\":\"Auto Diagnostics\",\"serviceType\":\"Auto Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/diagnostics\",\"name\":\"Auto Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

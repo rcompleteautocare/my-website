@@ -80,16 +80,35 @@ export default function HondaPage({ slug }: { slug: string }) {
           <HondaBreadcrumbs current={page.shortName} />
           <p className={styles.eyebrow}>{page.eyebrow}</p>
           <h1>{page.heading}</h1>
-          <p className={styles.lead}>{page.intro}</p>
+          <p className={`${styles.lead} speakable`}>{page.tldr}</p>
           <HondaCta compact />
         </div>
       </header>
 
       <div className={styles.content}>
+        <section className={styles.textSection}>
+          <p className={styles.kicker}>Start with the exact vehicle</p>
+          <h2>Test first, then repair</h2>
+          <p>{page.intro}</p>
+        </section>
+
         <div className={styles.twoColumn}>
           <ListSection title="Common concerns we diagnose" items={page.problems} icon={Gauge} />
           <ListSection title="Warning signs not to ignore" items={page.warningSigns} icon={CircleAlert} />
         </div>
+
+        {page.symptomGuide && (
+          <section className={styles.textSection}>
+            <p className={styles.kicker}>Symptom guide</p>
+            <h2>What common {page.shortName} symptoms can mean</h2>
+            {page.symptomGuide.map(({ symptom, detail }) => (
+              <div key={symptom} style={{ marginBottom: "26px" }}>
+                <h3 style={{ margin: "0 0 8px", fontSize: "20px" }}>{symptom}</h3>
+                <p>{detail}</p>
+              </div>
+            ))}
+          </section>
+        )}
 
         <section className={styles.textSection}>
           <p className={styles.kicker}>Diagnosis before parts</p>

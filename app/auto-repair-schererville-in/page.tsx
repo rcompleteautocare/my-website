@@ -54,7 +54,7 @@ export default function Schererville() {
           Auto Repair Near Schererville, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
-          Schererville drivers trust R Complete Auto Care in Crown Point for honest diagnostics, expert repairs, and extended warranty work. Just minutes away.
+          Schererville drivers can reach R Complete Auto Care, a diagnostic-first repair shop at 1305 E Summit St in Crown Point, in about 15 minutes via US-30 or 109th Ave. Same-day diagnostics are available, and we handle claims on most extended warranties, including many sold by dealerships. Call (219) 262-2711.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           📞 Call (219) 262-2711
@@ -152,7 +152,7 @@ export default function Schererville() {
 
     <FaqSchema faqs={FAQS} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auto Repair Schererville, IN\"}]}".replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-schererville-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-schererville-in\",\"name\":\"Auto Repair Schererville, IN | R Complete Auto Care\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-schererville-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-schererville-in\",\"name\":\"Auto Repair Schererville, IN | R Complete Auto Care\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
     <ServiceSchema name="Auto Repair Near Schererville, IN" serviceType="Auto repair" path="/auto-repair-schererville-in" />
   </div>
   );

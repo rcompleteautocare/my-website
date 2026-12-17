@@ -53,7 +53,8 @@ export default function AcHeatingRepair() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           A/C &amp; Heating Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>In short: Climate-control repair starts with refrigerant, airflow, electrical-control, and component testing. We explain the verified cause and provide an upfront estimate before authorized work — same-day appointments are available for Crown Point and surrounding areas.
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+          In short: R Complete Auto Care repairs car A/C and heating in Crown Point, IN, with same-day appointments available. We test the refrigerant, airflow, electrical controls and components to confirm the cause, then give you an upfront estimate before any repair begins. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           No cold air in summer? No heat in an Indiana winter? We diagnose and repair all A/C and heating problems — fast and right.
@@ -162,8 +163,8 @@ export default function AcHeatingRepair() {
         { "@type": "ListItem", "position": 3, "name": "A/C & Heating Repair" }
       ]
     }).replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/ac-heating-repair#service\",\"name\":\"A/C & Heating Repair\",\"serviceType\":\"Automotive A/C and Heating Repair\",\"url\":\"https://www.rcompleteautocare.com/services/ac-heating-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-04-18\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/ac-heating-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/ac-heating-repair\",\"name\":\"A/C & Heating Repair in Crown Point, IN\",\"dateModified\":\"2026-04-18\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/ac-heating-repair#service\",\"name\":\"A/C & Heating Repair\",\"serviceType\":\"Automotive A/C and Heating Repair\",\"url\":\"https://www.rcompleteautocare.com/services/ac-heating-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/ac-heating-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/ac-heating-repair\",\"name\":\"A/C & Heating Repair in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
   </div>
   );
 }

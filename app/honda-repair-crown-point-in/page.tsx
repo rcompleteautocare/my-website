@@ -45,7 +45,7 @@ export default function HondaRepairHub() {
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><ol><li><Link href="/">Home</Link></li><li aria-current="page">Honda Repair</li></ol></nav>
           <p className={styles.eyebrow}>Independent Honda service in Crown Point</p>
           <h1>Honda Repair and Diagnostics in Crown Point, IN</h1>
-          <p className={styles.lead}>Complete diagnostics. Complete repairs. We service Honda vehicles with a test-first approach for engine, transmission, electrical, A/C, brake, suspension, maintenance, and extended warranty concerns.</p>
+          <p className={`${styles.lead} speakable`}>R Complete Auto Care is an independent Honda repair shop at 1305 E Summit St, Crown Point, IN 46307. We diagnose and repair engine, transmission, electrical, A/C, brake and suspension problems, handle maintenance, and help with extended warranty claims. Call (219) 262-2711.</p>
           <HondaCta compact />
         </div>
       </header>
