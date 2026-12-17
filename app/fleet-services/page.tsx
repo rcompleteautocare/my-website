@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -69,7 +70,7 @@ export default function FleetServices() {
           In short: R Complete Auto Care repairs and maintains cars, vans, SUVs and light trucks for local businesses. Every vehicle is diagnosed before parts are replaced, estimates are sent digitally for approval, and each vehicle&apos;s history is kept on file.
         </p>
         <a href="tel:2192622711" style={{ display: "inline-block", background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm

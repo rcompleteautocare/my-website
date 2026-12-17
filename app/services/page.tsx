@@ -1,3 +1,4 @@
+import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import Link from "next/link";
 import { MAKE_DIRECTORY } from "@/lib/make-pages";
@@ -84,14 +85,14 @@ export default function ServicesIndex() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           Auto Repair Services in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
           In short: R Complete Auto Care is a diagnostic-first auto repair shop at 1305 E Summit St, Crown Point, IN 46307. We offer 11 services, from check engine light diagnostics and brake repair to engine and transmission work and extended warranty claims. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Every repair starts with a proper diagnostic. We find the real problem, give you a clear estimate, and fix it right the first time.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm
@@ -99,7 +100,7 @@ export default function ServicesIndex() {
       </section>
 
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px", fontWeight: "500" }}>
-        📍 Serving {SERVICE_AREAS.join(" · ")}, Indiana
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Serving {SERVICE_AREAS.join(" · ")}, Indiana
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "960px", margin: "0 auto" }}>

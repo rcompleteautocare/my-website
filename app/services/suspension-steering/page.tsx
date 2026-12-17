@@ -1,3 +1,4 @@
+import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Suspension Repair Crown Point, IN | R Complete Auto Care',
@@ -50,14 +51,14 @@ export default function SuspensionSteering() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Suspension &amp; Steering Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
           In short: R Complete Auto Care repairs suspension and steering in Crown Point, IN, including struts, ball joints, tie rod ends, wheel bearings and alignment. We measure the wear, document which parts are worn, and give you an upfront estimate before any repair begins. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Indiana roads are hard on suspension. Potholes, frost heaves, and rough pavement wear out struts, shocks, and steering components faster than anywhere else. We keep your ride safe, stable, and in control.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
@@ -67,7 +68,7 @@ export default function SuspensionSteering() {
 
       {/* Serving bar */}
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
-        📍 Serving {SERVICE_AREAS.join(" · ")}, IN
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
       {/* Intro */}

@@ -152,7 +152,6 @@
 
 .photoFeatureFirst { padding-top: 72px; padding-bottom: 72px; }
 .photoFeatureReverse .photoFrame { order: 2; }
-.photoFeatureCompact { max-width: 1050px; }
 
 .photoFrame,
 .storyImageFrame {
@@ -345,7 +344,7 @@
 
 .dviSection { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; padding: 0 0 86px; }
 .dviIntro h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -.035em; }
-.dviIntro > p:not(.kicker) { color: #5f5f5f; font-size: 17px; line-height: 1.75; }
+.dviIntro > p:not(.kicker) { margin-top: 18px; color: #5f5f5f; font-size: 17px; line-height: 1.75; }
 .dviIntro a { display: inline-flex; align-items: center; gap: 7px; color: #c92f3b; font-weight: 800; text-decoration: none; }
 .dviSteps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .dviSteps li { display: grid; gap: 7px; padding: 20px 22px; border: 1px solid #e3e3df; border-radius: 10px; background: #fafaf8; }

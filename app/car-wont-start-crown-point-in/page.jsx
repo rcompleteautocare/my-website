@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import Link from 'next/link'
 import ServiceSchema from '../components/ServiceSchema'
@@ -77,7 +78,7 @@ export default function CarWontStart() {
           diagnostic protocol before replacing a single part. {EXPERIENCE_CLAIM}.
           Same-day appointments available. Extended warranty accepted.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — {SAME_DAY_COPY}</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — {SAME_DAY_COPY}</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
         <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
         <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
@@ -118,7 +119,7 @@ export default function CarWontStart() {
           We find the root cause. We call you with the findings and an estimate. You approve the repair.
           We fix it. That is the only sequence we follow.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — We Diagnose Before We Replace</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — We Diagnose Before We Replace</a>
 
         <h2>Our No-Start Diagnostic Process — Step by Step</h2>
         <ol>
@@ -189,7 +190,7 @@ export default function CarWontStart() {
           Call us at (219) 262-2711 with your warranty provider name before bringing the vehicle in.
           We will confirm coverage and get you scheduled.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — Extended Warranty Accepted</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — Extended Warranty Accepted</a>
 
         <h2>Frequently Asked Questions — Car Won&apos;t Start in Crown Point, IN</h2>
         <FaqAccordion faqs={FAQS} />
@@ -210,7 +211,7 @@ export default function CarWontStart() {
         <h2>Car Won&apos;t Start in Crown Point? Call Us Now.</h2>
         <p>Same-day diagnostics available. We find the real cause — not just the most likely part. Extended warranty accepted.</p>
         <p>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       </div>
     

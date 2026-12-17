@@ -311,7 +311,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${styles.photoFeature} ${styles.photoFeatureCompact}`} aria-labelledby="waiting-area-heading">
+      <section className={styles.photoFeature} aria-labelledby="waiting-area-heading">
         <div className={styles.photoFrame}>
           <Image
             src="/images/waiting-room-1200x800.webp"
