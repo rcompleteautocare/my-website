@@ -5,6 +5,8 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT, CITY_PAGE_HREFS } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Crown Point Auto Repair | Same-Day Diagnostics Available",
@@ -72,6 +74,8 @@ export default function CrownPoint() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Crown Point&apos;s Most Trusted Auto Repair Shop</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           Located at 1305 E Summit St in Crown Point, Indiana, R Complete Auto Care serves drivers throughout Lake County and Northwest Indiana. We&apos;re a diagnostic-first shop — meaning we find the real problem before recommending any repair. No guesswork, no unnecessary work, just honest answers and expert repairs.
@@ -135,6 +139,8 @@ export default function CrownPoint() {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area="Crown Point" />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair in Crown Point, IN</h2>
         {FAQS.map(item => (

@@ -4,6 +4,8 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_CLAIM, EXPERIENCE_SHORT, SERVICE_AREAS } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Auto Repair in Lowell, IN | R Complete Auto Care",
@@ -84,6 +86,8 @@ export default function Lowell() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop Lowell Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           If you&apos;re looking for honest, expert auto repair near Lowell, Indiana, R Complete Auto Care is about 15 minutes north in Crown Point at 1305 E Summit St. We&apos;re a diagnostic-first shop — we find the real problem before recommending any repair, so you never pay for guesswork.
@@ -125,6 +129,8 @@ export default function Lowell() {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area="Lowell" />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near Lowell, IN</h2>
         {FAQS.map(item => (

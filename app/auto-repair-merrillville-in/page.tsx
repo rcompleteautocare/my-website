@@ -5,6 +5,8 @@ import BookButton from "@/components/BookButton";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { EXPERIENCE_SHORT } from "@/lib/business";
 import ShopPhotos from "@/app/components/ShopPhotos";
+import ShopFacts from "@/app/components/ShopFacts";
+import VehicleLinks from "@/app/components/VehicleLinks";
 
 export const metadata = {
   title: "Merrillville Auto Repair, 10 Min Away | R Complete Auto Care",
@@ -72,6 +74,8 @@ export default function Merrillville() {
       </section>
 
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
+        <ShopFacts />
+
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>The Auto Repair Shop Merrillville Drivers Trust</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
           Merrillville has some of the densest rush-hour traffic in Lake County — Broadway, US-30, and I-65 all converge here, and that kind of stop-and-go driving is hard on a car. Brake pads wear faster, transmission fluid breaks down sooner, and suspension components take more abuse than they would on open highway. R Complete Auto Care is just south in Crown Point, and we see the specific wear patterns Merrillville commuters deal with every week.
@@ -126,6 +130,8 @@ export default function Merrillville() {
             </div>
           </div>
         </div>
+
+        <VehicleLinks area="Merrillville" />
 
         <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Auto Repair Near Merrillville, IN</h2>
         {FAQS.map(item => (

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HondaCta from "../components/HondaCta";
+import ShopFacts from "../components/ShopFacts";
 import { HONDA_BASE_URL, HONDA_MODELS, HONDA_SERVICES, type HondaFaq } from "@/lib/honda-pages";
 import styles from "../honda.module.css";
 import { SERVICE_AREAS, AREA_SERVED_SCHEMA } from "@/lib/business";
@@ -51,6 +52,8 @@ export default function HondaRepairHub() {
       </header>
 
       <div className={styles.content}>
+        <ShopFacts />
+
         <section className={styles.textSection}>
           <p className={styles.kicker}>Start with the exact vehicle</p>
           <h2>Honda systems change by model, year, and configuration</h2>
