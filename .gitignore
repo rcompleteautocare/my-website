@@ -49,3 +49,6 @@ lighthouse.latest.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# multi-agent scratch
+.agents/
