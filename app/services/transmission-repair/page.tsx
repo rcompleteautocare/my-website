@@ -1,3 +1,4 @@
+import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 export const metadata = {
   title: 'Transmission Repair Crown Point, IN | R Complete Auto Care',
@@ -52,14 +53,14 @@ export default function TransmissionRepair() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px" }}>
           Transmission Repair in Crown Point, IN
         </h1>
-        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic" }}>
+        <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
           In short: R Complete Auto Care diagnoses and repairs automatic, manual and CVT transmissions in Crown Point, IN. A solenoid or sensor fix is a far smaller job than a rebuild, so we test first and you approve the estimate before any repair begins. Transmission repairs are among the most commonly covered items on extended warranty plans. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Transmission problems are serious — but the wrong diagnosis makes them even worse. We find the real cause before recommending a rebuild or replacement.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
-          📞 Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
         </a>
         <BookButton style={{ display: "inline-block", margin: "22px 6px 0", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
@@ -74,7 +75,7 @@ export default function TransmissionRepair() {
 
       {/* Serving bar */}
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
-        📍 Serving {SERVICE_AREAS.join(" · ")}, IN
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Serving {SERVICE_AREAS.join(" · ")}, IN
       </section>
 
       {/* Intro */}
@@ -179,7 +180,7 @@ export default function TransmissionRepair() {
           Call us with your warranty information before you bring the vehicle in. We&apos;ll verify your coverage, communicate directly with your warranty company, and handle all the paperwork. We&apos;ve helped dozens of Crown Point drivers get major transmission repairs covered — don&apos;t assume you&apos;re not covered without checking first.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
-          📞 Verify Your Coverage — Call (219) 262-2711
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Verify Your Coverage — Call (219) 262-2711
         </a>
       </section>
 

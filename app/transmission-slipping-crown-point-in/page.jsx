@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import Link from 'next/link'
 import ServiceSchema from '../components/ServiceSchema'
@@ -81,7 +82,7 @@ export default function TransmissionSlipping() {
           Point, Indiana, we diagnose before we rebuild. Same-day diagnostics. Extended warranty
           accepted.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — Before You Authorize a Rebuild</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — Before You Authorize a Rebuild</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
         <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
         <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
@@ -140,7 +141,7 @@ export default function TransmissionSlipping() {
           including fluid service, solenoids, valve bodies, torque converters, and CVTs, see
           our <Link href="/services/transmission-repair">transmission repair service in Crown Point</Link>.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — Second Opinion Before You Authorize a Rebuild</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — Second Opinion Before You Authorize a Rebuild</a>
 
         {/* ── CAUSES ── */}
         <h2>Common Transmission Slipping Causes We Find in Crown Point</h2>
@@ -222,7 +223,7 @@ export default function TransmissionSlipping() {
           diagnostic in hand.
         </p>
         <p>Call us at (219) 262-2711 with your warranty provider name before bringing the vehicle in. We will verify coverage and get you scheduled.</p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — Extended Warranty Accepted</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — Extended Warranty Accepted</a>
 
         {/* ── FAQ ── */}
         <h2>Frequently Asked Questions — Transmission Slipping in Crown Point, IN</h2>
@@ -244,7 +245,7 @@ export default function TransmissionSlipping() {
         <h2>Transmission Slipping in Crown Point? Call Us Before You Authorize a Rebuild.</h2>
         <p>Same-day diagnostics. We find the real cause before recommending a rebuild. Extended warranty accepted.</p>
         <p>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       </div>
 

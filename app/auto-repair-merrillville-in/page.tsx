@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import FaqSchema from "@/app/components/FaqSchema";
 import Link from "next/link";
@@ -58,12 +59,14 @@ export default function Merrillville() {
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           R Complete Auto Care is at 1305 E Summit St in Crown Point, south of Merrillville: about 10–12 minutes via Broadway, or 12–15 via I-65 and US-231. We diagnose warning lights, commuter wear and major repairs before recommending parts, and accept most extended warranties. Call (219) 262-2711.
         </p>
-        <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
-        </a>
-        <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          Book Online
-        </BookButton>
+        <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711
+          </a>
+          <BookButton style={{ background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            Book Online
+          </BookButton>
+        </div>
         <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
           1305 E Summit St, Crown Point, IN 46307 · About 10–12 minutes from Merrillville · Mon–Fri 8am–6pm · Sat 8am–2pm
         </p>
@@ -148,12 +151,14 @@ export default function Merrillville() {
         <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Merrillville Drivers — Call Us Today!</h2>
         <p style={{ marginBottom: "8px", color: "inherit" }}>About 10–12 minutes away in Crown Point. Honest diagnostics, expert repairs.</p>
         <p style={{ marginBottom: "24px", color: "inherit", fontSize: "14px" }}>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          📞 Call (219) 262-2711
-        </a>
-        <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
-          Book Online
-        </BookButton>
+        <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="tel:2192622711" style={{ background: "#fff", color: "#c92f3b", padding: "14px 36px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            📞 Call (219) 262-2711
+          </a>
+          <BookButton style={{ background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 34px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
+            Book Online
+          </BookButton>
+        </div>
       </section>
 
     <FaqSchema faqs={FAQS} />

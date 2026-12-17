@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import FaqSchema from '../components/FaqSchema'
 import ServiceSchema from '../components/ServiceSchema'
@@ -78,7 +79,7 @@ export default function ExtendedWarrantyRepair() {
           pre-authorisation call on your behalf, and we advocate for approval. You pay only your
           contract-defined customer responsibility. Call (219) 262-2711 before you do anything else.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — We&apos;ll Fight for Your Claim</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — We&apos;ll Fight for Your Claim</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
         <p className="address-line">1305 E Summit St, Crown Point, IN 46307 · Mon–Fri 8am–6pm · Sat 8am–2pm</p>
         <p className="serving-line">Serving {SERVICE_AREAS.join(" · ")}</p>
@@ -124,7 +125,7 @@ export default function ExtendedWarrantyRepair() {
           your claim when coverage is questioned. Extended warranty work is a meaningful part of
           our business — and our customers come back because we get it done right.
         </p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711 — We&apos;ll Verify Your Coverage First</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — We&apos;ll Verify Your Coverage First</a>
 
         <h2>Extended Warranty Providers We Work With in Crown Point</h2>
         <ul>
@@ -208,7 +209,7 @@ export default function ExtendedWarrantyRepair() {
         <h2>Extended Warranty Repair in Crown Point? Call Us First.</h2>
         <p>We verify your coverage before you bring the vehicle in and handle everything from pre-authorisation through final documentation.</p>
         <p>1305 E Summit St, Crown Point, IN 46307</p>
-        <a href="tel:2192622711" className="cta-button">📞 Call (219) 262-2711</a>
+        <a href="tel:2192622711" className="cta-button"><Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711</a>
         <BookButton className="cta-button cta-button-outline">📅 Book Online</BookButton>
       </div>
     

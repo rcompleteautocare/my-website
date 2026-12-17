@@ -1,3 +1,4 @@
+import { MapPin, Phone } from "lucide-react";
 import { publicRobots, productionBuild } from "@/lib/deployment";
 import { RATING } from "@/lib/rating";
 import ServiceSchema from "@/app/components/ServiceSchema";
@@ -47,7 +48,7 @@ export default function MechanicNearMe() {
           1305 E Summit St, Crown Point, IN 46307 — minutes from downtown Crown Point and easily accessible from all of Lake County.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px" }}>
-          📞 Call (219) 262-2711 — {SAME_DAY_COPY}
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 — {SAME_DAY_COPY}
         </a>
         <BookButton style={{ display: "inline-block", marginLeft: "12px", marginTop: "12px", background: "transparent", color: "#fff", border: "2px solid #fff", padding: "12px 30px", borderRadius: "6px", fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}>
           Book Online
@@ -57,7 +58,7 @@ export default function MechanicNearMe() {
 
       {/* Serving bar */}
       <section style={{ background: "#c92f3b", color: "#fff", padding: "14px 24px", textAlign: "center", fontSize: "14px" }}>
-        📍 {SERVICE_AREAS.join(" · ")} · All of Lake County IN
+        <MapPin aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> {SERVICE_AREAS.join(" · ")} · All of Lake County IN
       </section>
 
       {/* Trust signals */}
@@ -138,7 +139,7 @@ export default function MechanicNearMe() {
         <p style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "8px" }}>Need a mechanic near Crown Point today?</p>
         <p style={{ color: "#555", marginBottom: "20px" }}>Same-day diagnostics available. Call before 10am for best availability.</p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "16px" }}>
-          📞 Call (219) 262-2711 →
+          <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call (219) 262-2711 →
         </a>
       </section>
 
@@ -178,7 +179,7 @@ export default function MechanicNearMe() {
             We verify coverage before you bring the car in, obtain pre-authorization, document the repair, submit the claim, and explain the authorization before work begins.
           </p>
           <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", display: "inline-block" }}>
-            📞 Verify Your Coverage — (219) 262-2711
+            <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Verify Your Coverage — (219) 262-2711
           </a>
         </div>
       </section>
