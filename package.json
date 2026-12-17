@@ -55,6 +55,12 @@
     "tailwindcss": "^4",
     "typescript": "^5"
   },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1",
+      "deepmerge-ts": "8.0.2"
+    }
+  },
   "browserslist": [
     "chrome >= 87",
     "edge >= 88",
