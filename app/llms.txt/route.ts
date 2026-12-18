@@ -102,6 +102,9 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Kia Repair Crown Point, IN](https://www.rcompleteautocare.com/kia-repair-crown-point-in): Kia diagnostics — Theta II engine concerns, GDI carbon, oil consumption, catalytic faults, and dual-clutch.
 - [BMW Repair Crown Point, IN](https://www.rcompleteautocare.com/bmw-repair-crown-point-in): BMW diagnostics — oil leaks, N20/N26 timing chains, N54/N55 turbo and HPFP, cooling system, and VANOS.
 - [Mercedes-Benz Repair Crown Point, IN](https://www.rcompleteautocare.com/mercedes-benz-repair-crown-point-in): Mercedes-Benz diagnostics — oil leaks, engine mounts, 722 transmission conductor plate, Airmatic suspension, and cooling.
+- [Volkswagen Repair Crown Point, IN](https://www.rcompleteautocare.com/volkswagen-repair-crown-point-in): Volkswagen diagnostics — 2.0T TSI engines, DSG transmissions, carbon buildup, PCV faults, and cooling leaks.
+- [Mazda Repair Crown Point, IN](https://www.rcompleteautocare.com/mazda-repair-crown-point-in): Mazda diagnostics — SKYACTIV engines, road-salt corrosion on brake lines, automatic transmissions, A/C, and electrical.
+- [Buick Repair Crown Point, IN](https://www.rcompleteautocare.com/buick-repair-crown-point-in): Buick diagnostics — 3.6L timing chains, oil consumption, 1.4L turbo cooling and PCV, six-speed shifting, and electrical.
 
 ## Honda Model & Service Pages
 

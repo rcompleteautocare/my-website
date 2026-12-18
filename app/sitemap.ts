@@ -37,6 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "ford-escape-repair-crown-point-in": "2026-12-15",
     "jeep-grand-cherokee-repair-crown-point-in": "2026-12-15",
     "chevrolet-equinox-repair-crown-point-in": "2026-12-17",
+    "volkswagen-repair-crown-point-in": "2026-12-17",
+    "mazda-repair-crown-point-in": "2026-12-17",
+    "buick-repair-crown-point-in": "2026-12-17",
     "ford-explorer-repair-crown-point-in": "2026-12-17",
     "toyota-rav4-repair-crown-point-in": "2026-12-17",
   };
