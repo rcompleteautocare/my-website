@@ -23,6 +23,7 @@ const PATHS = [
   '/chrysler-repair-crown-point-in', '/dodge-repair-crown-point-in', '/gmc-repair-crown-point-in',
   '/hyundai-repair-crown-point-in', '/kia-repair-crown-point-in', '/bmw-repair-crown-point-in',
   '/mercedes-benz-repair-crown-point-in',
+  '/volkswagen-repair-crown-point-in', '/mazda-repair-crown-point-in', '/buick-repair-crown-point-in',
   '/chevrolet-silverado-repair-crown-point-in', '/ford-f-150-repair-crown-point-in',
   '/chevrolet-equinox-repair-crown-point-in', '/ford-explorer-repair-crown-point-in', '/toyota-rav4-repair-crown-point-in',
   '/fleet-services', '/ford-escape-repair-crown-point-in', '/jeep-grand-cherokee-repair-crown-point-in',
