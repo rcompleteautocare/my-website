@@ -782,7 +782,7 @@ const makes: MakePageData[] = [
     ],
     maintenance: "Volkswagen service needs depend on the engine, transmission type, and mileage. We follow the owner's manual and vehicle-specific information, including the correct oil specification and DSG fluid procedure, rather than a one-size interval.",
     driving: "A flashing check-engine light, overheating, an oil-pressure warning, or a transmission that will not shift means stop and call us. A steady light with otherwise normal driving still deserves a prompt diagnostic.",
-    timing: "Straightforward inspections are often same-day. Intermittent transmission, oil-use, or cooling concerns can require added testing, and repair time then depends on parts availability and access.",
+    timing: "Same-day inspections may be available. Intermittent transmission, oil-use, or cooling concerns can require added testing, and repair time then depends on parts availability and access.",
     cost: "Cost depends on the engine and transmission, the diagnostic time, parts access, and whether one failure has affected another system. Diagnosis comes first so the estimate matches the demonstrated fault.",
     warranty: "Some repairs may qualify for extended service contract coverage. We document the diagnosis and coordinate with the administrator listed in your contract, and your contract governs coverage.",
     faqs: [
@@ -837,7 +837,7 @@ const makes: MakePageData[] = [
     ],
     maintenance: "Mazda service needs depend on the engine, transmission, mileage, and how the vehicle is driven. We follow the owner's manual and vehicle-specific information, and we check for underbody corrosion as part of winter-driven maintenance.",
     driving: "A soft brake pedal, brake fluid loss, overheating, or a flashing check-engine light means stop and call us. A steady light with otherwise normal driving still deserves a prompt diagnostic.",
-    timing: "Straightforward inspections are often same-day. Intermittent electrical, transmission, or leak concerns can require added testing, and repair time then depends on parts availability and access.",
+    timing: "Same-day inspections may be available. Intermittent electrical, transmission, or leak concerns can require added testing, and repair time then depends on parts availability and access.",
     cost: "Cost depends on the model and engine, the diagnostic time, parts access, and whether corrosion or one failure has affected another system. Diagnosis comes first so the estimate matches the demonstrated fault.",
     warranty: "Some repairs may qualify for extended service contract coverage. We document the diagnosis and coordinate with the administrator listed in your contract, and your contract governs coverage.",
     faqs: [
@@ -872,7 +872,7 @@ const makes: MakePageData[] = [
       { name: "Oil consumption on some four-cylinders", detail: "Some 2.4L Ecotec four-cylinder engines can use oil as rings and related components wear. We measure consumption and check for leaks before assuming an internal repair." },
       { name: "Turbocharged 1.4L cooling and PCV concerns", detail: "On the original Encore and other 1.4L turbocharged Buicks, coolant seepage or PCV faults can develop. We pressure-test the cooling system and test the PCV circuit before replacing parts." },
       { name: "Six-speed automatic shift quality", detail: "On Buicks with a six-speed automatic, a shudder, flare, or harsh shift can come from fluid condition, solenoid behavior, or control faults. We road test and scan before recommending a service or repair." },
-      { name: "Steering, suspension, and electrical wear", detail: "Struts and control-arm bushings can wear with age. Electrical faults can also cause battery drain or intermittent window and door-lock problems. We measure the wear or test the circuit rather than guessing." },
+      { name: "Suspension wear and electrical faults", detail: "Struts and control-arm bushings can wear with age. Electrical faults can also cause battery drain or intermittent window and door-lock problems. We measure the wear or test the circuit rather than guessing." },
     ],
     warningSigns: [
       "Rattle or timing codes at a cold start",
@@ -892,7 +892,7 @@ const makes: MakePageData[] = [
     ],
     maintenance: "Buick service needs depend on the engine, transmission, mileage, and how the vehicle is driven. We follow the owner's manual and vehicle-specific information, including the correct oil specification, rather than a one-size interval.",
     driving: "A flashing check-engine light, overheating, an oil-pressure warning, or a transmission that will not shift means stop and call us. A steady light with otherwise normal driving still deserves a prompt diagnostic.",
-    timing: "Straightforward inspections are often same-day. Intermittent timing, cooling, or transmission concerns can require added testing, and repair time then depends on parts availability and access.",
+    timing: "Same-day inspections may be available. Intermittent timing, cooling, or transmission concerns can require added testing, and repair time then depends on parts availability and access.",
     cost: "Cost depends on the model and engine, the diagnostic time, parts access, and whether one failure has affected another system. Diagnosis comes first so the estimate matches the demonstrated fault.",
     warranty: "Some repairs may qualify for extended service contract coverage. We document the diagnosis and coordinate with the administrator listed in your contract, and your contract governs coverage.",
     faqs: [
