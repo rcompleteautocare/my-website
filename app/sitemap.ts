@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { HONDA_PAGES } from "@/lib/honda-pages";
 import { MAKE_PAGES } from "@/lib/make-pages";
+import { MAKE_SERVICE_PAGES } from "@/lib/make-service-pages";
 import { MODEL_PAGES } from "@/lib/model-pages";
 import { repairGuides } from "@/lib/repair-guides";
 import { warrantyProviders } from "@/lib/warranty-providers";
@@ -42,6 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "buick-repair-crown-point-in": "2026-12-17",
     "ford-explorer-repair-crown-point-in": "2026-12-17",
     "toyota-rav4-repair-crown-point-in": "2026-12-17",
+    "chevrolet-transmission-repair-crown-point-in": "2026-12-17",
+    "chevrolet-engine-repair-crown-point-in": "2026-12-17",
   };
   const generatedDate = (slug: string) => GENERATED_OVERRIDES[slug] ?? GENERATED_DEFAULT;
 
@@ -97,6 +100,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     ...MAKE_PAGES.map((page) => ({
+      url: `${baseUrl}/${page.slug}`,
+      lastModified: generatedDate(page.slug),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...MAKE_SERVICE_PAGES.map((page) => ({
       url: `${baseUrl}/${page.slug}`,
       lastModified: generatedDate(page.slug),
       changeFrequency: "monthly" as const,

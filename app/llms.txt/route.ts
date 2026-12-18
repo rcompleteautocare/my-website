@@ -105,6 +105,8 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Volkswagen Repair Crown Point, IN](https://www.rcompleteautocare.com/volkswagen-repair-crown-point-in): Volkswagen diagnostics — 2.0T TSI engines, DSG transmissions, carbon buildup, PCV faults, and cooling leaks.
 - [Mazda Repair Crown Point, IN](https://www.rcompleteautocare.com/mazda-repair-crown-point-in): Mazda diagnostics — SKYACTIV engines, road-salt corrosion on brake lines, automatic transmissions, A/C, and electrical.
 - [Buick Repair Crown Point, IN](https://www.rcompleteautocare.com/buick-repair-crown-point-in): Buick diagnostics — 3.6L timing chains, oil consumption, 1.4L turbo cooling and PCV, six-speed shifting, and electrical.
+- [Chevy Transmission Repair Crown Point](https://www.rcompleteautocare.com/chevrolet-transmission-repair-crown-point-in): Chevrolet transmission diagnosis and repair — shudder, harsh or delayed shifts, slipping, and limp mode.
+- [Chevy Engine Repair Crown Point, IN](https://www.rcompleteautocare.com/chevrolet-engine-repair-crown-point-in): Chevrolet engine diagnosis and repair — V8 lifter tick, misfires, timing-chain rattle, oil use, and coolant leaks.
 
 ## Honda Model & Service Pages
 
