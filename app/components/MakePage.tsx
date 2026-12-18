@@ -8,6 +8,7 @@ import MakeCta from "./MakeCta";
 import ShopFacts from "./ShopFacts";
 import { withDiagnosticAnchors } from "@/lib/diagnostic-info";
 import { getMakePage, MAKE_BASE_URL, MAKE_DIRECTORY, type MakePageData } from "@/lib/make-pages";
+import { makeServicePagesForHub } from "@/lib/make-service-pages";
 import { MODEL_PAGES } from "@/lib/model-pages";
 import styles from "../honda.module.css";
 import { SERVICE_AREAS } from "@/lib/business";
@@ -60,6 +61,7 @@ export default function MakePage({ slug }: { slug: string }) {
   const schemas = schema(page);
   const otherMakes = MAKE_DIRECTORY.filter((entry) => entry.href !== `/${page.slug}`);
   const models = MODEL_PAGES.filter((entry) => entry.makeSlug === page.slug);
+  const servicePages = makeServicePagesForHub(page.slug);
 
   return (
     <article className={styles.page}>
@@ -162,6 +164,7 @@ export default function MakePage({ slug }: { slug: string }) {
           <div>
             {page.relatedServices.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
             <Link href="/auto-repair-crown-point-in">Auto repair in Crown Point</Link>
+            {servicePages.map((entry) => <Link key={entry.slug} href={`/${entry.slug}`}>{entry.make} {entry.service.toLowerCase()}</Link>)}
             {page.relatedSymptoms.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
           </div>
           {models.length > 0 && (

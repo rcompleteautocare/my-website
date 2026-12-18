@@ -7,6 +7,7 @@ import { CheckCircle2, CircleAlert, Clock3, Gauge, ShieldCheck, Wrench } from "l
 import MakeCta from "./MakeCta";
 import ShopFacts from "./ShopFacts";
 import { withDiagnosticAnchors } from "@/lib/diagnostic-info";
+import { makeServicePagesForHub } from "@/lib/make-service-pages";
 import { getModelPage, MODEL_BASE_URL, type ModelPageData } from "@/lib/model-pages";
 import styles from "../honda.module.css";
 import { SERVICE_AREAS } from "@/lib/business";
@@ -163,6 +164,7 @@ export default function ModelPage({ slug }: { slug: string }) {
             <Link href={`/${page.makeSlug}`}>{page.make} repair</Link>
             {page.relatedServices.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
             {page.relatedModels.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+            {makeServicePagesForHub(page.makeSlug).map((entry) => <Link key={entry.slug} href={`/${entry.slug}`}>{entry.make} {entry.service.toLowerCase()}</Link>)}
             <Link href="/auto-repair-crown-point-in">Auto repair in Crown Point</Link>
           </div>
           <Link className={styles.hubLink} href={`/${page.makeSlug}`}>View the complete {page.make} repair page</Link>
