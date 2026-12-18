@@ -1,4 +1,5 @@
 import Link from "next/link";
+import VehicleLinks from "./VehicleLinks";
 
 // Server-rendered (no "use client") cross-link block for service pages.
 // Renders 3 contextually related service links with descriptive, location-
@@ -79,6 +80,7 @@ export default function RelatedServices({ slug }: { slug: ServiceSlug }) {
   if (!related) return null;
 
   return (
+    <>
     <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
       <h2 style={{ fontSize: "24px", marginBottom: "16px" }}>Related Services in Crown Point, IN</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
@@ -96,5 +98,9 @@ export default function RelatedServices({ slug }: { slug: ServiceSlug }) {
         ))}
       </div>
     </section>
+    <section style={{ padding: "0 24px 60px", maxWidth: "800px", margin: "0 auto" }}>
+      <VehicleLinks area="Crown Point" />
+    </section>
+    </>
   );
 }

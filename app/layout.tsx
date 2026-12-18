@@ -5,6 +5,7 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import StickyMobileCta from "./components/StickyMobileCta";
 import { RATING, REVIEW_COUNT } from "@/lib/rating";
+import { PLACE_CID } from "@/lib/place";
 import SiteTracking from "@/components/SiteTracking";
 import LeadTracking from "./components/LeadTracking";
 import { AREA_SERVED_SCHEMA, OWNER_EMAIL } from "@/lib/business";
@@ -95,6 +96,7 @@ const SCHEMA = {
     addressCountry: "US",
   },
   geo: { "@type": "GeoCoordinates", latitude: 41.4270614, longitude: -87.3410824 },
+  hasMap: `https://www.google.com/maps?cid=${PLACE_CID}`,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
