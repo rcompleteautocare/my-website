@@ -9,6 +9,7 @@ import { getMakePage } from "@/lib/make-pages";
 import { getMakeServicePage, MAKE_SERVICE_BASE_URL, makeServicePagesForHub, type MakeServicePageData } from "@/lib/make-service-pages";
 import { getModelPage } from "@/lib/model-pages";
 import { SERVICE_AREAS } from "@/lib/business";
+import { socialMetadata } from "@/lib/seo";
 import styles from "../honda.module.css";
 
 export function makeServiceMetadata(page: MakeServicePageData): Metadata {
@@ -18,8 +19,7 @@ export function makeServiceMetadata(page: MakeServicePageData): Metadata {
     description: page.description,
     alternates: { canonical: url },
     robots: publicRobots,
-    openGraph: { title: page.title, description: page.description, url, siteName: "R Complete Auto Care", type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: ["/og.png"] },
+    ...socialMetadata({ title: page.title, description: page.description, path: `/${page.slug}` }),
   };
 }
 
