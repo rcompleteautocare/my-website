@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { repairGuides } from "@/lib/repair-guides";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function RepairGuides() {
   return (
     <div style={{ maxWidth: 1050, margin: "0 auto", padding: "72px 24px", color: "#222" }}>
+      <WebPageSchema path="/repair-guides" name={TITLE} />
       <p style={{ color: "#c92f3b", fontWeight: 800 }}>R COMPLETE AUTO CARE RESOURCE LIBRARY</p>
       <h1 style={{ fontSize: "clamp(40px, 6vw, 64px)", marginBottom: 18 }}>Vehicle-Specific Repair Guides</h1>
       <p className="speakable" style={{ maxWidth: 760, fontSize: 19, lineHeight: 1.75 }}>

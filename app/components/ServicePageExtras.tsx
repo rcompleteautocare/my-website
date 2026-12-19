@@ -1,7 +1,19 @@
 import Link from "next/link";
 import ShopPhotos from "./ShopPhotos";
-import { guidesForService } from "@/lib/repair-guides";
+import { guidesForService, type GuideLink } from "@/lib/repair-guides";
 import { warrantyProviders, providerGuideName } from "@/lib/warranty-providers";
+
+const hondaDiagnostics = {
+  href: "/honda-check-engine-light-diagnostics-crown-point-in",
+  title: "Honda Check Engine Light Diagnostics",
+};
+
+const makeGuides: Partial<Record<string, GuideLink>> = {
+  diagnostics: hondaDiagnostics,
+  "check-engine-light": hondaDiagnostics,
+  "ac-heating-repair": { href: "/honda-ac-repair-crown-point-in", title: "Honda A/C Repair" },
+  "brake-repair": { href: "/honda-brake-repair-crown-point-in", title: "Honda Brake Repair" },
+};
 
 const cardStyle = {
   display: "block",
@@ -21,6 +33,7 @@ const cardStyle = {
 // nothing when there is no related page.
 export default function ServicePageExtras({ slug }: { slug: string }) {
   const guides = guidesForService(`/services/${slug}`);
+  const makeGuide = makeGuides[slug];
   const providers =
     slug === "extended-warranty-repair"
       ? Object.entries(warrantyProviders).map(([providerSlug, provider]) => ({
@@ -28,7 +41,7 @@ export default function ServicePageExtras({ slug }: { slug: string }) {
           title: providerGuideName(provider.name),
         }))
       : [];
-  const links = [...guides, ...providers];
+  const links = [...(makeGuide ? [makeGuide] : []), ...guides, ...providers];
 
   return (
     <>

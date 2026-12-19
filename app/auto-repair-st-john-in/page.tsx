@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -172,7 +173,7 @@ export default function StJohn() {
   }).replace(/</g, "\u003c")}}
 />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Auto Repair St. John, IN\"}]}".replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/auto-repair-st-john-in#webpage\",\"url\":\"https://www.rcompleteautocare.com/auto-repair-st-john-in\",\"name\":\"Auto Repair St. John, IN | R Complete Auto Care\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <WebPageSchema path="/auto-repair-st-john-in" name="Auto Repair St. John, IN | R Complete Auto Care" dateModified="2026-12-16" />
     <ServiceSchema name="Auto Repair Near St. John, IN" serviceType="Auto repair" path="/auto-repair-st-john-in" />
   </div>
   );

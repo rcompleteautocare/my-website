@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -41,7 +42,7 @@ const FAQS = [
   { q: "How much does transmission repair cost in Crown Point?", a: "It depends entirely on what's actually wrong. A fluid service or solenoid replacement is a far smaller repair than the full rebuild it becomes later. That's why we always diagnose first — so you're not authorizing a rebuild when a targeted repair would solve it." },
   { q: "What is torque converter shudder?", a: "Torque converter shudder feels like driving over rumble strips at 40–50mph during light acceleration. It's caused by the torque converter clutch not locking up smoothly and is often mistaken for an engine misfire. It can sometimes be resolved with a fluid service — but it requires a proper diagnosis to confirm." },
   { q: "Do you work on CVT transmissions?", a: "Yes — CVT (continuously variable transmission) transmissions require specific expertise and fluid. We have the equipment and experience to properly diagnose and service CVT transmissions found in Nissan, Subaru, Honda, Toyota, and other vehicles." },
-  { q: "Do you accept extended warranties for transmission repair?", a: "Yes — transmission repairs are among the most commonly covered repairs on extended warranty policies. Call us with your warranty info and we'll verify coverage before any work begins." },
+  { q: "Do you accept extended warranties for transmission repair?", a: "Yes. We work with most extended warranty providers. Bring your service contract so we can document the fault and ask the administrator about coverage, authorization and any deductible before repairs begin." },
 ];
 
 export default function TransmissionRepair() {
@@ -55,7 +56,7 @@ export default function TransmissionRepair() {
           Transmission Repair in Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
-          In short: R Complete Auto Care diagnoses and repairs automatic, manual and CVT transmissions in Crown Point, IN. A solenoid or sensor fix is a far smaller job than a rebuild, so we test first and you approve the estimate before any repair begins. Transmission repairs are among the most commonly covered items on extended warranty plans. Call (219) 262-2711.
+          In short: R Complete Auto Care diagnoses and repairs automatic, manual and CVT transmissions in Crown Point, IN. A solenoid or sensor fix is a far smaller job than a rebuild, so we test first and you approve the estimate before any repair begins. We can help with an extended warranty claim. Coverage depends on your contract. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "18px", color: "#ccc", maxWidth: "600px", margin: "0 auto 32px" }}>
           Transmission problems are serious — but the wrong diagnosis makes them even worse. We find the real cause before recommending a rebuild or replacement.
@@ -89,7 +90,7 @@ export default function TransmissionRepair() {
           We have found solenoid failures, low-fluid conditions, and sensor issues on vehicles that had already received rebuild recommendations. A thorough diagnostic tells you exactly what you&apos;re dealing with and whether a targeted repair or internal work is justified before you commit to anything.
         </p>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "40px" }}>
-          We service automatic, manual, and CVT transmissions on all makes and models. We also accept most extended warranty plans and handle the claim paperwork and talk to the adjuster for you — transmission repairs are among the most commonly covered repairs on extended warranty policies.
+          We service automatic, manual, and CVT transmissions on all makes and models. Our <Link href="/chevrolet-transmission-repair-crown-point-in" style={{ textDecoration: "underline" }}>Chevrolet transmission repair guide</Link> covers shudder at light throttle and harsh shifts. The <Link href="/honda-transmission-repair-crown-point-in" style={{ textDecoration: "underline" }}>Honda transmission repair guide</Link> explains how we test an automatic or CVT that hesitates before engaging.
         </p>
 
         {/* Symptoms */}
@@ -175,10 +176,10 @@ export default function TransmissionRepair() {
       <section style={{ padding: "60px 24px", maxWidth: "800px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Extended Warranty Coverage for Transmission Repair</h2>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "16px" }}>
-          Transmission repairs are one of the most frequently covered items on extended warranty policies. If your vehicle has a warranty through CarShield, Endurance, CARS Protection Plus, AmTrust, or another provider, you may owe nothing out of pocket for your transmission repair.
+          Coverage depends on your contract, the failed part and the cause of failure. Our <Link href="/warranty-resources/zurich" style={{ textDecoration: "underline" }}>Zurich repair guide</Link> explains how to check whether your plan lists a transmission component or excludes it.
         </p>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "24px" }}>
-          Call us with your warranty information before you bring the vehicle in. We&apos;ll verify your coverage, communicate directly with your warranty company, and handle all the paperwork. We&apos;ve helped dozens of Crown Point drivers get major transmission repairs covered — don&apos;t assume you&apos;re not covered without checking first.
+          If the administrator requests an internal inspection, read our <Link href="/warranty-resources/endurance" style={{ textDecoration: "underline" }}>Endurance guide to teardown authorization</Link> before you agree to the work. We can send the adjuster our test results and <Link href="/extended-warranty-auto-repair-crown-point-in" style={{ textDecoration: "underline" }}>help with a delayed or denied transmission claim</Link>.
         </p>
         <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
           <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Verify Your Coverage — Call (219) 262-2711
@@ -227,7 +228,7 @@ export default function TransmissionRepair() {
   ]
 }).replace(/</g, "\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/transmission-repair#service\",\"name\":\"Transmission Repair\",\"serviceType\":\"Transmission Repair\",\"url\":\"https://www.rcompleteautocare.com/services/transmission-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/transmission-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/transmission-repair\",\"name\":\"Transmission Repair in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <WebPageSchema path="/services/transmission-repair" name="Transmission Repair in Crown Point, IN" dateModified="2026-12-19" />
   </div>
   );
 }

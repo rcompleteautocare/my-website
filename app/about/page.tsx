@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -268,19 +269,7 @@ export default function About() {
         ]
       }).replace(/</g, "\u003c") }} />
 
-      {/* AboutPage (a WebPage subtype) carrying the speakable selectors */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": ["WebPage", "AboutPage"],
-        "@id": "https://www.rcompleteautocare.com/about#webpage",
-        "url": "https://www.rcompleteautocare.com/about",
-        "name": "About R Complete Auto Care",
-        "about": { "@id": "https://www.rcompleteautocare.com/#business" },
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": [".speakable", "h1"]
-        }
-      }).replace(/</g, "\u003c") }} />
+      <WebPageSchema path="/about" name="About R Complete Auto Care" subtype="AboutPage" />
 
     </div>
   );

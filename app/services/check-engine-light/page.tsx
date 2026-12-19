@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -198,7 +199,7 @@ export default function CheckEngineLight() {
   ]
 }).replace(/</g, "\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/check-engine-light#service\",\"name\":\"Check Engine Light Diagnostics\",\"serviceType\":\"Check Engine Light Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/check-engine-light\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/check-engine-light#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/check-engine-light\",\"name\":\"Check Engine Light Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <WebPageSchema path="/services/check-engine-light" name="Check Engine Light Diagnostics in Crown Point, IN" dateModified="2026-12-19" />
   </div>
   );
 }

@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { publicRobots } from "@/lib/deployment";
 import { socialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -186,6 +187,7 @@ export default function ModelPage({ slug }: { slug: string }) {
 
         <MakeCta make={page.make} />
       </div>
+      <WebPageSchema path={`/${page.slug}`} name={page.heading} />
       {schemas.map((entry, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entry).replace(/</g, "\\u003c") }} />)}
     </article>
   );

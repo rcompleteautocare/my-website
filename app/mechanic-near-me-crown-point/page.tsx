@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { LOGO_IMAGE } from "@/lib/seo";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots, productionBuild } from "@/lib/deployment";
@@ -308,7 +309,7 @@ export default function MechanicNearMe() {
   }).replace(/</g, "\u003c")}}
 />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.rcompleteautocare.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Mechanic Near Me Crown Point\"}]}".replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/mechanic-near-me-crown-point#webpage\",\"url\":\"https://www.rcompleteautocare.com/mechanic-near-me-crown-point\",\"name\":\"Mechanic Near Me Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <WebPageSchema path="/mechanic-near-me-crown-point" name="Mechanic Near Me Crown Point, IN" dateModified="2026-12-16" />
     <ServiceSchema name="Auto Repair and Diagnostics in Crown Point, IN" serviceType="Auto repair" path="/mechanic-near-me-crown-point" />
   </div>
   );

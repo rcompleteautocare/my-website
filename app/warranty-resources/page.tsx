@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { warrantyProviders } from "@/lib/warranty-providers";
@@ -107,6 +108,7 @@ export default function WarrantyResources() {
           Need diagnosis for a possible covered failure? Review our <Link href="/services/extended-warranty-repair">extended warranty repair service</Link>, <Link href="/inspection-checklist">inspection process</Link>, or <Link href="/book">book an appointment</Link>. You can also call <a href="tel:2192622711">(219) 262-2711</a>.
         </p>
       </section>
+      <WebPageSchema path="/warranty-resources" name={TITLE} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, "\\u003c") }} />
     </div>
   );

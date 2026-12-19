@@ -66,7 +66,7 @@ Never skip, disable or weaken a check to get a green run.
 
 ```
 app/                         # Next.js App Router — every folder is a route
-  layout.tsx                 # Root layout: <Nav>, <main>, <Footer>, global JSON-LD (AutoRepair/LocalBusiness + WebPage), analytics
+  layout.tsx                 # Root layout: <Nav>, <main>, <Footer>, global JSON-LD (AutoRepair/LocalBusiness), analytics
   page.tsx                   # Homepage
   not-found.tsx              # Custom 404 (noindex is added by Next.js)
   globals.css                # Global styles (incl. the FAQ accordion)
@@ -183,9 +183,13 @@ Every page must be discoverable and correctly tagged. When adding a page:
    route folder is missing from it.
 3. Add the page to `app/llms.txt/route.ts` (the AI-crawler index) and to the
    `PATHS` list in `scripts/seo-audit.mjs`.
-4. Use exactly one `<h1>`; use the `.speakable` class on TL;DR content. The
-   root layout emits a `WebPage` JSON-LD node whose `speakable` property points
-   at `h1` and `.speakable` (a standalone `SpeakableSpecification` is not valid).
+4. Give every public route one `<h1>` and one `<WebPageSchema>` from
+   `app/components/WebPageSchema.tsx`. Render it in the server page or shared
+   template, or the route's server layout for a client page. Pass the canonical
+   `path`, page `name` and any known `dateModified`. The component links the
+   page to the website and business and attaches `speakable` to the page.
+   Mark the TL;DR with `.speakable`, or use `headingOnly` when only the heading
+   should be selected (as on `/book` and `/contact`).
 5. For FAQ content, use `FaqAccordion` (UI) + `FaqSchema` (JSON-LD), both fed
    from the **same array**, so the schema always matches what is visible. Emit
    **exactly one** `FAQPage` per page. On service pages, pass the page's own

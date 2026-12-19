@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -24,6 +25,7 @@ export const metadata = {
   robots: publicRobots,
 }
 
+import Link from "next/link";
 import RelatedServices from "@/app/components/RelatedServices";
 import ServiceFaqHub from "@/app/components/ServiceFaqHub";
 import FinancingCallout from "@/app/components/FinancingCallout";
@@ -81,10 +83,10 @@ export default function EngineRepair() {
           Your engine is the heart of your vehicle. At R Complete Auto Care in Crown Point, we treat engine problems with the diagnostic rigor they deserve. We don&apos;t replace parts and hope — we find the exact root cause of the failure before we recommend a single repair. That means fewer comebacks, no unnecessary expenses, and a fix that actually holds.
         </p>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "20px" }}>
-          We work on all foreign and domestic vehicles — Honda, Toyota, BMW, Mercedes, Ford, Chevy, Dodge, Subaru, and more. Whether your engine has a minor oil leak or needs a full replacement, we have the tools, the equipment, and the experience to do it right.
+          We work on domestic and imported vehicles. Our <Link href="/chevrolet-engine-repair-crown-point-in" style={{ textDecoration: "underline" }}>Chevrolet engine repair guide</Link> explains how we investigate a ticking noise or a misfire. For overheating or oil loss, see how we approach <Link href="/honda-engine-repair-crown-point-in" style={{ textDecoration: "underline" }}>Honda engine repair</Link>.
         </p>
         <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "40px" }}>
-          We also accept most extended warranty plans and handle the claim paperwork and talk to the adjuster for you — so if your engine repair is covered, you may owe nothing out of pocket.
+          If you have an extended warranty, bring your service contract. We document the diagnosis and speak with your adjuster. Your contract determines coverage and any costs you owe.
         </p>
 
         {/* Symptoms */}
@@ -165,7 +167,7 @@ export default function EngineRepair() {
           {[
             { title: "Diagnose First, Always", desc: "We find the exact root cause before recommending any repair. No guessing, no unnecessary parts." },
             { title: "Honest Estimates", desc: "You get a clear estimate before we start. No unauthorized work and no surprises when you pick up your car." },
-            { title: "Extended Warranty Accepted", desc: "We work with most warranty providers and handle all the paperwork. You may owe nothing." },
+            { title: "Extended Warranty Accepted", desc: "We work with most warranty providers and send the adjuster our findings for review." },
             { title: EXPERIENCE_SHORT, desc: `${EXPERIENCE_CLAIM}. We've seen every failure pattern.` },
             { title: "All Makes & Models", desc: "Foreign and domestic. Honda, Toyota, Ford, GM, BMW, Mercedes, Subaru, Dodge and more." },
             { title: "Same-Day Diagnostics", desc: "Most diagnostic appointments completed same day with a call before any work begins." },
@@ -183,10 +185,10 @@ export default function EngineRepair() {
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
           <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Extended Warranty Coverage for Engine Repairs</h2>
           <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "16px" }}>
-            Engine repairs are often the most significant repairs a vehicle owner faces — and one of the most commonly covered by extended warranties. If your vehicle has an extended warranty through CarShield, Endurance, CARS Protection Plus, AmTrust, or another provider, call us before you bring the car in.
+            Before you approve an engine teardown, ask who pays for disassembly and reassembly if the claim is denied. Our <Link href="/warranty-resources/endurance" style={{ textDecoration: "underline" }}>Endurance repair guide</Link> explains what to ask before the engine comes apart.
           </p>
           <p style={{ lineHeight: 1.8, color: "#444", marginBottom: "24px" }}>
-            We&apos;ll verify your coverage, handle the claim directly with your warranty company, and keep you informed throughout the process. Many of our customers with engine problems pay little to nothing out of pocket. Don&apos;t assume you&apos;re not covered — call us first.
+            The <Link href="/warranty-resources/zurich" style={{ textDecoration: "underline" }}>Zurich repair guide</Link> shows where to look for covered parts and exclusions in your contract. If your claim is delayed or denied, see <Link href="/extended-warranty-auto-repair-crown-point-in" style={{ textDecoration: "underline" }}>how we document a disputed warranty claim</Link>.
           </p>
           <a href="tel:2192622711" style={{ background: "#c92f3b", color: "#fff", padding: "12px 28px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none" }}>
             <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Verify Your Coverage — Call (219) 262-2711
@@ -236,7 +238,7 @@ export default function EngineRepair() {
   ]
 }).replace(/</g, "\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/engine-repair#service\",\"name\":\"Engine Repair\",\"serviceType\":\"Engine Repair\",\"url\":\"https://www.rcompleteautocare.com/services/engine-repair\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/engine-repair#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/engine-repair\",\"name\":\"Engine Repair in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <WebPageSchema path="/services/engine-repair" name="Engine Repair in Crown Point, IN" dateModified="2026-12-19" />
   </div>
   );
 }

@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { OG_IMAGE } from "@/lib/seo";
@@ -121,6 +122,7 @@ export default function FleetServices() {
       </section>
 
       <FaqSchema faqs={FAQS} />
+      <WebPageSchema path="/fleet-services" name={TITLE} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",

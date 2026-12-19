@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { Phone } from "lucide-react";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
@@ -57,7 +58,6 @@ const jsonLd = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, 
 
 export default function CityPage({ data }: { data: CityPageData }) {
   const { city, path, driveTime, faqs } = data;
-  const url = `${BASE}${path}`;
   const driveTimeLower = driveTime[0].toLowerCase() + driveTime.slice(1);
 
   return (
@@ -175,15 +175,7 @@ export default function CityPage({ data }: { data: CityPageData }) {
           { "@type": "ListItem", position: 2, name: `Auto Repair ${city}, IN` },
         ],
       })} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": `${url}#webpage`,
-        url,
-        name: `Auto Repair Near ${city}, IN | R Complete Auto Care`,
-        dateModified: data.dateModified,
-        about: { "@id": `${BASE}/#business` },
-      })} />
+      <WebPageSchema path={path} name={`Auto Repair Near ${city}, IN | R Complete Auto Care`} dateModified={data.dateModified} />
       <ServiceSchema name={`Auto Repair Near ${city}, IN`} serviceType="Auto repair" path={path} />
     </div>
   );
