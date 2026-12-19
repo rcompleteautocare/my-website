@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
+import { LOGO_IMAGE } from "@/lib/seo";
 export const metadata = {
   title: 'Brake Repair in Crown Point, IN | R Complete Auto Care',
   description: 'Brake repair in Crown Point, IN. Measurements-based inspections, clear estimates, quality parts. Extended warranty accepted. (219) 262-2711.',
@@ -12,7 +13,7 @@ export const metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "article",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

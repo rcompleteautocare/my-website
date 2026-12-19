@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
+import { LOGO_IMAGE } from "@/lib/seo";
 export const metadata = {
   title: 'What We Check on Every Inspection | Crown Point, IN',
   description: 'See the 10-section vehicle inspection we perform in Crown Point, IN: real measurements, color-coded results and photos of every red item. (219) 262-2711.',
@@ -12,7 +13,7 @@ export const metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "article",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

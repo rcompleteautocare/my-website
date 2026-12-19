@@ -11,6 +11,14 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.rcompleteautocare.com";
 export const SITE_NAME = "R Complete Auto Care";
 
+// The original shop logo is also used as a share image.
+export const LOGO_IMAGE = {
+  url: "/logo.png",
+  width: 672,
+  height: 418,
+  alt: `${SITE_NAME} logo`,
+};
+
 // 1200x630 share image in public/. Keep the filename: it is referenced by
 // already-shared links.
 export const OG_IMAGE = {

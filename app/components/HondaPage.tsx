@@ -1,4 +1,5 @@
 import { publicRobots } from "@/lib/deployment";
+import { socialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,8 +29,7 @@ export function hondaMetadata(page: HondaPageData): Metadata {
     description: page.description,
     alternates: { canonical: url },
     robots: publicRobots,
-    openGraph: { title: page.title, description: page.description, url, siteName: "R Complete Auto Care", type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: ["/og.png"] },
+    ...socialMetadata({ title: page.title, description: page.description, path: `/${page.slug}` }),
   };
 }
 

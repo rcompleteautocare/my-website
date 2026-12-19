@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import FaqAccordion from "../components/FaqAccordion";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    images: [OG_IMAGE],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.png"] },
 };

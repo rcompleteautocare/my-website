@@ -7,6 +7,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint && npm run check:paths",
+    "typecheck": "tsc --noEmit",
     "check:paths": "node scripts/check-path-lengths.mjs",
     "check:sitemap": "python scripts/check-sitemap-coverage.py",
     "test": "node --test scripts/*.test.mjs",

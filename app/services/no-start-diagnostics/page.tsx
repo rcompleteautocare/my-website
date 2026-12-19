@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
+import { LOGO_IMAGE } from "@/lib/seo";
 export const metadata = {
   title: 'No-Start Diagnostics Crown Point, IN | R Complete Auto Care',
   description: 'Car won\'t start in Crown Point, IN? We find the exact reason — no guessing. Same-day diagnostics. Extended warranty accepted. Call (219) 262-2711.',
@@ -12,7 +13,7 @@ export const metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "article",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
