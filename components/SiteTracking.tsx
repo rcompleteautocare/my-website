@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { trackAiLanding } from "@/lib/analytics";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
@@ -34,6 +36,11 @@ export default function SiteTracking({
 }) {
   const pathname = usePathname();
   const excludeTracking = isPrivateRoute(pathname);
+
+  // Run after the child Google tag initializer has queued its configuration.
+  useEffect(() => {
+    if (adsTagId && gaMeasurementId) trackAiLanding(gaMeasurementId);
+  }, [adsTagId, gaMeasurementId]);
 
   return (
     <>

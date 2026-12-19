@@ -5,6 +5,7 @@ import { submitIntake } from "@/lib/submit-intake";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { trackEvent, trackLead } from "@/lib/analytics";
+import DiscoveryQuestion from "./DiscoveryQuestion";
 import NeighborhoodMap from "../components/NeighborhoodMap";
 import { SERVICE_AREAS, OWNER_EMAIL, SERVICE_TYPES } from "@/lib/business";
 
@@ -119,11 +120,14 @@ export default function Contact() {
           <div>
             <h2 style={{ fontSize: "24px", fontWeight: "bold", marginBottom: "24px" }}>Request Service</h2>
             {submitted ? (
-              <div role="status" style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: "8px", padding: "32px", textAlign: "center" }}>
-                <div style={{ fontSize: "48px", marginBottom: "16px" }}>✅</div>
-                <div style={{ fontWeight: "bold", fontSize: "20px", marginBottom: "8px" }}>Request Received!</div>
-                <p style={{ color: "#555" }}>We&apos;ll call you back shortly to confirm your appointment. If you need immediate assistance, call us at <a href="tel:2192622711" style={{ color: "#c92f3b" }}>(219) 262-2711</a>.</p>
-              </div>
+              <>
+                <div role="status" style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: "8px", padding: "32px", textAlign: "center" }}>
+                  <div style={{ fontSize: "48px", marginBottom: "16px" }}>✅</div>
+                  <div style={{ fontWeight: "bold", fontSize: "20px", marginBottom: "8px" }}>Request Received!</div>
+                  <p style={{ color: "#555" }}>We&apos;ll call you back shortly to confirm your appointment. If you need immediate assistance, call us at <a href="tel:2192622711" style={{ color: "#c92f3b" }}>(219) 262-2711</a>.</p>
+                </div>
+                <DiscoveryQuestion />
+              </>
             ) : (
               <form method="post" action={contactAction} onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 {[
