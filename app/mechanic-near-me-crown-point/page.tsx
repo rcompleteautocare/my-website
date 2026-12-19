@@ -1,3 +1,4 @@
+import { LOGO_IMAGE } from "@/lib/seo";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots, productionBuild } from "@/lib/deployment";
 import { RATING } from "@/lib/rating";
@@ -16,7 +17,7 @@ export const metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

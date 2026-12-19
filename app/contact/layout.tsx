@@ -1,4 +1,5 @@
 import { publicRobots } from "@/lib/deployment";
+import { LOGO_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
 import { SERVICE_AREAS } from "@/lib/business";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

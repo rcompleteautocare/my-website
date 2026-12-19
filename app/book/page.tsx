@@ -3,12 +3,14 @@ import type { Metadata } from 'next'
 import TekmetricBooking from './TekmetricBooking'
 import styles from '../scheduling.module.css'
 import { SERVICE_TYPES } from '@/lib/business'
+import { SITE_OPEN_GRAPH } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Book Auto Repair in Crown Point, IN | R Complete Auto Care',
   description: 'Book auto repair service online with R Complete Auto Care in Crown Point, Indiana.',
   alternates: { canonical: 'https://www.rcompleteautocare.com/book' },
   openGraph: {
+    ...SITE_OPEN_GRAPH,
     title: 'Book Auto Repair in Crown Point, IN | R Complete Auto Care',
     description: 'Book auto repair service online with R Complete Auto Care in Crown Point, Indiana.',
     url: 'https://www.rcompleteautocare.com/book',

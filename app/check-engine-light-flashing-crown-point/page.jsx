@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
+import { LOGO_IMAGE } from "@/lib/seo";
 import FaqSchema from '../components/FaqSchema'
 import ServiceSchema from '../components/ServiceSchema'
 import Link from 'next/link'
@@ -23,7 +24,7 @@ export const metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "article",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

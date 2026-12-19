@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
+import { LOGO_IMAGE } from "@/lib/seo";
 export const metadata = {
   title: 'Oil Change & Maintenance Crown Point | R Complete Auto Care',
   description: 'Oil change and maintenance in Crown Point, IN. Conventional and synthetic oil with multi-point inspection. Honest service, no upsell. Call (219) 262-2711.',
@@ -12,7 +13,7 @@ export const metadata = {
     siteName: "R Complete Auto Care",
     locale: "en_US",
     type: "article",
-    images: [{ url: "/logo.png" }],
+    images: [LOGO_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
