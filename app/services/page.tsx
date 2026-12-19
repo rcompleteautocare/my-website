@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -152,6 +153,7 @@ export default function ServicesIndex() {
         </a>
       </section>
 
+      <WebPageSchema path="/services" name={metadata.title} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMBS).replace(/</g, "\\u003c") }} />
     </div>

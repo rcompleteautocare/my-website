@@ -98,8 +98,8 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Chrysler Repair Crown Point, IN](https://www.rcompleteautocare.com/chrysler-repair-crown-point-in): Chrysler diagnostics — 3.6L Pentastar, Pacifica electrical and hybrid, Tigershark oil use, TIPM, and A/C.
 - [Dodge Repair Crown Point, IN](https://www.rcompleteautocare.com/dodge-repair-crown-point-in): Dodge and Ram diagnostics — Hemi lifter tick and MDS, Pentastar, 8-speed, exhaust manifold bolts, and HVAC.
 - [GMC Repair Crown Point, IN](https://www.rcompleteautocare.com/gmc-repair-crown-point-in): GMC diagnostics — AFM/DFM lifters, 8-speed shudder, 3.6L timing chains, Duramax diesel, and A/C.
-- [Hyundai Repair Crown Point, IN](https://www.rcompleteautocare.com/hyundai-repair-crown-point-in): Hyundai diagnostics — Theta II engine concerns, GDI carbon, oil consumption, catalytic faults, and electrical.
-- [Kia Repair Crown Point, IN](https://www.rcompleteautocare.com/kia-repair-crown-point-in): Kia diagnostics — Theta II engine concerns, GDI carbon, oil consumption, catalytic faults, and dual-clutch.
+- [Hyundai Repair Crown Point, IN](https://www.rcompleteautocare.com/hyundai-repair-crown-point-in): Hyundai diagnostics for Sonata engine knock, Elantra cold-start misfires, Tucson hesitation, and Santa Fe Sport oil use.
+- [Kia Repair Crown Point, IN](https://www.rcompleteautocare.com/kia-repair-crown-point-in): Kia service for Sportage AWD vibration, Soul catalyst codes, Sorento and K5 transmission warnings, and Optima engine noise.
 - [BMW Repair Crown Point, IN](https://www.rcompleteautocare.com/bmw-repair-crown-point-in): BMW diagnostics — oil leaks, N20/N26 timing chains, N54/N55 turbo and HPFP, cooling system, and VANOS.
 - [Mercedes-Benz Repair Crown Point, IN](https://www.rcompleteautocare.com/mercedes-benz-repair-crown-point-in): Mercedes-Benz diagnostics — oil leaks, engine mounts, 722 transmission conductor plate, Airmatic suspension, and cooling.
 - [Volkswagen Repair Crown Point, IN](https://www.rcompleteautocare.com/volkswagen-repair-crown-point-in): Volkswagen diagnostics — 2.0T TSI engines, DSG transmissions, carbon buildup, PCV faults, and cooling leaks.
@@ -116,14 +116,14 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Honda Pilot Repair](https://www.rcompleteautocare.com/honda-pilot-repair-crown-point-in): Honda Pilot diagnostics — timing-belt service, misfires/VCM, transmission, oil leaks, and AWD.
 - [Honda Odyssey Repair](https://www.rcompleteautocare.com/honda-odyssey-repair-crown-point-in): Honda Odyssey diagnostics — power sliding doors, timing belts, misfires, transmission, and dual-zone A/C.
 - [Honda Ridgeline Repair](https://www.rcompleteautocare.com/honda-ridgeline-repair-crown-point-in): Honda Ridgeline diagnostics — AWD service, timing belts, transmission, cooling, and towing maintenance.
-- [Honda HR-V Repair](https://www.rcompleteautocare.com/honda-hr-v-repair-crown-point-in): Honda HR-V diagnostics — CVT, AWD, brakes, suspension, charging, and A/C.
+- [Honda HR-V Repair](https://www.rcompleteautocare.com/honda-hr-v-repair-crown-point-in): Honda HR-V service for vibration when pulling away, noise during turns, CVT response, brakes, and tire or wheel issues.
 - [Honda Passport Repair](https://www.rcompleteautocare.com/honda-passport-repair-crown-point-in): Honda Passport diagnostics — timing-belt service, AWD, transmission, steering, suspension, and A/C.
 - [Honda Timing Belt Service](https://www.rcompleteautocare.com/honda-timing-belt-service-crown-point-in): Vehicle-specific Honda timing belt inspection and service — belts, tensioners, idlers, water pumps, and seals.
 - [Honda Transmission Repair](https://www.rcompleteautocare.com/honda-transmission-repair-crown-point-in): Honda automatic and CVT diagnosis — slipping, shudder, delayed engagement, overheating, and warning lights.
-- [Honda Engine Repair](https://www.rcompleteautocare.com/honda-engine-repair-crown-point-in): Honda engine diagnosis — overheating, oil use, leaks, misfires, timing, compression, and turbo systems.
-- [Honda Check Engine Light Diagnostics](https://www.rcompleteautocare.com/honda-check-engine-light-diagnostics-crown-point-in): Honda check-engine-light diagnosis — codes, freeze-frame and live data, circuit, smoke, and compression testing.
-- [Honda A/C Repair](https://www.rcompleteautocare.com/honda-ac-repair-crown-point-in): Honda A/C diagnosis — weak or warm cooling, leaks, compressors, condensers, and blend doors.
-- [Honda Brake Repair](https://www.rcompleteautocare.com/honda-brake-repair-crown-point-in): Honda brake inspection and repair — pads, rotors, calipers, hoses, fluid, ABS, vibration, and noise.
+- [Honda Engine Repair](https://www.rcompleteautocare.com/honda-engine-repair-crown-point-in): Honda engine diagnosis in Crown Point, including Accord cold-start rattle, coolant loss, compression testing, and oil leaks.
+- [Honda Check Engine Light Diagnostics](https://www.rcompleteautocare.com/honda-check-engine-light-diagnostics-crown-point-in): Honda scan results explained, including Pilot catalyst codes, fuel injector checks, misfires, and freeze-frame data.
+- [Honda A/C Repair](https://www.rcompleteautocare.com/honda-ac-repair-crown-point-in): Honda A/C diagnosis, including weak airflow, warm vents, and Civic condenser and compressor seal leaks.
+- [Honda Brake Repair](https://www.rcompleteautocare.com/honda-brake-repair-crown-point-in): Honda brake inspection, including Pilot and CR-V vibration under braking, pad wear, rotor measurements, and ABS warnings.
 
 ## Vehicle Repair Guides
 

@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
@@ -172,7 +173,7 @@ export default function Diagnostics() {
   ]
 }).replace(/</g, "\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ("{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"@id\":\"https://www.rcompleteautocare.com/services/diagnostics#service\",\"name\":\"Auto Diagnostics\",\"serviceType\":\"Auto Diagnostics\",\"url\":\"https://www.rcompleteautocare.com/services/diagnostics\",\"provider\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"},\"areaServed\":" + JSON.stringify(AREA_SERVED_SCHEMA) + ",\"dateModified\":\"2026-12-16\"}").replace(/</g, "\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"@id\":\"https://www.rcompleteautocare.com/services/diagnostics#webpage\",\"url\":\"https://www.rcompleteautocare.com/services/diagnostics\",\"name\":\"Auto Diagnostics in Crown Point, IN\",\"dateModified\":\"2026-12-16\",\"about\":{\"@id\":\"https://www.rcompleteautocare.com/#business\"}}".replace(/</g, "\u003c") }} />
+    <WebPageSchema path="/services/diagnostics" name="Auto Diagnostics in Crown Point, IN" dateModified="2026-12-19" />
   </div>
   );
 }

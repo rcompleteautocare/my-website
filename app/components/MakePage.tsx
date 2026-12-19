@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { publicRobots } from "@/lib/deployment";
 import { socialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -142,6 +143,11 @@ export default function MakePage({ slug }: { slug: string }) {
           <p className={styles.kicker}>Claims assistance</p>
           <h2>{page.make} extended warranty support</h2>
           <p>{page.warranty}</p>
+          {(page.make === "Kia" || page.make === "Hyundai") && (
+            <p>
+              <a className={styles.textLink} href="https://www.nhtsa.gov/recalls">Check your {page.make} for open safety recalls by VIN</a>
+            </p>
+          )}
           <Link className={styles.textLink} href="/services/extended-warranty-repair">Learn about extended warranty repair support</Link>
         </section>
 
@@ -197,6 +203,7 @@ export default function MakePage({ slug }: { slug: string }) {
 
         <MakeCta make={page.make} />
       </div>
+      <WebPageSchema path={`/${page.slug}`} name={page.heading} />
       {schemas.map((entry, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entry).replace(/</g, "\\u003c") }} />)}
     </article>
   );

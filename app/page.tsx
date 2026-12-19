@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { publicRobots } from "@/lib/deployment";
 import { OG_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -418,6 +419,7 @@ export default function Home() {
         </div>
       </section>
 
+      <WebPageSchema path="/" name="R Complete Auto Care | Auto Repair in Crown Point, IN" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

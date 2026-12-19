@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { OG_IMAGE } from "@/lib/seo";
@@ -186,15 +187,7 @@ export default function Financing() {
           { "@type": "ListItem", position: 2, name: "Financing", item: "https://www.rcompleteautocare.com/financing" },
         ],
       }).replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://www.rcompleteautocare.com/financing#webpage",
-        url: "https://www.rcompleteautocare.com/financing",
-        name: "Auto Repair Financing in Crown Point, IN",
-        dateModified: "2026-07-16",
-        about: { "@id": "https://www.rcompleteautocare.com/#business" },
-      }).replace(/</g, "\\u003c") }} />
+      <WebPageSchema path="/financing" name="Auto Repair Financing in Crown Point, IN" dateModified="2026-11-19" />
     </div>
   );
 }

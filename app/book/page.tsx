@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { productionBuild } from "@/lib/deployment";
 import type { Metadata } from 'next'
 import TekmetricBooking from './TekmetricBooking'
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return <div className={styles.page}>
+    <WebPageSchema path="/book" name="Book Your Appointment" headingOnly />
     {/* The Tekmetric scheduler is loaded on this route only (TekmetricBooking
         injects modal.css + modal.js on mount), so the preconnect belongs here
         rather than the root layout. */}

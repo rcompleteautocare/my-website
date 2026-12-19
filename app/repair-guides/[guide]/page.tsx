@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -125,6 +126,7 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ gu
         </p>
       </div>
 
+      <WebPageSchema path={`/repair-guides/${guide}`} name={g.title} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
     </article>
   );

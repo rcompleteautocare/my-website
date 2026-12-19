@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { publicRobots } from "@/lib/deployment";
 import { SITE_OPEN_GRAPH, SITE_TWITTER } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -105,6 +106,7 @@ export default function HondaRepairHub() {
         </section>
         <HondaCta />
       </div>
+      <WebPageSchema path="/honda-repair-crown-point-in" name="Honda Repair and Diagnostics in Crown Point, IN" />
       {schemas.map((entry, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entry).replace(/</g, "\\u003c") }} />)}
     </article>
   );

@@ -3,6 +3,8 @@
 import * as cheerio from 'cheerio';
 
 const BASE_URL = (process.env.BASE_URL || 'https://www.rcompleteautocare.com').replace(/\/$/, '');
+// Local production-mode builds intentionally suppress indexing and live integrations.
+const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(BASE_URL).hostname);
 const CANONICAL_HOST = 'https://www.rcompleteautocare.com';
 
 const PATHS = [
@@ -47,25 +49,78 @@ const PATHS = [
   '/warranty-resources/american-auto-shield', '/warranty-resources/carchex',
 ];
 
-const UNIQUE_COPY_PATHS = PATHS.filter(p =>
-  p.startsWith('/auto-repair-') || /^\/(car-|check-engine-|mechanic-|extended-warranty-auto)/.test(p)
-);
+// Keep make-specific and warranty pages discoverable from the relevant service.
+const SERVICE_LINKS = {
+  'engine-repair': ['chevrolet-engine-repair', 'honda-engine-repair'],
+  'transmission-repair': ['chevrolet-transmission-repair', 'honda-transmission-repair'],
+  'ac-heating-repair': ['honda-ac-repair'],
+  'brake-repair': ['honda-brake-repair'],
+  'check-engine-light': ['honda-check-engine-light-diagnostics'],
+  diagnostics: ['honda-check-engine-light-diagnostics'],
+};
+const WARRANTY_LINKS = [
+  '/extended-warranty-auto-repair-crown-point-in', '/warranty-resources/endurance', '/warranty-resources/zurich',
+];
+
+function checkDiscovery($, path, canonical) {
+  const issues = [];
+  const expected = new URL(path, CANONICAL_HOST).href;
+  if ($('link[rel="canonical"]').length !== 1) issues.push('Expected one canonical');
+  if (canonical !== expected && !(path === '/' && canonical === CANONICAL_HOST)) issues.push('Canonical mismatch');
+  const nodes = [];
+  $('script[type="application/ld+json"]').each((_, script) => {
+    try {
+      JSON.parse($(script).html(), (_, value) => {
+        if ([value?.['@type']].flat().includes('WebPage')) nodes.push(value);
+        return value;
+      });
+    } catch { issues.push('Invalid JSON-LD'); }
+  });
+  if (nodes.length !== 1) issues.push(`Expected one WebPage, found ${nodes.length}`);
+  else {
+    const page = nodes[0];
+    if (page.url !== canonical || page['@id'] !== expected + '#webpage') issues.push('WebPage identity mismatch');
+    if (page.about?.['@id'] !== CANONICAL_HOST + '/#business') issues.push('Missing business reference');
+    const selectors = page.speakable?.cssSelector;
+    if (!Array.isArray(selectors) || !selectors.includes('h1') ||
+        ($('.speakable').length && !selectors.includes('.speakable'))) issues.push('Missing speakable selectors');
+  }
+  const service = path.split('/')[2];
+  if (path.startsWith('/services/') && SERVICE_LINKS[service]) {
+    const required = SERVICE_LINKS[service].map(slug => `/${slug}-crown-point-in`);
+    if (['engine-repair', 'transmission-repair'].includes(service)) required.push(...WARRANTY_LINKS);
+    for (const href of required) {
+      const links = $('main').find(`a[href="${href}"]`).filter((_, el) =>
+        !$(el).closest('[hidden], [aria-hidden="true"], [rel~="nofollow"]').length && !!$(el).text().trim());
+      if (!links.length) issues.push(`Missing service link to ${href}`);
+    }
+  }
+  return issues;
+}
 
 async function fetchPage(path) {
   const url = `${BASE_URL}${path}`;
   try {
-    const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'seo-audit-bot/1.0' } });
-    return { ok: res.ok, status: res.status, url: res.url, html: await res.text() };
+    const res = await fetch(url, { redirect: 'manual', headers: { 'user-agent': 'seo-audit-bot/1.0' } });
+    return { ok: res.ok, status: res.status, robotsHeader: res.headers.get('x-robots-tag'), html: await res.text() };
   } catch (e) { return { ok: false, status: 0, url, html: '', error: e.message }; }
 }
 
-function analyze(html) {
+function analyze(html, path, robotsHeader) {
   const $ = cheerio.load(html);
   const title = ($('head title').first().text() || '').trim();
   const description = ($('meta[name="description"]').attr('content') || '').trim();
-  const robots = ($('meta[name="robots"]').attr('content') || '').trim();
+  const robots = [robotsHeader, ...$('meta[name]').toArray()
+    .filter(el => /^(robots|googlebot|bingbot|oai-searchbot|perplexitybot|claude-searchbot)$/i.test($(el).attr('name')))
+    .map(el => $(el).attr('content'))].filter(Boolean).join(', ');
   const canonical = ($('link[rel="canonical"]').attr('href') || '').trim();
   const h1Count = $('h1').length;
+  const discovery = checkDiscovery($, path, canonical);
+  if (LOCAL) {
+    if (!/noindex/i.test(robotsHeader || '')) discovery.push('Local indexing protection missing');
+  } else if (/noindex|nofollow|nosnippet|max-snippet:\s*0\b|\bnone\b/i.test(robots)) {
+    discovery.push(`Indexing or snippet restriction: ${robots}`);
+  }
   // Ads tag detection.
   //
   // The previous check asserted a <link rel="preload"> for gtag.js. That tag is
@@ -87,7 +142,7 @@ function analyze(html) {
     || $('script').filter((_, el) => ($(el).html() || '').includes("gtag('config'")).length > 0;
   $('script, style, noscript, nav, header, footer, svg').remove();
   const bodyText = $('body').text().replace(/\s+/g, ' ').trim().toLowerCase();
-  return { title, description, robots, canonical, h1Count, bodyText, gtagScript, gtagConfig };
+  return { title, description, robots, canonical, h1Count, discovery, bodyText, gtagScript, gtagConfig };
 }
 
 function shingles(text, n = 5) {
@@ -104,31 +159,32 @@ function jaccard(a, b) {
 }
 
 function scorePage(a) {
-  const issues = []; let score = 100;
+  const issues = [...a.discovery]; let score = 100 - 10 * issues.length;
   if (!a.title) { issues.push('Missing <title>'); score -= 25; }
   else if (a.title.length < 15) { issues.push(`Title short (${a.title.length} chars)`); score -= 10; }
-  else if (a.title.length > 65) { issues.push(`Title long (${a.title.length} chars)`); score -= 5; }
+  else if (a.title.length > 60) { issues.push(`Title long (${a.title.length} chars)`); score -= 5; }
   if (!a.description) { issues.push('Missing meta description'); score -= 25; }
   else if (a.description.length < 60) { issues.push(`Description short (${a.description.length} chars)`); score -= 10; }
-  else if (a.description.length > 165) { issues.push(`Description long (${a.description.length} chars)`); score -= 5; }
-  if (a.robots && /noindex/i.test(a.robots)) { issues.push(`robots contains noindex: "${a.robots}"`); score -= 40; }
+  else if (a.description.length > 160) { issues.push(`Description long (${a.description.length} chars)`); score -= 5; }
   if (!a.canonical) { issues.push('Missing canonical'); score -= 15; }
   else if (!a.canonical.startsWith(CANONICAL_HOST)) { issues.push(`Canonical not on www: ${a.canonical}`); score -= 15; }
   if (a.h1Count === 0) { issues.push('No <h1>'); score -= 10; }
   else if (a.h1Count > 1) { issues.push(`${a.h1Count} <h1> tags (should be 1)`); score -= 5; }
-  if (!a.gtagScript) { issues.push('Missing gtag.js script'); score -= 10; }
-  if (!a.gtagConfig) { issues.push('Missing gtag config on page'); score -= 10; }
+  if (!LOCAL && !a.gtagScript) { issues.push('Missing gtag.js script'); score -= 10; }
+  if (!LOCAL && !a.gtagConfig) { issues.push('Missing gtag config on page'); score -= 10; }
+  if (LOCAL && (a.gtagScript || a.gtagConfig)) issues.push('Unexpected local Ads configuration');
   return { score: Math.max(0, score), issues };
 }
 
 (async () => {
   console.log(`\n🔎 Auditing ${PATHS.length} pages on ${BASE_URL}\n`);
+  if (LOCAL) console.log('Local build checks require noindex and disabled Google Ads.');
   const results = [];
   for (const path of PATHS) {
     process.stdout.write(`  ${path.padEnd(52)} `);
     const r = await fetchPage(path);
     if (!r.ok) { console.log(`❌ ${r.status || 'ERR'} ${r.error || ''}`); results.push({ path, ok: false, status: r.status }); continue; }
-    const a = analyze(r.html);
+    const a = analyze(r.html, path, r.robotsHeader);
     const s = scorePage(a);
     results.push({ path, ok: true, status: r.status, ...a, ...s });
     console.log(`${r.status}  ${s.score}/100`);
@@ -142,7 +198,7 @@ function scorePage(a) {
   const dupTitles = [...titleMap.entries()].filter(([, v]) => v.length > 1);
   const dupDescs = [...descMap.entries()].filter(([, v]) => v.length > 1);
 
-  const cmp = results.filter(r => UNIQUE_COPY_PATHS.includes(r.path) && r.bodyText);
+  const cmp = results.filter(r => r.bodyText);
   const shMap = new Map(cmp.map(r => [r.path, shingles(r.bodyText)]));
   const pairs = [];
   for (let i = 0; i < cmp.length; i++)
@@ -168,9 +224,9 @@ function scorePage(a) {
   if (!dupTitles.length) console.log('✅ All titles unique'); else dupTitles.forEach(([t, ps]) => console.log(`❌ Duplicate title "${t}" on: ${ps.join(', ')}`));
     if (!dupDescs.length) console.log('✅ All descriptions unique'); else dupDescs.forEach(([desc, ps]) => console.log(`❌ Duplicate description "${desc}" on: ${ps.join(', ')}`));
 
-  console.log('\n════════════════ BODY-COPY SIMILARITY (location + problem pages) ════════════════');
+  console.log('\n════════════════ BODY-COPY SIMILARITY (all public pages) ════════════════');
   if (!pairs.length) console.log('✅ No page pair over 40% similarity');
-  else pairs.forEach(p => console.log(`${(p.sim * 100).toFixed(0)}%  ${p.a}  ↔  ${p.b}`));
+  else pairs.forEach(p => console.log(`${(p.sim * 100).toFixed(1)}%  ${p.a}  ↔  ${p.b}`));
 
   const scored = results.filter(r => r.ok);
   const avg = scored.reduce((s, r) => s + r.score, 0) / (scored.length || 1);
@@ -179,5 +235,7 @@ function scorePage(a) {
   console.log(`Avg score:       ${avg.toFixed(1)}/100`);
   console.log(`Pages audited:   ${scored.length}/${results.length}`);
   console.log(`Failed to fetch: ${failed}`);
-  process.exit(failed > 0 || avg < 90 ? 1 : 0);
+  const invalid = scored.some(r => r.issues.length);
+  // Treat the existing 40% threshold as an editorial regression check.
+  process.exitCode = failed || invalid || pairs.length || dupTitles.length || dupDescs.length ? 1 : 0;
 })();

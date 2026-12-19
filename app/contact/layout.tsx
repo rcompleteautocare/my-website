@@ -1,3 +1,4 @@
+import WebPageSchema from "@/app/components/WebPageSchema";
 import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -33,5 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <WebPageSchema path="/contact" name="Contact R Complete Auto Care in Crown Point, IN" headingOnly />
+      {children}
+    </>
+  );
 }
