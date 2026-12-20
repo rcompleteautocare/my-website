@@ -14,6 +14,7 @@
     "postinstall": "prisma generate",
     "hash-password": "node scripts/hash-password.mjs",
     "resolve-place-id": "node scripts/resolve-place-id.mjs",
+    "sync:mcp": "node scripts/sync-mcp.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",

@@ -46,6 +46,7 @@ npx tsc --noEmit       # typecheck
 npm run check:sitemap  # python scripts/check-sitemap-coverage.py — every route is in the sitemap
 npm run hash-password  # generate DEMO_ADMIN_PASSWORD_HASH for the Command Center login
 npm run resolve-place-id     # one-time helper to resolve the Google Place ID
+npm run sync:mcp             # copy MCP servers from .mcp.json into .codex/config.toml (Codex)
 node scripts/seo-audit.mjs   # audit titles/descriptions/canonicals/H1s across pages
 ANALYZE=true npm run build    # bundle analysis (@next/bundle-analyzer)
 ```
