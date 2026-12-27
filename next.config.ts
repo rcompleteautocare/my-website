@@ -147,6 +147,12 @@ const nextConfig: NextConfig = {
         destination: "/services/brake-repair",
         permanent: true,
       },
+      // Common visitor/crawler URL variants reported as 404s in Vercel logs.
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/team", destination: "/about", permanent: true },
+      { source: "/our-team", destination: "/about", permanent: true },
+      { source: "/apple-touch-icon-precomposed.png", destination: "/apple-touch-icon.png", permanent: true },
     ];
   },
 };
