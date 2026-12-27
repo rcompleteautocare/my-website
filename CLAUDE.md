@@ -38,7 +38,7 @@ next-auth, plus a handful of server-side API routes (see below).
 npm install            # install deps (also fetches next/dist/docs)
 cp .env.example .env.local   # then fill in real values (never commit .env.local)
 npm run dev            # local dev server → http://localhost:3000
-npm run build          # prisma generate + production build
+npm run build          # production build (prisma generate runs in postinstall)
 npm run start          # serve the production build
 npm run lint           # ESLint + tracked-path length check
 npm test               # node --test scripts/*.test.mjs (unit tests)
@@ -315,7 +315,9 @@ All fail safe and are gated by a secret or a session:
   `PLACES_API_KEY` is **required** (500 if missing); that and Places API
   failures (502) are also POSTed there, titled "Rating drift check broken". If
   only `PLACE_ID` is unconfigured, the route skips (and reports it).
-- **`GET|POST /api/integrations/sync`** — Vercel Cron, daily 11:00 UTC. Node
+- **`GET|POST /api/integrations/sync`** — Integration sync endpoint (daily 11:00
+  UTC Vercel Cron temporarily paused in `vercel.json` until `DATABASE_URL` is
+  configured). Node
   runtime, up to 300s. Authorized via `Bearer` `INTEGRATION_SYNC_SECRET` or
   `CRON_SECRET`. Runs every integration adapter and reports
   healthy/partial/unavailable.

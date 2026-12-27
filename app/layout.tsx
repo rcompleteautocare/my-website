@@ -64,6 +64,9 @@ const phoneConversionBootstrap = (tagId: string, label: string) => `
 export const metadata: Metadata = {
   ...(!productionBuild && { robots: publicRobots }),
   metadataBase: new URL("https://www.rcompleteautocare.com"),
+  icons: {
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   // Site-wide share-card defaults (site name, locale, 1200x630 image) for any
   // page that does not set its own. No default og:title/og:url on purpose: a
   // page without its own would otherwise advertise the homepage's.

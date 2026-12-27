@@ -3,10 +3,6 @@
     {
       "path": "/api/rating-drift",
       "schedule": "0 13 * * 1"
-    },
-    {
-      "path": "/api/integrations/sync",
-      "schedule": "0 11 * * *"
     }
   ]
 }
