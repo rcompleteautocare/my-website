@@ -77,8 +77,10 @@ export const omittedSharedTopics: Record<string, ServiceFaqTopic[]> = {
   // symptoms / trouble-code / prevention / "can this be covered" questions
   // have no meaningful answer here.
   "extended-warranty-repair": ["causes", "symptoms", "code", "warranty", "prevent"],
-  // page: "Do you accept extended warranties for no-start repairs?"
-  "no-start-diagnostics": ["warranty"],
+  // page: "Should I have my no-start car towed in, or is it safe to keep
+  // trying to start it?", "Do you accept extended warranties for no-start
+  // repairs?"
+  "no-start-diagnostics": ["drive", "warranty"],
   // Trouble codes and service-contract coverage are not relevant to routine
   // maintenance.
   "oil-change-maintenance": ["code", "warranty"],
