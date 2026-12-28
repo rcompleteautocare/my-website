@@ -43,6 +43,7 @@ const FAQS = [
   { q: "What is torque converter shudder?", a: "Torque converter shudder feels like driving over rumble strips at 40–50mph during light acceleration. It's caused by the torque converter clutch not locking up smoothly and is often mistaken for an engine misfire. It can sometimes be resolved with a fluid service — but it requires a proper diagnosis to confirm." },
   { q: "Do you work on CVT transmissions?", a: "Yes — CVT (continuously variable transmission) transmissions require specific expertise and fluid. We have the equipment and experience to properly diagnose and service CVT transmissions found in Nissan, Subaru, Honda, Toyota, and other vehicles." },
   { q: "Do you accept extended warranties for transmission repair?", a: "Yes. We work with most extended warranty providers. Bring your service contract so we can document the fault and ask the administrator about coverage, authorization and any deductible before repairs begin." },
+  { q: "Do I need transmission repair or just a fluid service?", a: "You cannot tell by feel, and neither can any shop that quotes over the phone. Burnt or low fluid, a failed shift solenoid, a valve-body fault, or a torque converter clutch can all imitate internal transmission failure — and a fluid service is not a fix-all for any of them. We check fluid condition, scan the transmission control module, test line pressure, and road test under load before we say the word rebuild. If a fluid service solves it, that is what we recommend." },
 ];
 
 export default function TransmissionRepair() {
