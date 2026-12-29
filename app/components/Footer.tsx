@@ -108,6 +108,7 @@ export default function Footer() {
           <div style={{ color: "#fff", fontWeight: "bold", marginBottom: "12px" }}>Resources</div>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "24px" }}>
             <Link href="/inspection-checklist" style={{ color: "#aaa", textDecoration: "none" }}>Digital Vehicle Inspections</Link>
+            <Link href="/inventory" style={{ color: "#aaa", textDecoration: "none" }}>Used Cars for Sale</Link>
             <Link href="/warranty-resources" style={{ color: "#aaa", textDecoration: "none" }}>Warranty Resource Center</Link>
             <Link href="/repair-guides" style={{ color: "#aaa", textDecoration: "none" }}>Vehicle Repair Guides</Link>
             <Link href="/financing" style={{ color: "#aaa", textDecoration: "none" }}>Financing Options</Link>

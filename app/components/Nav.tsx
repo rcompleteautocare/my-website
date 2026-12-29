@@ -115,6 +115,7 @@ export default function Nav() {
             </div>
           </div>
           <Link href="/about" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>About</Link>
+          <Link href="/inventory" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>Inventory</Link>
           <Link href="/contact" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>Contact</Link>
           <a href="tel:2192622711" style={{ color: "#1a1a1a", textDecoration: "none", fontWeight: "bold", fontSize: "14px" }}>(219) 262-2711</a>
           <BookButton style={{ background: "#c92f3b", color: "#fff", padding: "12px 20px", borderRadius: "6px", border: "none", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}>Schedule Service Online</BookButton>
@@ -160,6 +161,7 @@ export default function Nav() {
               )}
             </div>
             <Link href="/about" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>About</Link>
+            <Link href="/inventory" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>Inventory</Link>
             <Link href="/contact" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>Contact</Link>
             <div style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
               <BookButton style={{ width: "100%", background: "#1a1a1a", color: "#fff", padding: "14px", borderRadius: "6px", border: "none", fontWeight: "bold", textAlign: "center", fontSize: "16px", cursor: "pointer" }}>
