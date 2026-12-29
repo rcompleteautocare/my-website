@@ -8,7 +8,7 @@ const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(BASE_URL).hos
 const CANONICAL_HOST = 'https://www.rcompleteautocare.com';
 
 const PATHS = [
-  '/', '/about', '/contact', '/financing',
+  '/', '/about', '/contact', '/financing', '/inventory', '/inventory/2017-honda-civic-lx',
   '/services/diagnostics', '/services/check-engine-light', '/services/electrical-diagnostics',
   '/services/no-start-diagnostics', '/services/engine-repair', '/services/transmission-repair',
   '/services/brake-repair', '/services/suspension-steering', '/services/oil-change-maintenance',

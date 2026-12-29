@@ -5,6 +5,7 @@ import { MAKE_SERVICE_PAGES } from "@/lib/make-service-pages";
 import { MODEL_PAGES } from "@/lib/model-pages";
 import { repairGuides } from "@/lib/repair-guides";
 import { warrantyProviders } from "@/lib/warranty-providers";
+import { availableVehicles } from "@/data/inventory";
 
 // lastModified is the date of the page's last real content change, taken from
 // git (`git log -1 --format=%cs -- <page file>`; for generated pages, the date
@@ -66,6 +67,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/financing`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/fleet-services`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/inventory`, lastModified: "2026-12-29", changeFrequency: "weekly", priority: 0.6 },
+    ...availableVehicles().map((vehicle) => ({
+      url: `${baseUrl}/inventory/${vehicle.slug}`,
+      lastModified: "2026-12-29",
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
     { url: `${baseUrl}/services`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/diagnostics`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/check-engine-light`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
