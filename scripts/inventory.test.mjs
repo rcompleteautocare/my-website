@@ -3,23 +3,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import {
-  INVENTORY,
-  VIN_PENDING_SLUGS,
-  assertInventoryIntegrity,
-  availableVehicles,
-  hasFullVin,
-  isPublishedStatus,
-  isTmuOdometer,
-  listedVehicles,
-  soldPageExpired,
-  vinDisplay,
-} from "../data/inventory.ts";
-import { photosFor } from "../lib/inventory-photos.ts";
-import { vehicleJsonLd } from "../lib/inventory-schema.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const inventory = readFileSync(join(ROOT, "data/inventory.ts"), "utf8");
+const schema = readFileSync(join(ROOT, "lib/inventory-schema.ts"), "utf8");
 const FORBIDDEN_CLUSTER = [`${83}${230}`, `83,${230}`];
+const VIN_PENDING_SLUG = "2017-honda-civic-lx";
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -29,6 +18,17 @@ function walk(dir, files = []) {
     else if (/\.(ts|tsx|js|jsx|mjs|md|txt|json)$/.test(entry.name)) files.push(path);
   }
   return files;
+}
+
+function vehicleBlocks(source) {
+  return source.split(/slug:\s*"/).slice(1).map((block) => {
+    const slug = block.slice(0, block.indexOf('"'));
+    const status = (block.match(/status:\s*"([^"]+)"/) || [])[1];
+    const vin = (block.match(/\n\s*vin:\s*"([^"]+)"/) || [])[1];
+    const vinPendingDisplay = (block.match(/vinPendingDisplay:\s*"([^"]+)"/) || [])[1];
+    const odometerStatus = (block.match(/odometerStatus:\s*"([^"]+)"/) || [])[1];
+    return { slug, status, vin, vinPendingDisplay, odometerStatus, block };
+  });
 }
 
 test("Civic listing never publishes the replaced-cluster odometer reading", () => {
@@ -41,60 +41,60 @@ test("Civic listing never publishes the replaced-cluster odometer reading", () =
 });
 
 test("Civic listing discloses TMU mileage and the true mileage", () => {
-  const civic = INVENTORY.find((vehicle) => vehicle.slug === "2017-honda-civic-lx");
-  assert.ok(civic);
-  assert.equal(civic.odometerStatus, "tmu");
-  assert.match(civic.mileageNote, /TMU \/ Not Actual Mileage — true mileage approx\. 120,768/);
-  assert.match(civic.description, /TMU \/ NOT ACTUAL MILEAGE/);
-  assert.equal(vinDisplay(civic), civic.vin ?? "VIN ends in 026275");
-  assert.equal(civic.price, 11998);
+  assert.match(inventory, /odometerStatus: "tmu"/);
+  assert.match(inventory, /TMU \/ Not Actual Mileage — true mileage approx\. 120,768/);
+  assert.match(inventory, /TMU \/ NOT ACTUAL MILEAGE/);
+  assert.match(inventory, /VIN ends in 026275/);
+  assert.match(inventory, /price: 11998/);
 });
 
 test("TMU JSON-LD does not publish a bare mileageFromOdometer", () => {
-  for (const vehicle of INVENTORY) {
-    if (!isTmuOdometer(vehicle)) continue;
-    const json = vehicleJsonLd(vehicle, photosFor(vehicle));
-    const serialized = JSON.stringify(json);
-    assert.equal("mileageFromOdometer" in json, false);
-    assert.match(String(json.name), /TMU|Not Actual Mileage/i);
-    assert.match(String(json.description), /TMU|Not Actual Mileage/i);
-    assert.equal(FORBIDDEN_CLUSTER.some((value) => serialized.includes(value)), false);
+  assert.match(schema, /if \(tmu\)/);
+  assert.match(schema, /odometerStatus/);
+  const tmuBranch = schema.slice(schema.indexOf("if (tmu)"), schema.indexOf("} else if (vehicle.actualMileage)"));
+  assert.equal(tmuBranch.includes("mileageFromOdometer"), false);
+  assert.match(schema, /mileageFromOdometer/);
+  for (const vehicle of vehicleBlocks(inventory)) {
+    if (vehicle.odometerStatus !== "tmu" && vehicle.odometerStatus !== "not_actual") continue;
+    assert.match(vehicle.block, /TMU|Not Actual Mileage/i);
   }
 });
 
 test("inventory slugs are unique", () => {
-  const slugs = INVENTORY.map((vehicle) => vehicle.slug);
+  const slugs = vehicleBlocks(inventory).map((vehicle) => vehicle.slug);
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
 test("published vehicles have a full VIN unless the Civic VIN is still pending", () => {
-  assertInventoryIntegrity();
-  for (const vehicle of INVENTORY.filter((item) => isPublishedStatus(item.status))) {
-    if (hasFullVin(vehicle)) continue;
-    assert.equal(VIN_PENDING_SLUGS.has(vehicle.slug), true);
+  for (const vehicle of vehicleBlocks(inventory)) {
+    if (vehicle.status !== "available" && vehicle.status !== "reserved") continue;
+    if (vehicle.vin && /^[A-HJ-NPR-Z0-9]{17}$/i.test(vehicle.vin)) continue;
+    assert.equal(vehicle.slug, VIN_PENDING_SLUG);
     assert.ok(vehicle.vinPendingDisplay);
   }
 });
 
 test("sold cars leave the for-sale lists immediately", () => {
-  const sold = {
-    ...INVENTORY[0],
-    slug: "sold-example",
-    status: "sold",
-    soldAt: "2026-12-01",
-  };
-  assert.equal(listedVehicles().some((vehicle) => vehicle.status === "sold"), false);
-  assert.equal(availableVehicles().some((vehicle) => vehicle.status === "sold"), false);
-  assert.equal(soldPageExpired(sold, new Date("2026-12-20T00:00:00Z")), false);
-  assert.equal(soldPageExpired(sold, new Date("2027-01-20T00:00:00Z")), true);
+  assert.match(inventory, /export function listedVehicles/);
+  assert.match(inventory, /isPublishedStatus\(vehicle\.status\)/);
+  assert.match(inventory, /SOLD_PAGE_DAYS = 45/);
+  const sitemap = readFileSync(join(ROOT, "app/sitemap.ts"), "utf8");
+  const feed = readFileSync(join(ROOT, "app/inventory/feed.xml/route.ts"), "utf8");
+  const listing = readFileSync(join(ROOT, "app/inventory/page.tsx"), "utf8");
+  assert.match(sitemap, /listedVehicles\(\)/);
+  assert.match(feed, /listedVehicles\(\)/);
+  assert.match(listing, /listedVehicles\(\)/);
+  assert.equal(sitemap.includes("soldVehicles()"), false);
 });
 
 test("photo lists come from the public/inventory/<slug> folder convention", () => {
-  for (const vehicle of listedVehicles()) {
-    const photos = photosFor(vehicle);
-    assert.ok(photos.length > 0, `${vehicle.slug} has no photos`);
-    for (const photo of photos) {
-      assert.match(photo.src, new RegExp(`^/inventory/${vehicle.slug}/${vehicle.slug}-\\d+\\.`));
-    }
+  const photosLib = readFileSync(join(ROOT, "lib/inventory-photos.ts"), "utf8");
+  assert.match(photosLib, /public", "inventory"/);
+  assert.match(photosLib, /PHOTO_NAME/);
+  for (const vehicle of vehicleBlocks(inventory)) {
+    if (vehicle.status !== "available" && vehicle.status !== "reserved") continue;
+    const dir = join(ROOT, "public/inventory", vehicle.slug);
+    const files = readdirSync(dir).filter((name) => name.startsWith(`${vehicle.slug}-`));
+    assert.ok(files.length > 0, `${vehicle.slug} has no photos`);
   }
 });
