@@ -1,7 +1,7 @@
 ---
 name: database
 description: Database reviewer. Use when a change adds a migration, changes a schema or model, or writes raw SQL.
-model: composer-2.5
+model: grok-4.5
 readonly: true
 ---
 

@@ -12,7 +12,7 @@
  */
 
 // god-mode:config:begin
-const GOD_MODE = {"models": {"plan": "grok-4.7", "check": "grok-4.6", "build": "composer-2.5", "scan": "composer-2.5"}, "skipCheckSizes": [], "specialistsOff": [], "maxFixRounds": 2};
+const GOD_MODE = {"models": {"plan": "grok-4.7", "check": "grok-4.6", "build": "grok-4.7", "scan": "grok-4.5"}, "skipCheckSizes": [], "specialistsOff": [], "maxFixRounds": 2};
 // god-mode:config:end
 
 // Shared by every god-mode workflow. Prompts start with a fixed role line and put

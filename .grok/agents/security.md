@@ -1,7 +1,7 @@
 ---
 name: security
 description: Security reviewer. Use when a change touches auth, sessions, payments, uploads, secrets, permissions or user input.
-model: composer-2.5
+model: grok-4.5
 readonly: true
 ---
 

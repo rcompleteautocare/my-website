@@ -1,7 +1,7 @@
 ---
 name: frontend
 description: Frontend reviewer. Use when a change touches components, pages, styles or client state.
-model: composer-2.5
+model: grok-4.5
 readonly: true
 ---
 

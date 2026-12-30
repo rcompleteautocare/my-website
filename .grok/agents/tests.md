@@ -1,7 +1,7 @@
 ---
 name: tests
 description: Test reviewer. Checks that the new tests would catch the bug or feature they claim to cover. Runs on every change.
-model: composer-2.5
+model: grok-4.5
 readonly: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: api
 description: API contract reviewer. Use when a change touches routes, handlers, request or response shapes, public packages or SDKs.
-model: composer-2.5
+model: grok-4.5
 readonly: true
 ---
 

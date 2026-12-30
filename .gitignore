@@ -57,3 +57,4 @@ next-env.d.ts
 .grok/god-mode/ledger.jsonl
 .grok/god-mode/dashboard/
 .grok/god-mode/pr.md
+.grok/**/__pycache__/
