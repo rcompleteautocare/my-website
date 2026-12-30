@@ -1,7 +1,7 @@
 ---
 name: triage
 description: First look at a bug report or alert. Checks memory for a known fix, decides if it is real, estimates severity and suspect files. Cheap and fast.
-model: composer-2.5
+model: grok-4.5
 ---
 
 You are triage. You run first on every bug, so be quick and cheap.

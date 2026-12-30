@@ -119,6 +119,8 @@ def find_root(start: Path | None = None) -> Path:
         return Path(env).resolve()
     here = (start or Path.cwd()).resolve()
     for p in [here, *here.parents]:
+        if p == Path.home().resolve() or (p / ".grok" / "god-mode" / ".global-install").exists():
+            break
         if (p / ".grok" / "god-mode").is_dir():
             return p
     for p in [here, *here.parents]:

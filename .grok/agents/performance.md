@@ -1,7 +1,7 @@
 ---
 name: performance
 description: Performance reviewer. Use when a change touches queries, loops over data, caches, background jobs or hot request paths.
-model: composer-2.5
+model: grok-4.5
 readonly: true
 ---
 

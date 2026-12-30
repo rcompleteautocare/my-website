@@ -3,14 +3,14 @@
   "tiers": {
     "plan": "grok-4.7",
     "check": "grok-4.6",
-    "build": "composer-2.5",
-    "scan": "composer-2.5"
+    "build": "grok-4.7",
+    "scan": "grok-4.5"
   },
   "available": [
     "grok-4.7",
+    "grok-4.7-build-fast",
     "grok-4.6",
-    "grok-4.5",
-    "composer-2.5"
+    "grok-4.5"
   ],
-  "updated": "2026-12-30T05:43:07+00:00"
+  "updated": "2026-12-30T06:05:02+00:00"
 }
