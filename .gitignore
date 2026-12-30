@@ -52,3 +52,8 @@ next-env.d.ts
 
 # multi-agent scratch
 .agents/
+
+# grok-god-mode: local run log and generated dashboard
+.grok/god-mode/ledger.jsonl
+.grok/god-mode/dashboard/
+.grok/god-mode/pr.md

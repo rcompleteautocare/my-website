@@ -1,0 +1,71 @@
+# grok-god-mode: every pull request gets a review from Grok Build in CI, using the
+# repo's learned checks. Add an XAI_API_KEY secret (Settings > Secrets > Actions).
+# If the secret is missing, both jobs skip instead of failing.
+name: god-mode review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: god-mode-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false && secrets.XAI_API_KEY != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Grok Build CLI
+        run: |
+          curl -fsSL https://x.ai/cli/unified/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.grok/bin" >> "$GITHUB_PATH"
+
+      - name: Review
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          MODEL="$(python3 -c 'import json;m=json.load(open(".grok/god-mode/models.json"))["tiers"];print(m.get("check") or m.get("scan") or "")' 2>/dev/null || true)"
+          PROMPT="$(cat .grok/god-mode/orders/review.md)
+
+          The diff to review: git diff $BASE...HEAD"
+          # Read-only review: edits are denied, the guard hook and permission rules apply.
+          grok --no-auto-update --no-alt-screen --trust --always-approve \
+            ${MODEL:+-m "$MODEL"} \
+            --deny "Edit" --deny "Write" \
+            -p "$PROMPT" --output-format json > review.json
+          python3 .grok/god-mode/godmode.py ci-extract review.json > review.md
+          echo "----"; cat review.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: god-mode-review
+          path: review.md
+
+  comment:
+    needs: review
+    if: github.event.pull_request.draft == false && secrets.XAI_API_KEY != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: god-mode-review
+      - name: Post the review on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "### god mode review"; echo; cat review.md; } > body.md
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file body.md --edit-last \
+            || gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file body.md
