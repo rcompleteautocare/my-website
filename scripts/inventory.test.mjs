@@ -8,7 +8,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const inventory = readFileSync(join(ROOT, "data/inventory.ts"), "utf8");
 const schema = readFileSync(join(ROOT, "lib/inventory-schema.ts"), "utf8");
 const FORBIDDEN_CLUSTER = [`${83}${230}`, `83,${230}`];
-const VIN_PENDING_SLUG = "2017-honda-civic-lx";
+const CIVIC_VIN = "19XFC2F59HE026275";
 
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -25,9 +25,9 @@ function vehicleBlocks(source) {
     const slug = block.slice(0, block.indexOf('"'));
     const status = (block.match(/status:\s*"([^"]+)"/) || [])[1];
     const vin = (block.match(/\n\s*vin:\s*"([^"]+)"/) || [])[1];
-    const vinPendingDisplay = (block.match(/vinPendingDisplay:\s*"([^"]+)"/) || [])[1];
+    const drivetrain = (block.match(/drivetrain:\s*"([^"]+)"/) || [])[1];
     const odometerStatus = (block.match(/odometerStatus:\s*"([^"]+)"/) || [])[1];
-    return { slug, status, vin, vinPendingDisplay, odometerStatus, block };
+    return { slug, status, vin, drivetrain, odometerStatus, block };
   });
 }
 
@@ -44,7 +44,10 @@ test("Civic listing discloses TMU mileage and the true mileage", () => {
   assert.match(inventory, /odometerStatus: "tmu"/);
   assert.match(inventory, /TMU \/ Not Actual Mileage — true mileage approx\. 120,768/);
   assert.match(inventory, /TMU \/ NOT ACTUAL MILEAGE/);
-  assert.match(inventory, /VIN ends in 026275/);
+  assert.match(inventory, /vin: "19XFC2F59HE026275"/);
+  assert.match(inventory, /drivetrain: "FWD"/);
+  assert.equal(inventory.includes("VIN ends in 026275"), false);
+  assert.equal(inventory.includes("vinPendingDisplay"), false);
   assert.match(inventory, /price: 11998/);
 });
 
@@ -65,12 +68,13 @@ test("inventory slugs are unique", () => {
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
-test("published vehicles have a full VIN unless the Civic VIN is still pending", () => {
+test("published vehicles have a full VIN", () => {
+  const civic = vehicleBlocks(inventory).find((vehicle) => vehicle.slug === "2017-honda-civic-lx");
+  assert.equal(civic?.vin, CIVIC_VIN);
+  assert.equal(civic?.drivetrain, "FWD");
   for (const vehicle of vehicleBlocks(inventory)) {
     if (vehicle.status !== "available" && vehicle.status !== "reserved") continue;
-    if (vehicle.vin && /^[A-HJ-NPR-Z0-9]{17}$/i.test(vehicle.vin)) continue;
-    assert.equal(vehicle.slug, VIN_PENDING_SLUG);
-    assert.ok(vehicle.vinPendingDisplay);
+    assert.match(vehicle.vin ?? "", /^[A-HJ-NPR-Z0-9]{17}$/i);
   }
 });
 

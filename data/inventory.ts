@@ -11,8 +11,7 @@
 //   sold       — dropped from the grid, sitemap and feeds immediately; the
 //                detail page stays up noindex for SOLD_PAGE_DAYS, then 410
 //
-// Publishing (available or reserved) requires a 17-character VIN, except the
-// Civic below, whose full VIN is not on file yet.
+// Publishing (available or reserved) requires a 17-character VIN.
 
 export type InventoryStatus = "draft" | "available" | "reserved" | "sold";
 export type OdometerStatus = "actual" | "tmu" | "not_actual" | "exempt";
@@ -43,7 +42,6 @@ export type InventoryVehicle = {
   price: number;
   stock: string;
   vin?: string;
-  vinPendingDisplay?: string;
   titleStatus?: TitleStatus;
   odometerStatus: OdometerStatus;
   mileageNote: string;
@@ -68,9 +66,6 @@ export const PAYMENT_DISCLOSURE =
 // Sold detail pages stay reachable (noindex) this many days after soldAt, then 410.
 export const SOLD_PAGE_DAYS = 45;
 
-// Full VIN not on file yet. Publishing is allowed until the owner sends it.
-export const VIN_PENDING_SLUGS = new Set(["2017-honda-civic-lx"]);
-
 const CIVIC_DESCRIPTION = `TMU / NOT ACTUAL MILEAGE. The instrument cluster was replaced during a transmission repair at approx. 120,745 mi, so it reads lower than the true mileage (approx. 120,768). Repair documentation available.
 
 Cash or buyer's outside bank/credit union financing only. Shown by appointment. Call (219) 262-2711 to schedule a test drive.`;
@@ -88,10 +83,11 @@ export const INVENTORY: InventoryVehicle[] = [
     bodyStyle: "Sedan",
     color: "Black",
     transmission: "Automatic",
+    drivetrain: "FWD",
     fuel: "Gasoline",
     price: 11998,
     stock: "R001 / RC1001",
-    vinPendingDisplay: "VIN ends in 026275",
+    vin: "19XFC2F59HE026275",
     odometerStatus: "tmu",
     mileageNote: "TMU / Not Actual Mileage — true mileage approx. 120,768",
     trueMileageApprox: 120768,
@@ -159,7 +155,6 @@ export function isTmuOdometer(vehicle: InventoryVehicle): boolean {
 
 export function vinDisplay(vehicle: InventoryVehicle): string {
   if (vehicle.vin) return vehicle.vin;
-  if (vehicle.vinPendingDisplay) return vehicle.vinPendingDisplay;
   return "VIN available on request";
 }
 
@@ -204,7 +199,6 @@ export function assertInventoryIntegrity(vehicles: InventoryVehicle[] = INVENTOR
   for (const vehicle of vehicles) {
     if (!isPublishedStatus(vehicle.status)) continue;
     if (hasFullVin(vehicle)) continue;
-    if (VIN_PENDING_SLUGS.has(vehicle.slug) && vehicle.vinPendingDisplay) continue;
     throw new Error(`Published vehicle ${vehicle.slug} is missing a full VIN`);
   }
 }
