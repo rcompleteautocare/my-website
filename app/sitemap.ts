@@ -5,7 +5,7 @@ import { MAKE_SERVICE_PAGES } from "@/lib/make-service-pages";
 import { MODEL_PAGES } from "@/lib/model-pages";
 import { repairGuides } from "@/lib/repair-guides";
 import { warrantyProviders } from "@/lib/warranty-providers";
-import { availableVehicles } from "@/data/inventory";
+import { inventoryIndexDate, listedVehicles } from "@/data/inventory";
 
 // lastModified is the date of the page's last real content change, taken from
 // git (`git log -1 --format=%cs -- <page file>`; for generated pages, the date
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const GENERATED_OVERRIDES: Record<string, string> = {
     "kia-repair-crown-point-in": "2026-12-19",
     "hyundai-repair-crown-point-in": "2026-12-19",
-    "honda-civic-repair-crown-point-in": "2026-12-16",
+    "honda-civic-repair-crown-point-in": "2026-12-30",
     "honda-accord-repair-crown-point-in": "2026-12-16",
     "honda-cr-v-repair-crown-point-in": "2026-12-16",
     "honda-pilot-repair-crown-point-in": "2026-12-16",
@@ -60,27 +60,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   const core: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, lastModified: "2026-12-30", changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/book`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/financing`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/financing`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/fleet-services`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/inventory`, lastModified: "2026-12-29", changeFrequency: "weekly", priority: 0.6 },
-    ...availableVehicles().map((vehicle) => ({
+    { url: `${baseUrl}/inventory`, lastModified: inventoryIndexDate(), changeFrequency: "weekly", priority: 0.6 },
+    ...listedVehicles().map((vehicle) => ({
       url: `${baseUrl}/inventory/${vehicle.slug}`,
-      lastModified: "2026-12-29",
+      lastModified: vehicle.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
-    { url: `${baseUrl}/services`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/services`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/diagnostics`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/check-engine-light`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/electrical-diagnostics`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/no-start-diagnostics`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/engine-repair`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/services/transmission-repair`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/services/transmission-repair`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/brake-repair`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/suspension-steering`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/oil-change-maintenance`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },

@@ -28,6 +28,7 @@ import ReviewsWidget from "./components/ReviewsWidget";
 import ShopAddressCard from "./components/ShopAddressCard";
 import TrustBadges from "./components/TrustBadges";
 import VehicleLinks from "./components/VehicleLinks";
+import ForSaleNow from "./components/ForSaleNow";
 import styles from "./home.module.css";
 import { SERVICE_AREAS, CITY_PAGE_HREFS, WARRANTY_PROVIDERS, SAME_DAY_COPY, SHOP_WARRANTY } from "@/lib/business";
 
@@ -141,6 +142,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ForSaleNow />
 
       <section className={styles.emergencySection} aria-labelledby="emergency-heading">
         <div className={styles.emergencyHeader}>

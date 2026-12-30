@@ -49,14 +49,17 @@ export function socialMetadata({
   description,
   path,
   type = "website",
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  image?: { url: string; width: number; height: number; alt: string };
 }): Pick<Metadata, "openGraph" | "twitter"> {
+  const images = image ? [image] : [OG_IMAGE];
   return {
-    openGraph: { ...SITE_OPEN_GRAPH, type, title, description, url: `${SITE_URL}${path}` },
-    twitter: { ...SITE_TWITTER, title, description },
+    openGraph: { ...SITE_OPEN_GRAPH, type, title, description, url: `${SITE_URL}${path}`, images },
+    twitter: { ...SITE_TWITTER, title, description, images: [images[0].url] },
   };
 }

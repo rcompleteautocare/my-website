@@ -48,6 +48,10 @@
     outline: 3px solid #f58a93;
     outline-offset: 2px;
   }
+
+  .inventoryBar {
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
 }
 
 @keyframes mobile-cta-enter {

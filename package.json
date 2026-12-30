@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "check:paths": "node scripts/check-path-lengths.mjs",
     "check:sitemap": "python scripts/check-sitemap-coverage.py",
-    "test": "node --test scripts/*.test.mjs",
+    "test": "node --import tsx --test scripts/*.test.mjs",
     "postinstall": "prisma generate",
     "hash-password": "node scripts/hash-password.mjs",
     "resolve-place-id": "node scripts/resolve-place-id.mjs",

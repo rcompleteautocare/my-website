@@ -175,6 +175,9 @@ export default function HondaPage({ slug }: { slug: string }) {
           <div>{page.related.map((relatedSlug) => { const related = getHondaPage(relatedSlug); return <Link key={related.slug} href={`/${related.slug}`}>{related.shortName}</Link>; })}</div>
           {generalServiceLinks[page.slug] && <div>{generalServiceLinks[page.slug].map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>}
           <Link className={styles.hubLink} href="/honda-repair-crown-point-in">View the complete Honda repair directory</Link>
+          {page.slug === "honda-civic-repair-crown-point-in" && (
+            <Link href="/inventory">Used cars for sale, including Honda models inspected in our shop</Link>
+          )}
           {guidesForMake("Honda").length > 0 && (
             <>
               <p className={styles.kicker} style={{ marginTop: "8px" }}>Honda repair guides</p>

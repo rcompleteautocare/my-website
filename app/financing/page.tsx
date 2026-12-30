@@ -88,6 +88,9 @@ export default function Financing() {
         <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
           Auto Repair Financing in Crown Point, IN
         </h1>
+        <p style={{ fontSize: "15px", color: "#fff", fontWeight: 700, maxWidth: "720px", margin: "0 auto 16px" }}>
+          Repair financing only. This page is not used-car purchase financing. Used cars are sold for cash or the buyer&apos;s own outside bank or credit-union financing.
+        </p>
         <p className="speakable" style={{ fontSize: "16px", color: "#f1626f", fontWeight: "600", marginBottom: "16px", fontStyle: "italic", maxWidth: "760px", margin: "0 auto 16px" }}>
           In short: R Complete Auto Care offers pay-over-time financing right on your repair estimate through Affirm, Klarna, and Sunbit. A big or unexpected repair doesn&apos;t have to wait — apply in minutes, and if you&apos;re approved, we can start the work right away. Financing is provided by third-party lenders and is subject to approval.
         </p>
@@ -187,7 +190,7 @@ export default function Financing() {
           { "@type": "ListItem", position: 2, name: "Financing", item: "https://www.rcompleteautocare.com/financing" },
         ],
       }).replace(/</g, "\\u003c") }} />
-      <WebPageSchema path="/financing" name="Auto Repair Financing in Crown Point, IN" dateModified="2026-11-19" />
+      <WebPageSchema path="/financing" name="Auto Repair Financing in Crown Point, IN" dateModified="2026-12-30" />
     </div>
   );
 }
