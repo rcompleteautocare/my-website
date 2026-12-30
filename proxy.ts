@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import type { NextFetchEvent, NextMiddleware, NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { isMalformedUrlPath } from '@/lib/junk-paths';
+import { getVehicle, soldPageExpired } from '@/data/inventory';
 
 // Auth.js only runs for the private Command Center. Wrapping *every* request in
 // auth() made it issue authjs.csrf-token / authjs.callback-url cookies to
@@ -40,6 +41,14 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   // of analytics (see components/SiteTracking.tsx). Applies to ALL paths.
   if (isMalformedUrlPath(path)) {
     return new NextResponse(null, { status: 410 });
+  }
+
+  const inventoryMatch = path.match(/^\/inventory\/([^/]+)\/?$/);
+  if (inventoryMatch) {
+    const vehicle = getVehicle(inventoryMatch[1]);
+    if (vehicle && soldPageExpired(vehicle)) {
+      return new NextResponse(null, { status: 410 });
+    }
   }
 
   if ((isCommandCenterPath(path) || path === "/login") && !liveServer()) {

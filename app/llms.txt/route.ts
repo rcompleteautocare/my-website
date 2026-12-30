@@ -2,7 +2,7 @@ import { RATING } from "@/lib/rating";
 import { EXPERIENCE_CLAIM, SERVICE_AREAS, SHOP_WARRANTY, WARRANTY_PROVIDERS, OWNER_EMAIL } from "@/lib/business";
 import { repairGuides } from "@/lib/repair-guides";
 import { providerGuideName, warrantyProviders } from "@/lib/warranty-providers";
-import { availableVehicles, formatPrice, vehicleTitle } from "@/data/inventory";
+import { formatPrice, listedVehicles, vehicleTitle } from "@/data/inventory";
 
 // AI-crawler index (/llms.txt). Served as a prerendered static file at build
 // time (`force-static`), so it's byte-for-byte cacheable like a public asset —
@@ -22,7 +22,7 @@ const REPAIR_GUIDE_LIST = Object.entries(repairGuides)
 const WARRANTY_GUIDE_LIST = Object.entries(warrantyProviders)
   .map(([slug, provider]) => `- [${providerGuideName(provider.name)}](${SITE}/warranty-resources/${slug})`)
   .join("\n");
-const INVENTORY_LIST = availableVehicles()
+const INVENTORY_LIST = listedVehicles()
   .map(
     (vehicle) =>
       `- [${vehicleTitle(vehicle)}](${SITE}/inventory/${vehicle.slug}): ${formatPrice(vehicle.price)}. ${vehicle.mileageNote}.`,
@@ -55,9 +55,9 @@ R Complete Auto Care is a diagnostic-first auto repair shop located in Crown Poi
 - [Contact](https://www.rcompleteautocare.com/contact): Contact form, phone number, address, and hours for R Complete Auto Care in Crown Point, IN.
 - [Book an Appointment](https://www.rcompleteautocare.com/book): Schedule auto repair and diagnostics online in Crown Point, IN — diagnostic-first, no-upsell scheduling.
 - [Inspection Checklist](https://www.rcompleteautocare.com/inspection-checklist): The full 10-section digital vehicle inspection R Complete Auto Care performs, with real measurements and photos.
-- [Financing](https://www.rcompleteautocare.com/financing): Pay-over-time auto repair financing in Crown Point, IN through Affirm, Klarna, and Sunbit, integrated into the digital estimate. Quick application; subject to lender approval. No rates or terms stated.
+- [Financing](https://www.rcompleteautocare.com/financing): Repair financing only — pay-over-time auto repair financing in Crown Point, IN through Affirm, Klarna, and Sunbit, integrated into the digital estimate. Not used-car purchase financing. Quick application; subject to lender approval. No rates or terms stated.
 - [Fleet Services](https://www.rcompleteautocare.com/fleet-services): Repair and maintenance for local business vehicles (cars, vans, SUVs, light trucks): diagnosis before parts, digital estimates for approval, history kept per vehicle.
-- [Used Cars for Sale](https://www.rcompleteautocare.com/inventory): Occasional used vehicles offered by R Complete Auto Care in Crown Point, IN. Call (219) 262-2711. The shop's primary business remains auto repair.
+- [Used Cars for Sale](https://www.rcompleteautocare.com/inventory): Used vehicles offered by R Complete Auto Care in Crown Point, IN. Sold as-is, no warranty. Advertised price is the vehicle price plus tax, title, and plates. Cash or the buyer's own outside bank or credit-union financing only. Call (219) 262-2711. The shop's primary business remains auto repair.
 ${INVENTORY_LIST}
 - [All Services](https://www.rcompleteautocare.com/services): Index of every repair and diagnostic service offered at the Crown Point shop.
 - [Check Engine Light Diagnostics](https://www.rcompleteautocare.com/services/check-engine-light): Same-day check engine light diagnosis in Crown Point, IN. Full module scan and root cause investigation — not just code clearing — with findings explained before any repair is authorized.

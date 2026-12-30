@@ -1,14 +1,27 @@
 // Usage: node scripts/seo-audit.mjs
 // Override target: BASE_URL=http://localhost:3000 node scripts/seo-audit.mjs
 import * as cheerio from 'cheerio';
+import { readFileSync } from 'node:fs';
 
 const BASE_URL = (process.env.BASE_URL || 'https://www.rcompleteautocare.com').replace(/\/$/, '');
 // Local production-mode builds intentionally suppress indexing and live integrations.
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(BASE_URL).hostname);
 const CANONICAL_HOST = 'https://www.rcompleteautocare.com';
 
+function inventoryAuditPaths() {
+  const text = readFileSync(new URL('../data/inventory.ts', import.meta.url), 'utf8');
+  const blocks = text.split(/slug:\s*"/).slice(1);
+  const paths = ['/inventory'];
+  for (const block of blocks) {
+    const slug = block.slice(0, block.indexOf('"'));
+    const status = (block.match(/status:\s*"([^"]+)"/) || [])[1];
+    if (status === 'available' || status === 'reserved') paths.push(`/inventory/${slug}`);
+  }
+  return paths;
+}
+
 const PATHS = [
-  '/', '/about', '/contact', '/financing', '/inventory', '/inventory/2017-honda-civic-lx',
+  '/', '/about', '/contact', '/financing', ...inventoryAuditPaths(),
   '/services/diagnostics', '/services/check-engine-light', '/services/electrical-diagnostics',
   '/services/no-start-diagnostics', '/services/engine-repair', '/services/transmission-repair',
   '/services/brake-repair', '/services/suspension-steering', '/services/oil-change-maintenance',

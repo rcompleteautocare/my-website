@@ -1,28 +1,41 @@
 import WebPageSchema from "@/app/components/WebPageSchema";
 import InventoryDescription from "@/app/components/InventoryDescription";
+import InventoryLeadForm from "@/app/components/InventoryLeadForm";
+import InventoryShopLinks from "@/app/components/InventoryShopLinks";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
-import { SITE_URL, socialMetadata } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo";
 import {
-  INVENTORY,
+  AS_IS_DISCLOSURE,
+  PAYMENT_DISCLOSURE,
+  PRICE_DISCLOSURE,
   SHOP_ADDRESS,
   SHOP_PHONE_DISPLAY,
+  SHOP_PHONE_SMS,
   SHOP_PHONE_TEL,
   formatPrice,
-  getVehicle,
+  publicVehicle,
+  staticVehicleSlugs,
   vehiclePath,
   vehicleTitle,
+  vinDisplay,
   type InventoryVehicle,
 } from "@/data/inventory";
+import { coverPhoto, photosFor } from "@/lib/inventory-photos";
+import {
+  dealerJsonLd,
+  inventoryBreadcrumbJsonLd,
+  vehicleJsonLd,
+} from "@/lib/inventory-schema";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return INVENTORY.map((vehicle) => ({ slug: vehicle.slug }));
+  return staticVehicleSlugs();
 }
 
 function pageTitle(vehicle: InventoryVehicle): string {
@@ -38,7 +51,7 @@ function pageDescription(vehicle: InventoryVehicle): string {
   if (vehicle.status === "sold") {
     return `${name} is sold at R Complete Auto Care in Crown Point, IN. See current inventory or call ${SHOP_PHONE_DISPLAY}.`;
   }
-  return `${name} for sale in Crown Point, IN. ${formatPrice(vehicle.price)}. ${vehicle.mileageNote}. Call ${SHOP_PHONE_DISPLAY}.`;
+  return `${vehicleTitle(vehicle)} for sale in Crown Point, IN. ${formatPrice(vehicle.price)} plus tax, title, plates. ${vehicle.mileageNote}. ${SHOP_PHONE_DISPLAY}.`;
 }
 
 export async function generateMetadata({
@@ -47,54 +60,25 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const vehicle = getVehicle(slug);
+  const vehicle = publicVehicle(slug);
   if (!vehicle) return {};
   const title = pageTitle(vehicle);
   const description = pageDescription(vehicle);
   const path = vehiclePath(vehicle);
+  const photo = coverPhoto(vehicle);
   return {
     title,
     description,
     alternates: { canonical: path },
-    ...socialMetadata({ title, description, path }),
+    ...socialMetadata({
+      title,
+      description,
+      path,
+      image: photo
+        ? { url: photo.src, width: photo.width, height: photo.height, alt: photo.alt }
+        : undefined,
+    }),
     robots: vehicle.status === "sold" ? { index: false, follow: true } : publicRobots,
-  };
-}
-
-function vehicleJsonLd(vehicle: InventoryVehicle) {
-  const url = `${SITE_URL}${vehiclePath(vehicle)}`;
-  return {
-    "@context": "https://schema.org",
-    "@type": ["Car", "Vehicle"],
-    "@id": `${url}#vehicle`,
-    name: `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`,
-    url,
-    image: vehicle.photos.map((photo) => `${SITE_URL}${photo.src}`),
-    brand: { "@type": "Brand", name: vehicle.make },
-    model: vehicle.model,
-    vehicleModelDate: String(vehicle.year),
-    vehicleConfiguration: vehicle.trim,
-    bodyType: vehicle.bodyStyle,
-    color: vehicle.color,
-    vehicleTransmission: vehicle.transmission,
-    fuelType: vehicle.fuel,
-    mileageFromOdometer: {
-      "@type": "QuantitativeValue",
-      value: vehicle.trueMileageApprox,
-      unitCode: "SMI",
-    },
-    description: vehicle.description,
-    sku: vehicle.stock,
-    offers: {
-      "@type": "Offer",
-      price: vehicle.price,
-      priceCurrency: "USD",
-      availability:
-        vehicle.status === "sold" ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-      itemCondition: "https://schema.org/UsedCondition",
-      url,
-      seller: { "@id": `${SITE_URL}/#business` },
-    },
   };
 }
 
@@ -104,9 +88,10 @@ export default async function InventoryVehiclePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const vehicle = getVehicle(slug);
+  const vehicle = publicVehicle(slug);
   if (!vehicle) notFound();
 
+  const photos = photosFor(vehicle);
   const name = vehicleTitle(vehicle);
   const sold = vehicle.status === "sold";
   const path = vehiclePath(vehicle);
@@ -118,19 +103,31 @@ export default async function InventoryVehiclePage({
     ["Body", vehicle.bodyStyle],
     ["Color", vehicle.color],
     ["Transmission", vehicle.transmission],
+    ...(vehicle.drivetrain ? [["Drivetrain", vehicle.drivetrain] as [string, string]] : []),
     ["Fuel", vehicle.fuel],
     ["Stock", vehicle.stock],
-    ["VIN", vehicle.vinDisplay],
+    ["VIN", vinDisplay(vehicle)],
     ["Mileage", vehicle.mileageNote],
+    ...(vehicle.titleStatus ? [["Title", vehicle.titleStatus] as [string, string]] : []),
   ];
 
   return (
     <div style={{ color: "#1a1a1a" }}>
-      <WebPageSchema path={path} name={pageTitle(vehicle)} dateModified="2026-12-29" />
+      <WebPageSchema path={path} name={pageTitle(vehicle)} dateModified={vehicle.updatedAt} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(vehicleJsonLd(vehicle)).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(vehicleJsonLd(vehicle, photos)).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(dealerJsonLd()).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(inventoryBreadcrumbJsonLd(vehicle)).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -158,12 +155,17 @@ export default async function InventoryVehiclePage({
               SOLD
             </p>
           )}
+          {vehicle.status === "reserved" && (
+            <p style={{ color: "#f1626f", fontWeight: 800, margin: "0 0 12px" }}>RESERVED</p>
+          )}
           <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
             {name} {vehicle.bodyStyle}
           </h1>
-          <p style={{ fontSize: "32px", fontWeight: "bold", color: "#fff", margin: "0 0 12px" }}>
+          <p style={{ fontSize: "32px", fontWeight: "bold", color: "#fff", margin: "0 0 8px" }}>
             {formatPrice(vehicle.price)}
           </p>
+          <p style={{ color: "#ccc", margin: "0 0 12px", lineHeight: 1.5 }}>{PRICE_DISCLOSURE}</p>
+          <p style={{ color: "#f1626f", fontWeight: 800, margin: "0 0 12px" }}>{AS_IS_DISCLOSURE}</p>
           <p className="speakable" style={{ fontSize: "18px", fontWeight: 700, color: "#f1626f", margin: "0 0 20px", lineHeight: 1.5 }}>
             {vehicle.mileageNote}
           </p>
@@ -177,15 +179,33 @@ export default async function InventoryVehiclePage({
             </p>
           ) : (
             <p style={{ color: "#ccc", maxWidth: "640px", lineHeight: 1.7, marginBottom: "20px" }}>
-              Shown by appointment at {SHOP_ADDRESS}. Call to schedule a test drive.
+              Shown by appointment at {SHOP_ADDRESS}. Call or text to schedule a test drive.
             </p>
           )}
-          <a
-            href={SHOP_PHONE_TEL}
-            style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px", display: "inline-block" }}
-          >
-            <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call {SHOP_PHONE_DISPLAY}
-          </a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+            <a
+              href={SHOP_PHONE_TEL}
+              style={{ background: "#c92f3b", color: "#fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px", display: "inline-block" }}
+            >
+              <Phone aria-hidden="true" size={18} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> Call {SHOP_PHONE_DISPLAY}
+            </a>
+            {!sold && (
+              <>
+                <a
+                  href={SHOP_PHONE_SMS}
+                  style={{ background: "#fff", color: "#1a1a1a", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px", display: "inline-block" }}
+                >
+                  Text us
+                </a>
+                <a
+                  href="#inquire"
+                  style={{ background: "transparent", color: "#fff", border: "1px solid #fff", padding: "14px 32px", borderRadius: "6px", fontWeight: "bold", textDecoration: "none", fontSize: "18px", display: "inline-block" }}
+                >
+                  Test drive
+                </a>
+              </>
+            )}
+          </div>
           <p style={{ color: "#aaa", fontSize: "13px", marginTop: "16px" }}>
             <MapPin aria-hidden="true" size={14} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> {SHOP_ADDRESS}
           </p>
@@ -195,7 +215,7 @@ export default async function InventoryVehiclePage({
       <section style={{ padding: "40px 24px", maxWidth: "960px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Photos</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px", alignItems: "start" }}>
-          {vehicle.photos.map((photo, index) => (
+          {photos.map((photo, index) => (
             <figure key={photo.src} style={{ margin: 0, background: "#f0f0f0", borderRadius: "8px", overflow: "hidden" }}>
               <Image
                 src={photo.src}
@@ -227,16 +247,39 @@ export default async function InventoryVehiclePage({
               <dt style={{ fontSize: "12px", color: "#666", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>
                 {label}
               </dt>
-              <dd style={{ margin: "4px 0 0", fontWeight: label === "Mileage" ? 700 : 500 }}>{value}</dd>
+              <dd style={{ margin: "4px 0 0", fontWeight: label === "Mileage" || label === "VIN" ? 700 : 500 }}>{value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
+      {vehicle.reconditioning && vehicle.reconditioning.length > 0 && (
+        <section style={{ padding: "0 24px 40px", maxWidth: "960px", margin: "0 auto" }}>
+          <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Inspected and reconditioned by our in-house shop</h2>
+          <ul style={{ lineHeight: 1.75, paddingLeft: 22, margin: 0 }}>
+            {vehicle.reconditioning.map((item) => (
+              <li key={item} style={{ marginBottom: 8 }}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section style={{ padding: "0 24px 40px", maxWidth: "960px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Description</h2>
         <InventoryDescription text={vehicle.description} />
       </section>
+
+      {!sold && (
+        <section id="inquire" style={{ padding: "0 24px 48px", maxWidth: "640px", margin: "0 auto" }}>
+          <h2 style={{ fontSize: "28px", marginBottom: "12px" }}>Ask about this car or schedule a test drive</h2>
+          <p style={{ lineHeight: 1.7, marginBottom: "20px" }}>
+            {AS_IS_DISCLOSURE} {PRICE_DISCLOSURE} {PAYMENT_DISCLOSURE}
+          </p>
+          <InventoryLeadForm kind="inquiry" stock={vehicle.stock} vehicleName={`${name} ${vehicle.bodyStyle}`} />
+        </section>
+      )}
+
+      <InventoryShopLinks />
 
       <section style={{ background: "#f9f9f9", padding: "40px 24px", textAlign: "center" }}>
         <h2 style={{ fontSize: "24px", marginBottom: "12px" }}>
@@ -245,7 +288,7 @@ export default async function InventoryVehiclePage({
         <p style={{ maxWidth: "560px", margin: "0 auto 20px", lineHeight: 1.7 }}>
           {sold
             ? `See current inventory or call ${SHOP_PHONE_DISPLAY}.`
-            : `Cash or buyer's outside bank/credit union financing only. Shown by appointment at ${SHOP_ADDRESS}.`}
+            : `${PAYMENT_DISCLOSURE} Shown by appointment at ${SHOP_ADDRESS}.`}
         </p>
         <a
           href={SHOP_PHONE_TEL}

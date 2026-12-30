@@ -189,6 +189,10 @@ export default function TransmissionRepair() {
       </section>
 
 
+      <p style={{ maxWidth: "800px", margin: "0 auto", padding: "0 24px 24px", lineHeight: 1.7 }}>
+        Looking at a used car? See <Link href="/inventory" style={{ color: "#c92f3b", fontWeight: 700 }}>vehicles for sale</Link> inspected and reconditioned in our shop.
+      </p>
+
       <RelatedServices slug="transmission-repair" />
       <ServicePageExtras slug="transmission-repair" />
 

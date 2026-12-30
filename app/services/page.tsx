@@ -131,6 +131,14 @@ export default function ServicesIndex() {
         </div>
       </section>
 
+      <section style={{ padding: "0 24px 40px", maxWidth: "960px", margin: "0 auto" }}>
+        <h2 style={{ fontSize: "28px", marginBottom: "8px" }}>Used cars for sale</h2>
+        <p style={{ fontSize: "15px", color: "#555", lineHeight: 1.6, marginBottom: "12px" }}>
+          The same shop that inspects and repairs customer vehicles also lists used cars for sale. See current inventory, or book a pre-purchase inspection if you are buying elsewhere.
+        </p>
+        <Link href="/inventory" style={{ color: "#c92f3b", fontWeight: 700 }}>View used cars for sale →</Link>
+      </section>
+
       <section style={{ padding: "0 24px 60px", maxWidth: "960px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "8px" }}>Vehicle Makes We Service</h2>
         <p style={{ fontSize: "15px", color: "#555", lineHeight: 1.6, marginBottom: "20px" }}>
