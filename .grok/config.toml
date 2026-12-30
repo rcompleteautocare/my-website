@@ -1,0 +1,17 @@
+
+# grok-god-mode: safe commands run without a prompt, dangerous ones never run.
+[permission]
+rules = [
+  { action = "allow", tool = "bash", pattern = "python3 .grok/god-mode/godmode.py *" },
+  { action = "allow", tool = "bash", pattern = "git status*" },
+  { action = "allow", tool = "bash", pattern = "git diff*" },
+  { action = "allow", tool = "bash", pattern = "git log*" },
+  { action = "allow", tool = "bash", pattern = "git rev-parse*" },
+  { action = "allow", tool = "bash", pattern = "git push origin *" },
+  { action = "allow", tool = "bash", pattern = "gh pr create*" },
+  { action = "deny",  tool = "bash", pattern = "git push --force*" },
+  { action = "deny",  tool = "bash", pattern = "git push * --delete*" },
+  { action = "deny",  tool = "bash", pattern = "git push * -d *" },
+  { action = "deny",  tool = "bash", pattern = "rm -rf /*" },
+  { action = "deny",  tool = "bash", pattern = "rm -rf ~*" },
+]
