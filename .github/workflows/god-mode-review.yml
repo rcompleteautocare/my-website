@@ -1,6 +1,7 @@
 # grok-god-mode: every pull request gets a review from Grok Build in CI, using the
 # repo's learned checks. Add an XAI_API_KEY secret (Settings > Secrets > Actions).
-# If the secret is missing, both jobs skip instead of failing.
+# If the secret is missing, later jobs skip instead of failing.
+# secrets cannot be used in job-level if expressions, so a gate job checks first.
 name: god-mode review
 
 on:
@@ -15,8 +16,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gate:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    outputs:
+      has_key: ${{ steps.check.outputs.has_key }}
+    steps:
+      - name: Check for XAI_API_KEY
+        id: check
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          if [ -z "$XAI_API_KEY" ]; then
+            echo "XAI_API_KEY is not set; skipping god mode review."
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
   review:
-    if: github.event.pull_request.draft == false && secrets.XAI_API_KEY != ''
+    needs: gate
+    if: needs.gate.outputs.has_key == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -53,8 +73,8 @@ jobs:
           path: review.md
 
   comment:
-    needs: review
-    if: github.event.pull_request.draft == false && secrets.XAI_API_KEY != ''
+    needs: [gate, review]
+    if: needs.gate.outputs.has_key == 'true'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
