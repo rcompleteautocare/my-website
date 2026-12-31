@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified: "2026-12-30", changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/book`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/book`, lastModified: "2026-12-31", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/inspection-checklist`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/financing`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/fleet-services`, lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.7 },
