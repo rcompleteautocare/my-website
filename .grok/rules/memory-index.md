@@ -6,5 +6,6 @@ the notes it returns. Open a file below only when its line matters to the task.
 ## Decisions (1)
 - Agent memory lives in the repo under .grok/memory → `.grok/memory/decisions/memory-lives-in-the-repo.md`
 
-## Gotchas (1)
+## Gotchas (2)
+- Preview builds disable the Tekmetric iframe → `.grok/memory/gotchas/preview-builds-disable-the-tekmetric-iframe.md`
 - Read-only workflow agents cannot run commands, git included → `.grok/memory/gotchas/workflow-agents-readonly.md`

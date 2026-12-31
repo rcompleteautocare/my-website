@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { RATING } from "@/lib/rating";
 import BookButton from "@/components/BookButton";
 import { SAME_DAY_COPY } from "@/lib/business";
@@ -27,6 +28,8 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesMenuRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname() || "/";
+  const bookingPage = pathname === "/book";
 
   useEffect(() => {
     if (!servicesOpen) return;
@@ -60,15 +63,19 @@ export default function Nav() {
           .site-logo { width: 104px !important; height: 45px !important; }
           .trust-bar { gap: 14px !important; padding: 6px 12px !important; font-size: 12px !important; }
           .trust-bar-extra { display: none !important; }
+          .top-phone-link { min-height: 44px !important; min-width: 44px !important; padding: 10px 12px !important; }
+          .utility-bar { padding: 0 8px !important; }
+          .utility-bar.booking-compact,
+          .trust-bar.booking-compact { display: none !important; }
         }
         @media (min-width: 1001px) {
           .mobile-menu { display: none !important; }
         }
       `}</style>
       {/* Top utility bar */}
-      <div style={{ background: "#1a1a1a", color: "#fff", textAlign: "center", padding: "8px", fontSize: "13px" }}>
-        Mon–Fri 8am–6pm &nbsp;|&nbsp; Sat 8am–2pm &nbsp;|&nbsp;
-        <a href="tel:2192622711" style={{ color: "#f1626f", fontWeight: "bold", marginLeft: "8px" }}>(219) 262-2711</a>
+      <div className={`utility-bar${bookingPage ? " booking-compact" : ""}`} style={{ background: "#1a1a1a", color: "#fff", textAlign: "center", padding: "4px 8px", fontSize: "13px", display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "4px 8px" }}>
+        <span>Mon–Fri 8am–6pm &nbsp;|&nbsp; Sat 8am–2pm</span>
+        <a className="top-phone-link" href="tel:2192622711" style={{ color: "#f1626f", fontWeight: "bold", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 44, minWidth: 44, padding: "8px 10px", textDecoration: "none" }}>(219) 262-2711</a>
       </div>
 
       {/* Main header */}
@@ -176,7 +183,7 @@ export default function Nav() {
       )}
 
       {/* Trust Bar */}
-      <div className="trust-bar" style={{
+      <div className={`trust-bar${bookingPage ? " booking-compact" : ""}`} style={{
         background: "#c92f3b",
         color: "#fff",
         textAlign: "center",

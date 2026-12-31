@@ -43,9 +43,9 @@ export default function BookPage() {
     <section className={styles.intro}>
       <span className={styles.eyebrow}>Schedule service online</span>
       <h1>Book Your Appointment</h1>
-      <p>Choose a service and a time that works for you. Your appointment goes straight onto our shop schedule, and we’ll confirm by text and email.</p>
+      <p>Pick a service and time. Have your phone ready for a text verification code.</p>
     </section>
-    <section className={styles.bookingCard} style={{ marginTop: 20 }} aria-label="Online appointment scheduler">{productionBuild ? <TekmetricBooking /> : (
+    <section className={styles.bookingCard} aria-label="Online appointment scheduler">{productionBuild ? <TekmetricBooking /> : (
       <button type="button" disabled>Preview only — online booking disabled</button>
     )}</section>
     <div className={styles.hours} style={{ justifyContent: 'center', margin: '0 auto 28px' }}><strong>Shop hours</strong><span>Mon–Fri 8am–6pm</span><span>Sat 8am–2pm</span><span>Sunday closed</span></div>

@@ -10,6 +10,7 @@ import {
   CarFront,
   CheckCircle2,
   ClipboardCheck,
+  Droplets,
   Gauge,
   MapPin,
   Phone,
@@ -58,8 +59,14 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    title: "Check Engine & Electrical",
-    description: "Warning lights, wiring faults, batteries, sensors, and no-start problems.",
+    title: "Oil Change & Maintenance",
+    description: "Conventional or synthetic oil matched to your vehicle. We confirm the price with you before the work starts.",
+    href: "/services/oil-change-maintenance",
+    icon: Droplets,
+  },
+  {
+    title: "Diagnostics",
+    description: "Check-engine lights, electrical faults, and no-start problems. Most diagnostics are completed the same day.",
     href: "/services/diagnostics",
     icon: ScanSearch,
   },
@@ -117,11 +124,6 @@ export default function Home() {
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Your local Crown Point shop</p>
           <h1>Auto repair in Crown Point, IN that finds the real problem first.</h1>
-          <p className={`${styles.heroCopy} speakable`}>
-            R Complete Auto Care is a diagnostic-first auto repair shop at 1305 E Summit St, Crown
-            Point, IN 46307. We test before replacing parts, give you a clear estimate, and start
-            no repair until you approve it. Call (219) 262-2711.
-          </p>
           <div className={styles.heroActions}>
             <BookButton className={styles.primaryButton}>
               <CalendarDays aria-hidden="true" size={20} /> Schedule Service Online
@@ -130,6 +132,10 @@ export default function Home() {
               <Phone aria-hidden="true" size={20} /> (219) 262-2711
             </a>
           </div>
+          <p className={`${styles.heroCopy} speakable`}>
+            Diagnostic-first auto repair at 1305 E Summit St, Crown Point. We test first, confirm
+            the price with you, and start no repair until you approve it.
+          </p>
           <div className={styles.heroProof} aria-label="Why drivers choose R Complete Auto Care">
             <span><Star aria-hidden="true" size={17} fill="currentColor" /><strong>{RATING} Google Rating</strong><small>{REVIEW_COUNT}+ Google reviews</small></span>
             <span><ShieldCheck aria-hidden="true" size={18} /><strong>Extended Warranty</strong><small>Claims accepted</small></span>
@@ -143,7 +149,49 @@ export default function Home() {
         </div>
       </section>
 
-      <ForSaleNow />
+      <section className={styles.section} aria-labelledby="home-services-heading">
+        <div className={styles.sectionHeading}>
+          <p className={styles.kicker}>Most-requested services</p>
+          <h2 id="home-services-heading">Start with the problem you need solved.</h2>
+          <p>Oil changes, diagnostics, brakes, and major repairs. We confirm the price with you before any work begins, and no repair starts without your approval.</p>
+        </div>
+        <div className={styles.serviceGrid}>
+          {services.map(({ title, description, href, icon: Icon }) => (
+            <Link className={styles.serviceCard} href={href} key={title}>
+              <span className={styles.iconBox}><Icon aria-hidden="true" size={25} /></span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span className={styles.textLink}>Explore services <ArrowRight aria-hidden="true" size={17} /></span>
+            </Link>
+          ))}
+        </div>
+        <div className={styles.centeredLink}>
+          <Link href="/services">View all auto repair services <ArrowRight aria-hidden="true" size={17} /></Link>
+        </div>
+      </section>
+
+      <section className={`${styles.photoFeature} ${styles.photoFeatureFirst}`} aria-labelledby="visit-shop-heading">
+        <div className={styles.photoFrame}>
+          <Image
+            src="/images/building-exterior-1200x800.webp"
+            alt="Exterior of R Complete Auto Care auto repair shop in Crown Point, Indiana"
+            width={1200}
+            height={800}
+            sizes="(max-width: 800px) 100vw, 930px"
+            quality={70}
+            className={styles.featureImage}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+          />
+        </div>
+        <div className={styles.photoCopy}>
+          <p className={styles.kicker}>Your local Crown Point shop</p>
+          <h2 id="visit-shop-heading">Visit R Complete Auto Care</h2>
+          <p>Our modern Crown Point facility provides diagnostic-first auto repair using professional equipment, experienced ASE-certified technicians, and transparent service from start to finish.</p>
+          <BookButton className={styles.photoButton}>
+            <CalendarDays aria-hidden="true" size={19} /> Book Appointment
+          </BookButton>
+        </div>
+      </section>
 
       <section className={styles.emergencySection} aria-labelledby="emergency-heading">
         <div className={styles.emergencyHeader}>
@@ -163,30 +211,6 @@ export default function Home() {
               <ArrowRight aria-hidden="true" size={17} />
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section className={`${styles.photoFeature} ${styles.photoFeatureFirst}`} aria-labelledby="visit-shop-heading">
-        <div className={styles.photoFrame}>
-          <Image
-            src="/images/building-exterior-1200x800.webp"
-            alt="Exterior of R Complete Auto Care auto repair shop in Crown Point, Indiana"
-            width={1200}
-            height={800}
-            sizes="(max-width: 800px) 100vw, 930px"
-            quality={70}
-            loading="lazy"
-            className={styles.featureImage}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
-          />
-        </div>
-        <div className={styles.photoCopy}>
-          <p className={styles.kicker}>Your local Crown Point shop</p>
-          <h2 id="visit-shop-heading">Visit R Complete Auto Care</h2>
-          <p>Our modern Crown Point facility provides diagnostic-first auto repair using professional equipment, experienced ASE-certified technicians, and transparent service from start to finish.</p>
-          <BookButton className={styles.photoButton}>
-            <CalendarDays aria-hidden="true" size={19} /> Book Appointment
-          </BookButton>
         </div>
       </section>
 
@@ -256,27 +280,6 @@ export default function Home() {
         <article><UserRoundCheck aria-hidden="true" /><strong>ASE-Certified</strong><span>Technicians</span></article>
         <article><ScanSearch aria-hidden="true" /><strong>{SAME_DAY_COPY}</strong></article>
         <article><ClipboardCheck aria-hidden="true" /><strong>Processed Daily</strong><span>Extended Warranty Claims</span></article>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHeading}>
-          <p className={styles.kicker}>Most-requested services</p>
-          <h2>Start with the problem you need solved.</h2>
-          <p>From warning lights to major repairs, every recommendation begins with testing.</p>
-        </div>
-        <div className={styles.serviceGrid}>
-          {services.map(({ title, description, href, icon: Icon }) => (
-            <Link className={styles.serviceCard} href={href} key={title}>
-              <span className={styles.iconBox}><Icon aria-hidden="true" size={25} /></span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <span className={styles.textLink}>Explore services <ArrowRight aria-hidden="true" size={17} /></span>
-            </Link>
-          ))}
-        </div>
-        <div className={styles.centeredLink}>
-          <Link href="/services">View all auto repair services <ArrowRight aria-hidden="true" size={17} /></Link>
-        </div>
       </section>
 
       <section className={styles.processSection}>
@@ -395,6 +398,8 @@ export default function Home() {
       </section>
 
       <FinancingPlaceholder />
+
+      <ForSaleNow />
 
       <section aria-label="Vehicles we service" style={{ maxWidth: "1100px", margin: "0 auto", padding: "56px 24px 0" }}>
         <VehicleLinks area="Northwest Indiana" />
