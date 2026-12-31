@@ -142,6 +142,7 @@ export function inventoryBreadcrumbJsonLd(vehicle?: InventoryVehicle) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    name: vehicle ? `${vehicleTitle(vehicle)} breadcrumbs` : "Used Cars breadcrumbs",
     itemListElement: items,
   };
 }
