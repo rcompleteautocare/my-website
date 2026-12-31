@@ -6,7 +6,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 104px 24px 96px;
+  padding: 56px 24px 48px;
   color: #fff;
   background:
     radial-gradient(circle at 78% 20%, rgba(230, 57, 70, .2), transparent 34%),
@@ -52,10 +52,10 @@
 
 .heroCopy {
   max-width: 660px;
-  margin: 28px auto 0;
+  margin: 20px auto 0;
   color: #d0d0d0;
-  font-size: clamp(18px, 2vw, 21px);
-  line-height: 1.65;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.55;
 }
 
 .heroActions {
@@ -63,7 +63,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 34px;
+  margin-top: 22px;
 }
 
 .primaryButton,
@@ -290,8 +290,12 @@
 .serviceGrid,
 .whyGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
+}
+
+.whyGrid {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .serviceCard {
@@ -393,8 +397,14 @@
   .heroProof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heroProof > span:nth-child(odd) { border-left: 0; }
   .heroProof > span:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .12); }
-  .hero { padding: 72px 20px 68px; }
-  .hero h1 { font-size: clamp(38px, 12vw, 54px) !important; }
+  .hero { padding: 28px 20px 32px; }
+  .hero h1 { font-size: clamp(30px, 8.4vw, 40px) !important; }
+  .heroCopy { margin-top: 16px; font-size: 16px; }
+  .heroActions { margin-top: 18px; }
+  .heroProof { margin-top: 22px; }
+  .heroDetails { margin-top: 16px; }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+  .sectionHeading { margin-bottom: 24px; }
   .serviceGrid,
   .whyGrid,
   .processSection,
@@ -416,22 +426,25 @@
   .processSection { gap: 44px; }
   .warrantySection { gap: 34px; }
   .storyCard { gap: 34px; padding: 36px 28px; }
-  .section,
   .faqSection,
   .processSection,
   .storySection { padding-top: 72px; padding-bottom: 72px; }
-  .photoFeature { padding-top: 72px; padding-bottom: 72px; }
+  .photoFeature { padding-top: 40px; padding-bottom: 40px; }
+  .photoFeatureFirst { padding-top: 28px; padding-bottom: 28px; }
   .dviSection { padding-top: 72px; padding-bottom: 72px; }
 }
 
 @media (max-width: 520px) {
+  .heroProof,
+  .heroDetails { display: none; }
   .heroActions { flex-direction: column; }
   .primaryButton,
   .secondaryButton { width: 100%; }
   .heroDetails { flex-direction: column; }
   .heroProof { grid-template-columns: 1fr; }
   .heroProof > span + span { border-top: 1px solid rgba(255, 255, 255, .12); border-left: 0; }
-  .serviceCard { padding: 24px; }
+  .serviceCard { padding: 18px; }
+  .iconBox { margin-bottom: 12px; }
   .emergencyHeader { flex-direction: column; }
   .emergencyCall { width: 100%; justify-content: center; }
   .emergencyGrid,

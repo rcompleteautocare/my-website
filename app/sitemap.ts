@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   const core: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: "2026-12-30", changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl, lastModified: "2026-12-31", changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/book`, lastModified: "2026-12-31", changeFrequency: "monthly", priority: 0.9 },

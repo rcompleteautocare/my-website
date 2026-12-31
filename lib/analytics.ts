@@ -46,7 +46,7 @@ function referralParams() {
 
 export function trackEvent(name: string, params: EventParams = {}) {
   if (!productionBuild || typeof window === 'undefined') return
-  const booking = ['book_appointment_click', 'booking_start', 'booking_complete'].includes(name)
+  const booking = ['book_appointment_click', 'booking_scheduler_load', 'booking_start', 'booking_complete'].includes(name)
   window.gtag?.('event', name, booking ? { ...params, ...referralParams() } : params)
 }
 

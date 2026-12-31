@@ -7,9 +7,10 @@ import {
   tekmetricBookingEmbedUrl,
 } from '@/lib/booking'
 import { trackEvent } from '@/lib/analytics'
+import styles from '../scheduling.module.css'
 
 const SCHEDULER_TITLE = 'Online appointment scheduler'
-const FRAME_HEIGHT = 'min(860px, calc(100svh - 24px))'
+const LOAD_TIMEOUT_MS = 10000
 
 function subscribeToLocation() {
   return () => {}
@@ -29,10 +30,19 @@ function clientEmbedUrl() {
 export default function TekmetricBooking() {
   const embedUrl = useSyncExternalStore(subscribeToLocation, clientEmbedUrl, () => null)
   const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [closed, setClosed] = useState(false)
   const [frameKey, setFrameKey] = useState(0)
+  const loadTracked = useRef(false)
   const startTracked = useRef(false)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
   const fallbackButtonRef = useRef<HTMLButtonElement>(null)
+
+  const trackLoad = useCallback(() => {
+    if (loadTracked.current) return
+    loadTracked.current = true
+    trackEvent('booking_scheduler_load', { provider: 'tekmetric' })
+  }, [])
 
   const trackStart = useCallback(() => {
     if (startTracked.current) return
@@ -40,13 +50,26 @@ export default function TekmetricBooking() {
     trackEvent('booking_start', { provider: 'tekmetric' })
   }, [])
 
-  const openScheduler = useCallback(() => {
+  const resetFrame = useCallback(() => {
     setClosed(false)
     setLoaded(false)
+    setFailed(false)
     setFrameKey((key) => key + 1)
+    loadTracked.current = false
     startTracked.current = false
-    trackStart()
-  }, [trackStart])
+  }, [])
+
+  const openScheduler = useCallback(() => {
+    resetFrame()
+  }, [resetFrame])
+
+  const reloadScheduler = useCallback(() => {
+    const confirmed = window.confirm(
+      'Reload the scheduler? This clears any services or details you already entered.',
+    )
+    if (!confirmed) return
+    resetFrame()
+  }, [resetFrame])
 
   useEffect(() => {
     const receive = (event: MessageEvent) => {
@@ -64,53 +87,51 @@ export default function TekmetricBooking() {
     return () => window.removeEventListener('message', receive)
   }, [])
 
+  // Cross-origin iframes do not bubble clicks. The first time focus moves into
+  // the scheduler is the earliest reliable signal that the visitor started.
+  useEffect(() => {
+    const onBlur = () => {
+      window.setTimeout(() => {
+        if (iframeRef.current && document.activeElement === iframeRef.current) {
+          trackStart()
+        }
+      }, 0)
+    }
+    window.addEventListener('blur', onBlur)
+    return () => window.removeEventListener('blur', onBlur)
+  }, [trackStart])
+
   const showFrame = Boolean(embedUrl) && !closed
+
+  useEffect(() => {
+    if (!showFrame || loaded) return
+    const timer = window.setTimeout(() => setFailed(true), LOAD_TIMEOUT_MS)
+    return () => window.clearTimeout(timer)
+  }, [showFrame, loaded, frameKey])
 
   return (
     <div>
-      <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          maxWidth: 420,
-          margin: '0 auto',
-          height: closed ? 'auto' : FRAME_HEIGHT,
-          minHeight: closed ? 0 : FRAME_HEIGHT,
-          background: '#f0f4ff',
-        }}
-      >
+      <div className={styles.schedulerShell} data-closed={closed ? 'true' : 'false'}>
         {showFrame ? (
           <iframe
+            ref={iframeRef}
             key={frameKey}
             title={SCHEDULER_TITLE}
             src={embedUrl ?? TEKMETRIC_BOOKING_DIRECT_URL}
             allow="geolocation"
             onLoad={() => {
               setLoaded(true)
-              trackStart()
+              setFailed(false)
+              trackLoad()
             }}
-            style={{
-              display: 'block',
-              width: '100%',
-              height: '100%',
-              border: 0,
-              background: '#fff',
-            }}
+            className={styles.schedulerFrame}
           />
         ) : null}
         {!closed && !loaded ? (
-          <p
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'grid',
-              placeItems: 'center',
-              margin: 0,
-              color: '#444',
-              pointerEvents: 'none',
-            }}
-          >
-            Loading the online scheduler…
+          <p className={styles.schedulerStatus}>
+            {failed
+              ? 'The scheduler did not load. Reload it below, open it in a new tab, or call the shop.'
+              : 'Loading the online scheduler…'}
           </p>
         ) : null}
         {closed ? (
@@ -122,57 +143,36 @@ export default function TekmetricBooking() {
           </div>
         ) : null}
       </div>
-      <div style={{ padding: '20px clamp(16px, 4vw, 24px) 28px', textAlign: 'center' }}>
+      <div className={styles.schedulerHelp}>
         {closed ? (
           <button
             ref={fallbackButtonRef}
             type="button"
             onClick={openScheduler}
-            style={{
-              border: 0,
-              borderRadius: 10,
-              padding: '18px clamp(5px, 75px - 2.1875rem, 40px)',
-              maxWidth: '100%',
-              overflowWrap: 'anywhere',
-              background: '#c92f3b',
-              color: '#fff',
-              font: 'inherit',
-              fontSize: '1.15rem',
-              fontWeight: 800,
-              cursor: 'pointer',
-            }}
+            className={styles.schedulerPrimary}
           >
             Book Appointment Online
           </button>
-        ) : (
+        ) : failed ? (
           <button
             ref={fallbackButtonRef}
             type="button"
-            onClick={openScheduler}
-            style={{
-              border: '1px solid #c92f3b',
-              borderRadius: 10,
-              padding: '12px 20px',
-              background: '#fff',
-              color: '#c92f3b',
-              font: 'inherit',
-              fontWeight: 800,
-              cursor: 'pointer',
-            }}
+            onClick={reloadScheduler}
+            className={styles.schedulerReload}
           >
             Reload scheduler
           </button>
-        )}
-        <p style={{ margin: '18px 0 0', fontSize: '.9rem', color: '#666' }}>
-          Scheduler not opening?{' '}
-          <a href={TEKMETRIC_BOOKING_DIRECT_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#c1121f', fontWeight: 700 }}>
-            Open the scheduler
+        ) : null}
+        <p>
+          Need help booking?{' '}
+          <a href={TEKMETRIC_BOOKING_DIRECT_URL} target="_blank" rel="noopener noreferrer">
+            Open the scheduler full screen
           </a>
           {' '}or{' '}
-          <a href="tel:2192622711" style={{ color: '#c1121f', fontWeight: 700 }}>Call (219) 262-2711</a>
+          <a href="tel:2192622711">Call (219) 262-2711</a>
         </p>
         <noscript>
-          <p style={{ margin: '18px 0 0' }}>
+          <p>
             JavaScript is required for the on-page scheduler.{' '}
             <a href={TEKMETRIC_BOOKING_DIRECT_URL}>Open the booking scheduler</a>
             {' '}or call <a href="tel:2192622711">(219) 262-2711</a>.
