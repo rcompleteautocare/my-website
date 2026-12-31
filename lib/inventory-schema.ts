@@ -128,15 +128,15 @@ export function inventoryItemListJsonLd(vehicles: InventoryVehicle[]) {
 
 export function inventoryBreadcrumbJsonLd(vehicle?: InventoryVehicle) {
   const items = [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Used Cars", item: `${SITE_URL}/inventory` },
+    { "@type": "ListItem", position: 1, name: "Home", item: { "@id": SITE_URL } },
+    { "@type": "ListItem", position: 2, name: "Used Cars", item: { "@id": `${SITE_URL}/inventory` } },
   ];
   if (vehicle) {
     items.push({
       "@type": "ListItem",
       position: 3,
       name: vehicleTitle(vehicle),
-      item: `${SITE_URL}${vehiclePath(vehicle)}`,
+      item: { "@id": `${SITE_URL}${vehiclePath(vehicle)}` },
     });
   }
   return {

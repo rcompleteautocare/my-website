@@ -43,7 +43,7 @@ function pageTitle(vehicle: InventoryVehicle): string {
   if (vehicle.status === "sold") {
     return `${vehicleTitle(vehicle)} ${price} SOLD | Crown Point, IN`;
   }
-  return `${vehicleTitle(vehicle)} ${price} | Crown Point, IN`;
+  return `Used ${vehicleTitle(vehicle)} for Sale in Crown Point, IN | ${price}`;
 }
 
 function pageDescription(vehicle: InventoryVehicle): string {
@@ -159,7 +159,7 @@ export default async function InventoryVehiclePage({
             <p style={{ color: "#f1626f", fontWeight: 800, margin: "0 0 12px" }}>RESERVED</p>
           )}
           <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
-            {name} {vehicle.bodyStyle}
+            {sold ? `${name} ${vehicle.bodyStyle} — SOLD` : `Used ${name} for Sale in Crown Point, IN | ${formatPrice(vehicle.price)}`}
           </h1>
           <p style={{ fontSize: "32px", fontWeight: "bold", color: "#fff", margin: "0 0 8px" }}>
             {formatPrice(vehicle.price)}
