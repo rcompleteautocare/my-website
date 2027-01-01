@@ -3,4 +3,5 @@
 Each rule below came from a real mistake in this project that happened more than once.
 Follow them. Change one by editing its lesson file in .grok/memory/lessons/.
 
-- (none yet: a lesson becomes a rule after it shows up twice)
+- Keep npm test as node --test scripts/*.test.mjs; CI is Node 20 and switching the default test command to tsx breaks existing .mjs named ESM imports. (seen 2x)
+- Verify Tekmetric /book with a production-like build: RC_LIVE_BUILD is 1 only when VERCEL_ENV=production, and preview or local builds disable the iframe. (seen 2x)
