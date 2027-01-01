@@ -43,6 +43,9 @@ function pageTitle(vehicle: InventoryVehicle): string {
   if (vehicle.status === "sold") {
     return `${vehicleTitle(vehicle)} ${price} SOLD | Crown Point, IN`;
   }
+  if (vehicle.status === "reserved") {
+    return `${vehicleTitle(vehicle)} ${price} RESERVED | Crown Point, IN`;
+  }
   return `Used ${vehicleTitle(vehicle)} for Sale in Crown Point, IN | ${price}`;
 }
 
@@ -50,6 +53,9 @@ function pageDescription(vehicle: InventoryVehicle): string {
   const name = `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
   if (vehicle.status === "sold") {
     return `${name} is sold at R Complete Auto Care in Crown Point, IN. See current inventory or call ${SHOP_PHONE_DISPLAY}.`;
+  }
+  if (vehicle.status === "reserved") {
+    return `${name} is reserved at R Complete Auto Care in Crown Point, IN. ${formatPrice(vehicle.price)} plus tax, title, plates. ${vehicle.mileageNote}. Call ${SHOP_PHONE_DISPLAY} about current inventory.`;
   }
   return `Used ${vehicleTitle(vehicle)} for sale in Crown Point, IN. ${formatPrice(vehicle.price)} plus tax, title, plates. ${vehicle.mileageNote}. ${SHOP_PHONE_DISPLAY}.`;
 }
@@ -159,7 +165,7 @@ export default async function InventoryVehiclePage({
             <p style={{ color: "#f1626f", fontWeight: 800, margin: "0 0 12px" }}>RESERVED</p>
           )}
           <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
-            {sold ? `${name} ${vehicle.bodyStyle}` : pageTitle(vehicle)}
+            {vehicle.status === "sold" || vehicle.status === "reserved" ? `${name} ${vehicle.bodyStyle}` : pageTitle(vehicle)}
           </h1>
           <p style={{ fontSize: "32px", fontWeight: "bold", color: "#fff", margin: "0 0 8px" }}>
             {formatPrice(vehicle.price)}
