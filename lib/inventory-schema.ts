@@ -5,6 +5,8 @@ import {
   SHOP_PHONE_DISPLAY,
   formatPrice,
   isTmuOdometer,
+  showsMileageOnlyInDescription,
+  vehicleDescription,
   vehiclePath,
   vehicleTitle,
   vinDisplay,
@@ -39,10 +41,13 @@ export function dealerJsonLd() {
 export function vehicleJsonLd(vehicle: InventoryVehicle, photos: InventoryPhoto[]) {
   const url = `${SITE_URL}${vehiclePath(vehicle)}`;
   const tmu = isTmuOdometer(vehicle);
-  const name = `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
+  const descriptionOnly = showsMileageOnlyInDescription(vehicle);
+  const name = tmu && !descriptionOnly
+    ? `${vehicleTitle(vehicle)} ${vehicle.bodyStyle} — ${vehicle.mileageNote}`
+    : `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
   const description = [
-    ...(tmu && /TMU|not actual mileage/i.test(vehicle.description) ? [] : [vehicle.mileageNote]),
-    vehicle.description.replace(/\n+/g, " ").trim(),
+    ...(descriptionOnly ? [] : [vehicle.mileageNote]),
+    vehicleDescription(vehicle).replace(/\n+/g, " ").trim(),
     AS_IS_DISCLOSURE,
     PRICE_DISCLOSURE,
   ].join(" ");
@@ -93,7 +98,21 @@ export function vehicleJsonLd(vehicle: InventoryVehicle, photos: InventoryPhoto[
   else data.vehicleIdentificationNumber = vinDisplay(vehicle);
 
   if (tmu) {
-    // The TMU disclosure remains in the vehicle description; do not publish it as actual mileage.
+    // Civic: the owner requested that TMU appear only in descriptive text.
+    if (!descriptionOnly) {
+      data.additionalProperty = [
+        ...(Array.isArray(data.additionalProperty) ? data.additionalProperty : []),
+        { "@type": "PropertyValue", name: "odometerStatus", value: vehicle.mileageNote },
+        ...(vehicle.trueMileageApprox
+          ? [{
+              "@type": "PropertyValue",
+              name: "approximateTrueMileage",
+              value: vehicle.trueMileageApprox,
+              unitCode: "SMI",
+            }]
+          : []),
+      ];
+    }
   } else if (vehicle.actualMileage) {
     data.mileageFromOdometer = {
       "@type": "QuantitativeValue",

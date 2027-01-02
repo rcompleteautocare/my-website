@@ -154,8 +154,24 @@ export function isTmuOdometer(vehicle: InventoryVehicle): boolean {
   return vehicle.odometerStatus === "tmu" || vehicle.odometerStatus === "not_actual";
 }
 
+// Owner requested on January 1, 2027: show Clean for the Civic's title,
+// and keep its TMU disclosure only in descriptive text.
+export function showsMileageOnlyInDescription(vehicle: InventoryVehicle): boolean {
+  return vehicle.slug === "2017-honda-civic-lx" && isTmuOdometer(vehicle);
+}
+
+export function vehicleDescription(vehicle: InventoryVehicle): string {
+  if (
+    showsMileageOnlyInDescription(vehicle) &&
+    !/TMU|not actual mileage/i.test(vehicle.description)
+  ) {
+    return vehicle.mileageNote + "\n\n" + vehicle.description;
+  }
+  return vehicle.description;
+}
+
 export function vehicleCardMileage(vehicle: InventoryVehicle): string {
-  if (!isTmuOdometer(vehicle)) return vehicle.mileageNote;
+  if (!showsMileageOnlyInDescription(vehicle)) return vehicle.mileageNote;
   if (!vehicle.titleStatus) return "";
   return vehicle.titleStatus.charAt(0).toUpperCase() + vehicle.titleStatus.slice(1) + " title";
 }

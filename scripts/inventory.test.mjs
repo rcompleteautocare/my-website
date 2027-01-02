@@ -53,6 +53,7 @@ test("Civic listing discloses TMU mileage and the true mileage", () => {
 
 test("TMU JSON-LD does not publish a bare mileageFromOdometer", () => {
   assert.match(schema, /if \(tmu\)/);
+  assert.match(schema, /odometerStatus/);
   const tmuBranch = schema.slice(schema.indexOf("if (tmu)"), schema.indexOf("} else if (vehicle.actualMileage)"));
   assert.equal(tmuBranch.includes("mileageFromOdometer"), false);
   assert.match(schema, /mileageFromOdometer/);
@@ -108,9 +109,13 @@ test("Civic shows a clean title and keeps TMU disclosure in its description", ()
   const description = inventory.slice(inventory.indexOf("const CIVIC_DESCRIPTION"), inventory.indexOf("export const INVENTORY"));
   assert.match(description, /TMU \/ NOT ACTUAL MILEAGE/);
   assert.match(description, /120,768/);
-  assert.doesNotMatch(schema, /name: "odometerStatus"/);
+  assert.match(schema, /vehicleDescription\(vehicle\)\.replace/);
+  assert.match(schema, /if \(!descriptionOnly\)/);
+  assert.match(inventory, /return vehicle.slug === "2017-honda-civic-lx" && isTmuOdometer\(vehicle\)/);
+  const detailPage = readFileSync(join(ROOT, "app/inventory/[slug]/page.tsx"), "utf8");
+  assert.match(detailPage, /<InventoryDescription text=\{vehicleDescription\(vehicle\)\} \/>/);
   const detail = readFileSync(join(ROOT, "app/inventory/[slug]/page.tsx"), "utf8");
-  assert.match(detail, /isTmuOdometer\(vehicle\)/);
+  assert.match(detail, /showsMileageOnlyInDescription\(vehicle\)/);
   for (const file of ["app/inventory/page.tsx", "app/components/ForSaleNow.tsx"]) {
     const page = readFileSync(join(ROOT, file), "utf8");
     assert.match(page, /vehicleCardMileage\(vehicle\)/);

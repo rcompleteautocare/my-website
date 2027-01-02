@@ -10,7 +10,8 @@ import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { socialMetadata } from "@/lib/seo";
 import {
-  isTmuOdometer,
+  showsMileageOnlyInDescription,
+  vehicleDescription,
   AS_IS_DISCLOSURE,
   PAYMENT_DISCLOSURE,
   PRICE_DISCLOSURE,
@@ -108,7 +109,7 @@ export default async function InventoryVehiclePage({
     ["Fuel", vehicle.fuel],
     ["Stock", vehicle.stock],
     ["VIN", vinDisplay(vehicle)],
-    ...(isTmuOdometer(vehicle) ? [] : [["Mileage", vehicle.mileageNote] as [string, string]]),
+    ...(showsMileageOnlyInDescription(vehicle) ? [] : [["Mileage", vehicle.mileageNote] as [string, string]]),
     ...(vehicle.titleStatus ? [["Title", vehicle.titleStatus.charAt(0).toUpperCase() + vehicle.titleStatus.slice(1)] as [string, string]] : []),
   ];
 
@@ -167,7 +168,7 @@ export default async function InventoryVehiclePage({
           </p>
           <p style={{ color: "#ccc", margin: "0 0 12px", lineHeight: 1.5 }}>{PRICE_DISCLOSURE}</p>
           <p style={{ color: "#f1626f", fontWeight: 800, margin: "0 0 12px" }}>{AS_IS_DISCLOSURE}</p>
-          {!isTmuOdometer(vehicle) && (
+          {!showsMileageOnlyInDescription(vehicle) && (
             <p className="speakable" style={{ fontSize: "18px", fontWeight: 700, color: "#f1626f", margin: "0 0 20px", lineHeight: 1.5 }}>
               {vehicle.mileageNote}
             </p>
@@ -269,7 +270,7 @@ export default async function InventoryVehiclePage({
 
       <section style={{ padding: "0 24px 40px", maxWidth: "960px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "16px" }}>Description</h2>
-        <InventoryDescription text={vehicle.description} />
+        <InventoryDescription text={vehicleDescription(vehicle)} />
       </section>
 
       {!sold && (
