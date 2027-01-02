@@ -44,6 +44,7 @@ const PATHS = [
   '/chevrolet-equinox-repair-crown-point-in', '/ford-explorer-repair-crown-point-in', '/toyota-rav4-repair-crown-point-in',
   '/fleet-services', '/ford-escape-repair-crown-point-in', '/jeep-grand-cherokee-repair-crown-point-in',
   '/book', '/services', '/inspection-checklist', '/transmission-slipping-crown-point-in',
+  '/all-makes-repair-crown-point-in',
   '/honda-repair-crown-point-in', '/honda-civic-repair-crown-point-in',
   '/honda-accord-repair-crown-point-in', '/honda-cr-v-repair-crown-point-in',
   '/honda-pilot-repair-crown-point-in', '/honda-odyssey-repair-crown-point-in',
