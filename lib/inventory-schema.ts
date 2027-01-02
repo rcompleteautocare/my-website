@@ -34,6 +34,22 @@ export function dealerJsonLd() {
       addressCountry: "US",
     },
     areaServed: "Crown Point, IN",
+    image: `${SITE_URL}/images/building-exterior-1200x800.webp`,
+    geo: { "@type": "GeoCoordinates", latitude: 41.4270614, longitude: -87.3410824 },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "Saturday",
+        opens: "08:00",
+        closes: "14:00",
+      },
+    ],
     description: `${SITE_NAME} sells used cars from its shop at ${SHOP_ADDRESS}. ${AS_IS_DISCLOSURE} ${PRICE_DISCLOSURE}`,
   };
 }
@@ -54,7 +70,7 @@ export function vehicleJsonLd(vehicle: InventoryVehicle, photos: InventoryPhoto[
 
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": ["Product", "Car"],
+    "@type": ["Vehicle", "Car"],
     "@id": `${url}#vehicle`,
     name,
     url,
@@ -141,15 +157,25 @@ export function inventoryItemListJsonLd(vehicles: InventoryVehicle[]) {
 
 export function inventoryBreadcrumbJsonLd(vehicle?: InventoryVehicle) {
   const items = [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Used Cars", item: `${SITE_URL}/inventory` },
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: { "@id": `${SITE_URL}/`, name: "Home" },
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Used Cars",
+      item: { "@id": `${SITE_URL}/inventory`, name: "Used Cars" },
+    },
   ];
   if (vehicle) {
     items.push({
       "@type": "ListItem",
       position: 3,
       name: vehicleTitle(vehicle),
-      item: `${SITE_URL}${vehiclePath(vehicle)}`,
+      item: { "@id": `${SITE_URL}${vehiclePath(vehicle)}`, name: vehicleTitle(vehicle) },
     });
   }
   return {

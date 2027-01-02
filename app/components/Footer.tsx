@@ -42,10 +42,10 @@ export default function Footer() {
           <div style={{ lineHeight: 1.8 }}>
             1305 E Summit St<br />
             Crown Point, IN 46307<br />
-            <a href="tel:2192622711" style={{ color: "#e63946" }}>(219) 262-2711</a><br />
-            <a href={`mailto:${OWNER_EMAIL}`} style={{ color: "#aaa" }}>{OWNER_EMAIL}</a>
+            <a href="tel:2192622711" style={{ color: "#e63946", display: "inline-flex", alignItems: "center", minHeight: 44 }}>(219) 262-2711</a><br />
+            <a href={`mailto:${OWNER_EMAIL}`} style={{ color: "#aaa", display: "inline-flex", alignItems: "center", minHeight: 44 }}>{OWNER_EMAIL}</a>
           </div>
-          <div style={{ display: "flex", gap: "16px", marginTop: "16px" }}>
+          <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
             {SOCIALS.map(({ label, href, path }) => (
               <a
                 key={label}
@@ -53,7 +53,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                style={{ color: "#aaa", display: "inline-flex" }}
+                style={{ color: "#aaa", display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 44, minHeight: 44 }}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                   <path d={path} />
@@ -77,7 +77,7 @@ export default function Footer() {
               ["A/C & Heating Repair", "/services/ac-heating-repair"],
               ["Extended Warranty", "/services/extended-warranty-repair"],
             ].map(([name, href]) => (
-              <Link key={href} href={href} style={{ color: "#aaa", textDecoration: "none" }}>{name}</Link>
+              <Link key={href} href={href} style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>{name}</Link>
             ))}
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function Footer() {
             {SERVICE_AREAS.map((city) => {
               const href = CITY_PAGE_HREFS[city];
               return href ? (
-                <Link key={city} href={href} style={{ color: "#aaa", textDecoration: "none" }}>{city}, IN</Link>
+                <Link key={city} href={href} style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>{city}, IN</Link>
               ) : (
                 <span key={city}>{city}, IN</span>
               );
@@ -100,20 +100,20 @@ export default function Footer() {
           <div style={{ color: "#fff", fontWeight: "bold", marginBottom: "12px" }}>Makes We Service</div>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {MAKE_DIRECTORY.map(({ href, label }) => (
-              <Link key={href} href={href} style={{ color: "#aaa", textDecoration: "none" }}>{label} Repair</Link>
+              <Link key={href} href={href} style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>{label} Repair</Link>
             ))}
           </div>
         </div>
         <div>
           <div style={{ color: "#fff", fontWeight: "bold", marginBottom: "12px" }}>Resources</div>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "24px" }}>
-            <Link href="/inspection-checklist" style={{ color: "#aaa", textDecoration: "none" }}>Digital Vehicle Inspections</Link>
-            <Link href="/inventory" style={{ color: "#aaa", textDecoration: "none" }}>Used Cars for Sale</Link>
-            <Link href="/warranty-resources" style={{ color: "#aaa", textDecoration: "none" }}>Warranty Resource Center</Link>
-            <Link href="/repair-guides" style={{ color: "#aaa", textDecoration: "none" }}>Vehicle Repair Guides</Link>
-            <Link href="/financing" style={{ color: "#aaa", textDecoration: "none" }}>Repair Financing</Link>
-            <Link href="/fleet-services" style={{ color: "#aaa", textDecoration: "none" }}>Fleet &amp; Business Vehicles</Link>
-            <BookButton style={{ color: "#aaa", textDecoration: "none" }}>Book an Appointment</BookButton>
+            <Link href="/inspection-checklist" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Digital Vehicle Inspections</Link>
+            <Link href="/inventory" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Used Cars for Sale</Link>
+            <Link href="/warranty-resources" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Warranty Resource Center</Link>
+            <Link href="/repair-guides" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Vehicle Repair Guides</Link>
+            <Link href="/financing" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Repair Financing</Link>
+            <Link href="/fleet-services" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Fleet &amp; Business Vehicles</Link>
+            <BookButton style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Book an Appointment</BookButton>
           </div>
           <div style={{ color: "#fff", fontWeight: "bold", marginBottom: "12px" }}>Hours</div>
           <div style={{ lineHeight: 1.8 }}>

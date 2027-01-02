@@ -75,7 +75,7 @@ export const INVENTORY: InventoryVehicle[] = [
     slug: "2017-honda-civic-lx",
     status: "available",
     listedAt: "2026-12-29",
-    updatedAt: "2026-12-30",
+    updatedAt: "2027-01-02",
     year: 2017,
     make: "Honda",
     model: "Civic",
@@ -174,6 +174,12 @@ export function vehicleCardMileage(vehicle: InventoryVehicle): string {
   if (!showsMileageOnlyInDescription(vehicle)) return vehicle.mileageNote;
   if (!vehicle.titleStatus) return "";
   return vehicle.titleStatus.charAt(0).toUpperCase() + vehicle.titleStatus.slice(1) + " title";
+}
+
+// Snippet used in titles, meta descriptions, feeds, and AI indexes.
+// TMU stays in the on-page description only (owner decision, Jan 2027).
+export function vehicleSeoDetail(vehicle: InventoryVehicle): string {
+  return vehicleCardMileage(vehicle);
 }
 
 export function vinDisplay(vehicle: InventoryVehicle): string {

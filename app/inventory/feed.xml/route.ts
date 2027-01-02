@@ -2,6 +2,7 @@ import {
   formatPrice,
   listedVehicles,
   vehiclePath,
+  vehicleSeoDetail,
   vehicleTitle,
 } from "@/data/inventory";
 import { SITE_URL } from "@/lib/seo";
@@ -21,7 +22,10 @@ export function GET() {
     .map((vehicle) => {
       const url = `${SITE_URL}${vehiclePath(vehicle)}`;
       const title = `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
-      const description = `${formatPrice(vehicle.price)}. ${vehicle.mileageNote}.`;
+      const detail = vehicleSeoDetail(vehicle);
+      const description = detail
+        ? `${formatPrice(vehicle.price)}. ${detail}. Sold as-is.`
+        : `${formatPrice(vehicle.price)}. Sold as-is.`;
       return `    <item>
       <title>${escapeXml(title)}</title>
       <link>${url}</link>
