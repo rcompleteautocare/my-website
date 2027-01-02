@@ -28,9 +28,9 @@ export default function ShopFacts({ heading = "R Complete Auto Care at a glance"
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "8px", lineHeight: 1.6, fontSize: "15px" }}>
         <li>
           <strong>
-            {RATING.toFixed(1)} stars
+            {RATING.toFixed(1)} stars from {REVIEW_COUNT} Google reviews
           </strong>{" "}
-          on Google from {REVIEW_COUNT} reviews (
+          (
           <a
             href={`https://www.google.com/maps?cid=${PLACE_CID}`}
             target="_blank"

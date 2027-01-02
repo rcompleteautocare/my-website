@@ -134,6 +134,7 @@ const SCHEMA = {
     bestRating: "5",
     worstRating: "1",
     ratingCount: String(REVIEW_COUNT),
+    reviewCount: String(REVIEW_COUNT),
   },
   sameAs: [
     "https://www.google.com/maps/place/R+Complete+Auto+Care/@41.4270614,-87.3410824,17z",

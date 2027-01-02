@@ -2,7 +2,7 @@ import WebPageSchema from "@/app/components/WebPageSchema";
 import { LOGO_IMAGE } from "@/lib/seo";
 import { MapPin, Phone } from "lucide-react";
 import { publicRobots, productionBuild } from "@/lib/deployment";
-import { RATING } from "@/lib/rating";
+import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import ServiceSchema from "@/app/components/ServiceSchema";
 import { CITY_PAGE_HREFS } from "@/lib/business";
 
@@ -44,7 +44,7 @@ export default function MechanicNearMe() {
           Mechanic Near Me — Crown Point, IN
         </h1>
         <p className="speakable" style={{ fontSize: "18px", color: "#ccc", maxWidth: "640px", margin: "0 auto 16px" }}>
-          R Complete Auto Care is a diagnostic-first mechanic at 1305 E Summit St, Crown Point, IN 46307, rated {RATING} stars on Google. Same-day diagnostics are available, and we are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711.
+          R Complete Auto Care is a diagnostic-first mechanic at 1305 E Summit St, Crown Point, IN 46307, rated {RATING} stars from {REVIEW_COUNT} Google reviews. Same-day diagnostics are available, and we are open Mon–Fri 8am–6pm and Sat 8am–2pm. Call (219) 262-2711.
         </p>
         <p style={{ fontSize: "15px", color: "#aaa", maxWidth: "560px", margin: "0 auto 32px" }}>
           1305 E Summit St, Crown Point, IN 46307 — minutes from downtown Crown Point and easily accessible from all of Lake County.
@@ -130,7 +130,7 @@ export default function MechanicNearMe() {
           <li><strong>Clear written estimates</strong> — You review the documented scope before any work begins.</li>
           <li><strong>Extended warranty acceptance</strong> — We work with CarShield, Endurance, CARS Protection Plus, AmTrust, and most major providers.</li>
           <li><strong>All makes and models</strong> — Honda, Toyota, BMW, Mercedes, Ford, Chevy, Subaru, Dodge — we handle all of them.</li>
-          <li><strong>Strong local reviews</strong> — {RATING} stars on Google from real Crown Point area drivers.</li>
+          <li><strong>Strong local reviews</strong> — {RATING} stars from {REVIEW_COUNT} Google reviews, written by real Crown Point area drivers.</li>
           <li><strong>Same-day diagnostics</strong> — Most vehicles diagnosed the same day.</li>
           <li><strong>Specializes in complex repairs</strong> — If another mechanic near you couldn&apos;t figure it out, we probably can.</li>
         </ul>
@@ -191,7 +191,7 @@ export default function MechanicNearMe() {
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
           <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Frequently Asked Questions — Mechanic Near Crown Point IN</h2>
           {[
-            { q: "What is the best mechanic near Crown Point, IN?", a: `R Complete Auto Care at 1305 E Summit St in Crown Point is rated ${RATING} stars on Google and specializes in diagnostic-first auto repair. We fix complex problems other shops can't figure out, accept most extended warranties, and offer same-day diagnostics. We serve Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.` },
+            { q: "What is the best mechanic near Crown Point, IN?", a: `R Complete Auto Care at 1305 E Summit St in Crown Point is rated ${RATING} stars from ${REVIEW_COUNT} Google reviews and specializes in diagnostic-first auto repair. We fix complex problems other shops can't figure out, accept most extended warranties, and offer same-day diagnostics. We serve Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.` },
             { q: "What mechanic near me accepts extended warranties in Crown Point?", a: "R Complete Auto Care accepts most major extended warranty providers including CarShield, Endurance, CARS Protection Plus, and AmTrust. We handle verification, pre-authorization, and claim submission, then explain the authorization before work begins. Call (219) 262-2711 with your warranty info before you bring the car in." },
             { q: "Is there a mechanic near me open on Saturday in Crown Point?", a: "Yes — R Complete Auto Care is open Saturday 8am to 2pm at 1305 E Summit St, Crown Point IN. Monday through Friday we're open 8am to 6pm. Call (219) 262-2711 to schedule." },
             { q: "How do I find a trustworthy mechanic near me in Crown Point?", a: `Look for detailed reviews, clear written estimates, a diagnostic-first approach, and extended warranty experience. R Complete Auto Care has all of these. ${EXPERIENCE_CLAIM}.` },
@@ -268,7 +268,7 @@ export default function MechanicNearMe() {
       {
         "@type": "Question",
         "name": "What is the best mechanic near Crown Point, IN?",
-        "acceptedAnswer": { "@type": "Answer", "text": `R Complete Auto Care at 1305 E Summit St in Crown Point is rated ${RATING} stars on Google and specializes in diagnostic-first auto repair. We fix complex problems other shops can't figure out, accept most extended warranties, and offer same-day diagnostics. We serve Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.` }
+        "acceptedAnswer": { "@type": "Answer", "text": `R Complete Auto Care at 1305 E Summit St in Crown Point is rated ${RATING} stars from ${REVIEW_COUNT} Google reviews and specializes in diagnostic-first auto repair. We fix complex problems other shops can't figure out, accept most extended warranties, and offer same-day diagnostics. We serve Crown Point, St. John, Schererville, Merrillville, and Cedar Lake.` }
       },
       {
         "@type": "Question",
