@@ -67,6 +67,6 @@ export const config = {
   // static asset in public/ (images/fonts) — junk paths never end in these
   // extensions, so there's no reason to invoke the edge function for them.
   matcher: [
-    '/((?!_next|api|favicon.ico|robots.txt|sitemap.xml|llms.txt|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2)$).*)',
+    '/((?!_next|api|favicon.ico|robots.txt|sitemap.xml|llms.txt|llms-full.txt|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2)$).*)',
   ],
 };

@@ -2,7 +2,7 @@ import { RATING } from "@/lib/rating";
 import { EXPERIENCE_CLAIM, SERVICE_AREAS, SHOP_WARRANTY, WARRANTY_PROVIDERS, OWNER_EMAIL } from "@/lib/business";
 import { repairGuides } from "@/lib/repair-guides";
 import { providerGuideName, warrantyProviders } from "@/lib/warranty-providers";
-import { formatPrice, listedVehicles, vehicleTitle } from "@/data/inventory";
+import { formatPrice, listedVehicles, vehicleSeoDetail, vehicleTitle } from "@/data/inventory";
 
 // AI-crawler index (/llms.txt). Served as a prerendered static file at build
 // time (`force-static`), so it's byte-for-byte cacheable like a public asset —
@@ -25,7 +25,7 @@ const WARRANTY_GUIDE_LIST = Object.entries(warrantyProviders)
 const INVENTORY_LIST = listedVehicles()
   .map(
     (vehicle) =>
-      `- [${vehicleTitle(vehicle)}](${SITE}/inventory/${vehicle.slug}): ${formatPrice(vehicle.price)}. ${vehicle.mileageNote}.`,
+      `- [${vehicleTitle(vehicle)}](${SITE}/inventory/${vehicle.slug}): ${formatPrice(vehicle.price)}. ${vehicleSeoDetail(vehicle)}. Sold as-is.`,
   )
   .join("\n");
 
@@ -176,6 +176,7 @@ ${WARRANTY_GUIDE_LIST}
 - Hours: Mon–Fri 8:00 AM–6:00 PM | Sat 8:00 AM–2:00 PM | Sun Closed
 - Website: https://www.rcompleteautocare.com
 - Contact form: [Request service](https://www.rcompleteautocare.com/contact)
+- Full AI index: https://www.rcompleteautocare.com/llms-full.txt
 `;
 
 export function GET() {

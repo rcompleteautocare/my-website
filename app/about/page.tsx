@@ -7,6 +7,27 @@ import Image from "next/image";
 import { RATING } from "@/lib/rating";
 import { EXPERIENCE_CLAIM, SERVICE_AREAS, OWNER_EMAIL } from "@/lib/business";
 import BookButton from "@/components/BookButton";
+import FaqAccordion from "@/app/components/FaqAccordion";
+import FaqSchema from "@/app/components/FaqSchema";
+
+const ABOUT_FAQS = [
+  {
+    q: "Where is R Complete Auto Care located?",
+    a: "1305 E Summit St, Crown Point, IN 46307. Call (219) 262-2711.",
+  },
+  {
+    q: "What are the shop hours?",
+    a: "Monday–Friday 8am–6pm, Saturday 8am–2pm, Sunday closed.",
+  },
+  {
+    q: "What does diagnostic-first mean?",
+    a: "The shop finds the root cause of a vehicle problem before recommending any repair.",
+  },
+  {
+    q: "Does the shop work on all makes and models?",
+    a: "Yes. R Complete Auto Care repairs foreign and domestic vehicles.",
+  },
+];
 
 export const metadata = {
   title: "About Crown Point Auto Repair Shop | R Complete Auto Care",
@@ -214,6 +235,14 @@ export default function About() {
         </BookButton>
       </section>
 
+      <section style={{ background: "#f5f5f5", padding: "48px 24px" }}>
+        <div style={{ maxWidth: "800px", margin: "0 auto" }}>
+          <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>About the shop</h2>
+          <FaqAccordion faqs={ABOUT_FAQS} />
+        </div>
+      </section>
+      <FaqSchema faqs={ABOUT_FAQS} />
+
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
@@ -265,7 +294,7 @@ export default function About() {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rcompleteautocare.com" },
-          { "@type": "ListItem", "position": 2, "name": "About" }
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://www.rcompleteautocare.com/about" }
         ]
       }).replace(/</g, "\u003c") }} />
 

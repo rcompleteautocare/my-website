@@ -2,6 +2,8 @@ import WebPageSchema from "@/app/components/WebPageSchema";
 import InventoryDescription from "@/app/components/InventoryDescription";
 import InventoryLeadForm from "@/app/components/InventoryLeadForm";
 import InventoryShopLinks from "@/app/components/InventoryShopLinks";
+import FaqAccordion from "@/app/components/FaqAccordion";
+import FaqSchema from "@/app/components/FaqSchema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +25,7 @@ import {
   publicVehicle,
   staticVehicleSlugs,
   vehiclePath,
+  vehicleSeoDetail,
   vehicleTitle,
   vinDisplay,
   type InventoryVehicle,
@@ -45,7 +48,10 @@ function pageTitle(vehicle: InventoryVehicle): string {
   if (vehicle.status === "sold") {
     return `${vehicleTitle(vehicle)} ${price} SOLD | Crown Point, IN`;
   }
-  return `${vehicleTitle(vehicle)} ${price} | Crown Point, IN`;
+  if (vehicle.status === "reserved") {
+    return `${vehicleTitle(vehicle)} ${price} Reserved | Crown Point, IN`;
+  }
+  return `Used ${vehicleTitle(vehicle)} for Sale | Crown Point, IN`;
 }
 
 function pageDescription(vehicle: InventoryVehicle): string {
@@ -53,7 +59,36 @@ function pageDescription(vehicle: InventoryVehicle): string {
   if (vehicle.status === "sold") {
     return `${name} is sold at R Complete Auto Care in Crown Point, IN. See current inventory or call ${SHOP_PHONE_DISPLAY}.`;
   }
-  return `${vehicleTitle(vehicle)} for sale in Crown Point, IN. ${formatPrice(vehicle.price)} plus tax, title, plates. ${vehicle.mileageNote}. ${SHOP_PHONE_DISPLAY}.`;
+  const detail = vehicleSeoDetail(vehicle);
+  const detailBit = detail ? ` ${detail}.` : "";
+  return `Used ${vehicleTitle(vehicle)} for sale in Crown Point, IN. ${formatPrice(vehicle.price)} plus tax, title, plates.${detailBit} ${SHOP_PHONE_DISPLAY}.`;
+}
+
+function vehicleFaqs(vehicle: InventoryVehicle) {
+  const name = `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
+  const titleLabel = vehicle.titleStatus
+    ? `${vehicle.titleStatus.charAt(0).toUpperCase()}${vehicle.titleStatus.slice(1)} title`
+    : "Title status is listed on this page";
+  const availability =
+    vehicle.status === "sold"
+      ? `${name} is sold. See current inventory or call ${SHOP_PHONE_DISPLAY}.`
+      : vehicle.status === "reserved"
+        ? `${name} is reserved. Call ${SHOP_PHONE_DISPLAY} to ask about availability.`
+        : `Yes. ${name} is listed for sale at R Complete Auto Care in Crown Point, IN. Call ${SHOP_PHONE_DISPLAY} to schedule a showing.`;
+  return [
+    { q: `Is the ${vehicleTitle(vehicle)} still available?`, a: availability },
+    {
+      q: `What is the advertised price of the ${vehicleTitle(vehicle)}?`,
+      a: `${formatPrice(vehicle.price)}. ${PRICE_DISCLOSURE}`,
+    },
+    { q: "Does this car come with a warranty?", a: `No. ${AS_IS_DISCLOSURE}` },
+    { q: "What title does this vehicle have?", a: `${titleLabel}.` },
+    {
+      q: "Where can I see this car?",
+      a: `Shown by appointment at ${SHOP_ADDRESS}. Call ${SHOP_PHONE_DISPLAY}.`,
+    },
+    { q: "What payment do you accept for this car?", a: PAYMENT_DISCLOSURE },
+  ];
 }
 
 export async function generateMetadata({
@@ -97,6 +132,10 @@ export default async function InventoryVehiclePage({
   const name = vehicleTitle(vehicle);
   const sold = vehicle.status === "sold";
   const path = vehiclePath(vehicle);
+  const faqs = vehicleFaqs(vehicle);
+  const titleBit = vehicle.titleStatus
+    ? ` ${vehicle.titleStatus.charAt(0).toUpperCase()}${vehicle.titleStatus.slice(1)} title.`
+    : "";
   const specs: [string, string][] = [
     ["Year", String(vehicle.year)],
     ["Make", vehicle.make],
@@ -161,7 +200,7 @@ export default async function InventoryVehiclePage({
             <p style={{ color: "#f1626f", fontWeight: 800, margin: "0 0 12px" }}>RESERVED</p>
           )}
           <h1 style={{ color: "inherit", fontSize: "38px", fontWeight: "bold", marginBottom: "12px", lineHeight: 1.2 }}>
-            {name} {vehicle.bodyStyle}
+            {sold ? `${name} ${vehicle.bodyStyle}` : `Used ${name} ${vehicle.bodyStyle} for Sale`}
           </h1>
           <p style={{ fontSize: "32px", fontWeight: "bold", color: "#fff", margin: "0 0 8px" }}>
             {formatPrice(vehicle.price)}
@@ -171,6 +210,11 @@ export default async function InventoryVehiclePage({
           {!showsMileageOnlyInDescription(vehicle) && (
             <p className="speakable" style={{ fontSize: "18px", fontWeight: 700, color: "#f1626f", margin: "0 0 20px", lineHeight: 1.5 }}>
               {vehicle.mileageNote}
+            </p>
+          )}
+          {showsMileageOnlyInDescription(vehicle) && (
+            <p className="speakable" style={{ fontSize: "18px", fontWeight: 700, color: "#f1626f", margin: "0 0 20px", lineHeight: 1.5 }}>
+              {name} {vehicle.bodyStyle} listed at {formatPrice(vehicle.price)}.{titleBit} {AS_IS_DISCLOSURE} Shown by appointment at {SHOP_ADDRESS}.
             </p>
           )}
           {sold ? (
@@ -284,6 +328,14 @@ export default async function InventoryVehiclePage({
       )}
 
       <InventoryShopLinks />
+
+      <section style={{ background: "#f5f5f5", padding: "48px 24px" }}>
+        <div style={{ maxWidth: "800px", margin: "0 auto" }}>
+          <h2 style={{ fontSize: "28px", marginBottom: "24px" }}>Questions about this car</h2>
+          <FaqAccordion faqs={faqs} />
+        </div>
+      </section>
+      <FaqSchema faqs={faqs} />
 
       <section style={{ background: "#f9f9f9", padding: "40px 24px", textAlign: "center" }}>
         <h2 style={{ fontSize: "24px", marginBottom: "12px" }}>

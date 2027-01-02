@@ -103,6 +103,19 @@ test("photo lists come from the public/inventory/<slug> folder convention", () =
   }
 });
 
+test("Civic TMU stays out of titles, snippets, feeds, and AI indexes", () => {
+  const detailPage = readFileSync(join(ROOT, "app/inventory/[slug]/page.tsx"), "utf8");
+  const llms = readFileSync(join(ROOT, "app/llms.txt/route.ts"), "utf8");
+  const feed = readFileSync(join(ROOT, "app/inventory/feed.xml/route.ts"), "utf8");
+  assert.match(detailPage, /vehicleSeoDetail\(vehicle\)/);
+  assert.equal(detailPage.includes("${vehicle.mileageNote}. ${SHOP_PHONE_DISPLAY}"), false);
+  assert.match(llms, /vehicleSeoDetail\(vehicle\)/);
+  assert.equal(llms.includes("vehicle.mileageNote"), false);
+  assert.match(feed, /vehicleSeoDetail\(vehicle\)/);
+  assert.equal(feed.includes("vehicle.mileageNote"), false);
+  assert.match(schema, /"@type": \["Vehicle", "Car"\]/);
+});
+
 test("Civic shows a clean title and keeps TMU disclosure in its description", () => {
   const civic = vehicleBlocks(inventory).find((vehicle) => vehicle.slug === "2017-honda-civic-lx");
   assert.match(civic?.block ?? "", /titleStatus: "clean"/);

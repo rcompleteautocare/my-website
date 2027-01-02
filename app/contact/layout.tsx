@@ -37,6 +37,19 @@ export default function ContactLayout({ children }: { children: React.ReactNode 
   return (
     <>
       <WebPageSchema path="/contact" name="Contact R Complete Auto Care in Crown Point, IN" headingOnly />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rcompleteautocare.com/" },
+              { "@type": "ListItem", position: 2, name: "Contact", item: "https://www.rcompleteautocare.com/contact" },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       {children}
     </>
   );
