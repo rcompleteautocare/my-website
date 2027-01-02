@@ -90,6 +90,7 @@ ${INVENTORY_LIST}
 
 ## Vehicle Makes We Service
 
+- [All Makes & Models Repair Crown Point, IN](https://www.rcompleteautocare.com/all-makes-repair-crown-point-in): R Complete Auto Care repairs all makes and models in Crown Point, IN — domestic, Asian, and European cars, trucks, and SUVs. Independent shop, not a dealership. Call (219) 262-2711.
 - [Honda Repair Crown Point, IN](https://www.rcompleteautocare.com/honda-repair-crown-point-in): Honda diagnostics, maintenance, and repair hub with model-specific and service-specific pages (Civic, Accord, CR-V, Pilot, Odyssey, timing belt, transmission, and more).
 - [Toyota Repair Crown Point, IN](https://www.rcompleteautocare.com/toyota-repair-crown-point-in): Toyota and Lexus diagnostics — oil consumption, water pumps, VVT-i, hybrid and HV battery, and D-4S carbon.
 - [Chevrolet Repair Crown Point, IN](https://www.rcompleteautocare.com/chevrolet-repair-crown-point-in): Chevrolet diagnostics — AFM/DFM lifter failure, 8-speed shudder, 3.6L timing chains, oil consumption, and turbo concerns.

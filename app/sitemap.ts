@@ -74,7 +74,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
-    { url: `${baseUrl}/services`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/services`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/all-makes-repair-crown-point-in`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/diagnostics`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/check-engine-light`, lastModified: "2026-12-19", changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/electrical-diagnostics`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
@@ -102,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/transmission-slipping-crown-point-in`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/extended-warranty-auto-repair-crown-point-in`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/mechanic-near-me-crown-point`, lastModified: "2026-12-16", changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/honda-repair-crown-point-in`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/honda-repair-crown-point-in`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.9 },
     ...HONDA_PAGES.map((page) => ({
       url: `${baseUrl}/${page.slug}`,
       lastModified: generatedDate(page.slug),
