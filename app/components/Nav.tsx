@@ -21,7 +21,7 @@ const services = [
   { name: "Oil Change & Maintenance", href: "/services/oil-change-maintenance" },
   { name: "A/C & Heating Repair", href: "/services/ac-heating-repair" },
   { name: "Extended Warranty Repairs", href: "/services/extended-warranty-repair" },
-  { name: "Honda Repair", href: "/honda-repair-crown-point-in" },
+  { name: "All Makes & Models", href: "/all-makes-repair-crown-point-in" },
 ];
 
 export default function Nav() {
@@ -53,6 +53,9 @@ export default function Nav() {
           the header markup below, otherwise mobile first paint renders the full
           desktop nav and then collapses it to the hamburger. */}
       <style>{`
+        @media (max-width: 1180px) {
+          .header-hours { display: none !important; }
+        }
         @media (max-width: 1000px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: block !important; }
@@ -91,8 +94,8 @@ export default function Nav() {
         </div>
 
         {/* Desktop nav */}
-        <nav style={{ display: "flex", gap: "24px", alignItems: "center", fontSize: "15px" }} className="desktop-nav">
-          <Link href="/" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>Home</Link>
+        <nav style={{ display: "flex", gap: "16px", alignItems: "center", fontSize: "15px" }} className="desktop-nav">
+          <Link href="/" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500", whiteSpace: "nowrap" }}>Home</Link>
           <div ref={servicesMenuRef} style={{ position: "relative" }}
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
@@ -105,8 +108,8 @@ export default function Nav() {
               type="button"
               aria-expanded={servicesOpen}
               aria-controls="desktop-services-menu"
-              onClick={() => setServicesOpen((open) => !open)}
-              style={{ cursor: "pointer", color: "#1a1a1a", fontWeight: "500", border: 0, padding: "8px 0", background: "transparent", font: "inherit" }}
+              onClick={() => setServicesOpen(true)}
+              style={{ cursor: "pointer", color: "#1a1a1a", fontWeight: "500", border: 0, padding: "8px 0", background: "transparent", font: "inherit", whiteSpace: "nowrap" }}
             >
               Services <span aria-hidden="true">{servicesOpen ? "▴" : "▾"}</span>
             </button>
@@ -121,11 +124,11 @@ export default function Nav() {
               ))}
             </div>
           </div>
-          <Link href="/about" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>About</Link>
-          <Link href="/inventory" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>Inventory</Link>
-          <Link href="/contact" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500" }}>Contact</Link>
-          <a href="tel:2192622711" style={{ color: "#1a1a1a", textDecoration: "none", fontWeight: "bold", fontSize: "14px" }}>(219) 262-2711</a>
-          <BookButton style={{ background: "#c92f3b", color: "#fff", padding: "12px 20px", borderRadius: "6px", border: "none", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }}>Schedule Service Online</BookButton>
+          <Link href="/about" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500", whiteSpace: "nowrap" }}>About</Link>
+          <Link href="/inventory" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500", whiteSpace: "nowrap" }}>Used Cars for Sale</Link>
+          <Link href="/contact" style={{ textDecoration: "none", color: "#1a1a1a", fontWeight: "500", whiteSpace: "nowrap" }}>Contact</Link>
+          <a href="tel:2192622711" style={{ color: "#1a1a1a", textDecoration: "none", fontWeight: "bold", fontSize: "14px", whiteSpace: "nowrap" }}>(219) 262-2711</a>
+          <BookButton style={{ background: "#c92f3b", color: "#fff", padding: "12px 16px", borderRadius: "6px", border: "none", fontWeight: "bold", fontSize: "14px", cursor: "pointer", whiteSpace: "nowrap" }}>Schedule Service Online</BookButton>
         </nav>
 
         {/* Mobile hamburger */}
@@ -145,7 +148,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div id="mobile-navigation" style={{ background: "#fff", borderBottom: "2px solid #e63946", zIndex: 99, position: "relative" }} className="mobile-menu">
+        <div id="mobile-navigation" style={{ background: "#fff", borderBottom: "2px solid #e63946", zIndex: 99, position: "relative", maxHeight: "calc(100vh - 140px)", overflowY: "auto", paddingBottom: "96px" }} className="mobile-menu">
           <div style={{ padding: "8px 0" }}>
             <Link href="/" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>Home</Link>
             <div>
@@ -168,7 +171,7 @@ export default function Nav() {
               )}
             </div>
             <Link href="/about" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>About</Link>
-            <Link href="/inventory" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>Inventory</Link>
+            <Link href="/inventory" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>Used Cars for Sale</Link>
             <Link href="/contact" onClick={() => setMenuOpen(false)} style={{ display: "block", padding: "14px 20px", color: "#1a1a1a", textDecoration: "none", fontWeight: "500", borderBottom: "1px solid #f0f0f0" }}>Contact</Link>
             <div style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
               <BookButton style={{ width: "100%", background: "#1a1a1a", color: "#fff", padding: "14px", borderRadius: "6px", border: "none", fontWeight: "bold", textAlign: "center", fontSize: "16px", cursor: "pointer" }}>

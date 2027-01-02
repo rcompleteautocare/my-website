@@ -142,7 +142,9 @@ export default function ServicesIndex() {
       <section style={{ padding: "0 24px 60px", maxWidth: "960px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "28px", marginBottom: "8px" }}>Vehicle Makes We Service</h2>
         <p style={{ fontSize: "15px", color: "#555", lineHeight: 1.6, marginBottom: "20px" }}>
-          Diagnostic-first repair for all makes and models in Crown Point, IN. We keep make-specific guidance for the brands we see most across Northwest Indiana:
+          Diagnostic-first repair for all makes and models in Crown Point, IN. See{" "}
+          <Link href="/all-makes-repair-crown-point-in" style={{ color: "#c92f3b", fontWeight: 700 }}>all makes and models repair</Link>
+          {" "}or pick a brand we see most across Northwest Indiana:
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           {MAKE_DIRECTORY.map(m => (

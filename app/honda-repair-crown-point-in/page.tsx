@@ -60,7 +60,7 @@ export default function HondaRepairHub() {
           <p className={styles.kicker}>Start with the exact vehicle</p>
           <h2>Honda systems change by model, year, and configuration</h2>
           <p>A Civic CVT concern, Pilot timing-belt question, Odyssey sliding-door problem, and CR-V AWD warning require different information and tests. We identify the engine, transmission, and drivetrain, listen to when the symptom occurs, and verify the cause before asking you to approve a repair.</p>
-          <p>Our Crown Point shop serves Honda drivers from {SERVICE_AREAS.filter((c) => c !== "Crown Point").join(", ")}, and surrounding Northwest Indiana communities.</p>
+          <p>Our Crown Point shop serves Honda drivers from {SERVICE_AREAS.filter((c) => c !== "Crown Point").join(", ")}, and surrounding Northwest Indiana communities. We also repair <Link href="/all-makes-repair-crown-point-in">all makes and models</Link>.</p>
         </section>
 
         <div className={styles.photoBand}>
