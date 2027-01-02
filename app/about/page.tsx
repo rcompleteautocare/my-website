@@ -4,7 +4,7 @@ import { publicRobots } from "@/lib/deployment";
 import { LOGO_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
-import { RATING } from "@/lib/rating";
+import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import { EXPERIENCE_CLAIM, SERVICE_AREAS, OWNER_EMAIL } from "@/lib/business";
 import BookButton from "@/components/BookButton";
 import FaqAccordion from "@/app/components/FaqAccordion";
@@ -123,7 +123,7 @@ export default function About() {
             <div>
               <div style={{ fontWeight: "bold", color: "#c92f3b", marginBottom: "6px" }}>Customer Rating</div>
               <div style={{ color: "#444", lineHeight: 1.7 }}>
-                <a href="https://www.google.com/maps/place/R+Complete+Auto+Care/@41.4270614,-87.3410824,17z" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a", textDecoration: "underline" }}>{RATING} stars on Google</a> — built on honest work and real results
+                <a href="https://www.google.com/maps/place/R+Complete+Auto+Care/@41.4270614,-87.3410824,17z" target="_blank" rel="noopener noreferrer" style={{ color: "#1a1a1a", textDecoration: "underline" }}>{RATING} stars from {REVIEW_COUNT} Google reviews</a> — built on honest work and real results
               </div>
             </div>
             <div>

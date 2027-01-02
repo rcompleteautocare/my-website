@@ -137,7 +137,7 @@ export default function Home() {
             the price with you, and start no repair until you approve it.
           </p>
           <div className={styles.heroProof} aria-label="Why drivers choose R Complete Auto Care">
-            <span><Star aria-hidden="true" size={17} fill="currentColor" /><strong>{RATING} Google Rating</strong><small>{REVIEW_COUNT}+ Google reviews</small></span>
+            <span><Star aria-hidden="true" size={17} fill="currentColor" /><strong>{RATING} Google Rating</strong><small>{REVIEW_COUNT} Google reviews</small></span>
             <span><ShieldCheck aria-hidden="true" size={18} /><strong>Extended Warranty</strong><small>Claims accepted</small></span>
             <span><Timer aria-hidden="true" size={18} /><strong>{SAME_DAY_COPY}</strong></span>
             <span><Wrench aria-hidden="true" size={18} /><strong>Repair Warranty</strong><small>{SHOP_WARRANTY}</small></span>
@@ -245,7 +245,7 @@ export default function Home() {
             <Star size={18} fill="currentColor" />
           </span>
           <strong>{RATING} on Google</strong>
-          <span>{REVIEW_COUNT}+ customer reviews</span>
+          <span>{REVIEW_COUNT} Google reviews</span>
         </div>
         <TrustBadges />
       </section>
@@ -276,7 +276,7 @@ export default function Home() {
       </section>
 
       <section className={styles.metricsSection} aria-label="Shop qualifications and service metrics">
-        <article><Star aria-hidden="true" /><strong>{REVIEW_COUNT}+</strong><span>Google Reviews</span></article>
+        <article><Star aria-hidden="true" /><strong>{REVIEW_COUNT}</strong><span>Google Reviews</span></article>
         <article><UserRoundCheck aria-hidden="true" /><strong>ASE-Certified</strong><span>Technicians</span></article>
         <article><ScanSearch aria-hidden="true" /><strong>{SAME_DAY_COPY}</strong></article>
         <article><ClipboardCheck aria-hidden="true" /><strong>Processed Daily</strong><span>Extended Warranty Claims</span></article>

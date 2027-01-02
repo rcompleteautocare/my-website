@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { RATING } from "@/lib/rating";
+import { RATING, REVIEW_COUNT } from "@/lib/rating";
 import BookButton from "@/components/BookButton";
 import { SAME_DAY_COPY } from "@/lib/business";
 
@@ -198,7 +198,7 @@ export default function Nav() {
         gap: "24px",
         flexWrap: "wrap"
       }}>
-        <span>⭐ {RATING} Google Rating</span>
+        <span>⭐ {RATING} stars from {REVIEW_COUNT} Google reviews</span>
         <span>✓ Extended Warranty Accepted</span>
         <span className="trust-bar-extra">✓ {SAME_DAY_COPY}</span>
         <span className="trust-bar-extra"><Phone aria-hidden="true" size={16} style={{ display: "inline-block", verticalAlign: "text-bottom" }} /> <a href="tel:2192622711" style={{ color: "#fff", textDecoration: "none" }}>(219) 262-2711</a></span>
