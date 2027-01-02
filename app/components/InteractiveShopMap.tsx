@@ -21,7 +21,8 @@ const SHOP = { lat: 41.4270614, lng: -87.3410824 };
 export default function InteractiveShopMap({ apiKey }: { apiKey?: string }) {
   const mapElement = useRef<HTMLDivElement>(null);
   const initialized = useRef(false);
-  const [status, setStatus] = useState(apiKey ? "Loading map" : "");
+  const [activated, setActivated] = useState(false);
+  const [status, setStatus] = useState("");
 
   const initializeMap = useCallback(() => {
     if (initialized.current || !mapElement.current || !window.google?.maps) return;
@@ -46,6 +47,21 @@ export default function InteractiveShopMap({ apiKey }: { apiKey?: string }) {
 
     maps.event.addListenerOnce(map, "tilesloaded", () => setStatus(""));
   }, []);
+
+  if (!activated) {
+    return (
+      <button
+        type="button"
+        className={styles.mapActivate}
+        onClick={() => {
+          setActivated(true);
+          setStatus(apiKey ? "Loading map" : "");
+        }}
+      >
+        Show interactive map
+      </button>
+    );
+  }
 
   if (!apiKey) {
     return (
