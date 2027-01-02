@@ -99,7 +99,7 @@ export default function Footer() {
         <div>
           <div style={{ color: "#fff", fontWeight: "bold", marginBottom: "12px" }}>Makes We Service</div>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <Link href="/all-makes-repair-crown-point-in" style={{ color: "#aaa", textDecoration: "none" }}>All Makes &amp; Models</Link>
+            <Link href="/all-makes-repair-crown-point-in" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>All Makes &amp; Models</Link>
             {MAKE_DIRECTORY.map(({ href, label }) => (
               <Link key={href} href={href} style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>{label} Repair</Link>
             ))}
