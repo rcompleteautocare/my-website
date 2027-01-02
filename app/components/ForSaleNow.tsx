@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  vehicleCardMileage,
   PRICE_DISCLOSURE,
   formatPrice,
   listedVehicles,
@@ -55,7 +56,9 @@ export default function ForSaleNow() {
                   <span style={{ display: "block", color: "#c92f3b", fontWeight: 800, marginBottom: "6px" }}>
                     {formatPrice(vehicle.price)}
                   </span>
-                  <span style={{ display: "block", fontSize: "14px", fontWeight: 700 }}>{vehicle.mileageNote}</span>
+                  {vehicleCardMileage(vehicle) && (
+                    <span style={{ display: "block", fontSize: "14px", fontWeight: 700 }}>{vehicleCardMileage(vehicle)}</span>
+                  )}
                 </div>
               </Link>
             );

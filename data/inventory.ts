@@ -88,6 +88,7 @@ export const INVENTORY: InventoryVehicle[] = [
     price: 11998,
     stock: "R001 / RC1001",
     vin: "19XFC2F59HE026275",
+    titleStatus: "clean",
     odometerStatus: "tmu",
     mileageNote: "TMU / Not Actual Mileage — true mileage approx. 120,768",
     trueMileageApprox: 120768,
@@ -151,6 +152,12 @@ export function soldVehicles(): InventoryVehicle[] {
 
 export function isTmuOdometer(vehicle: InventoryVehicle): boolean {
   return vehicle.odometerStatus === "tmu" || vehicle.odometerStatus === "not_actual";
+}
+
+export function vehicleCardMileage(vehicle: InventoryVehicle): string {
+  if (!isTmuOdometer(vehicle)) return vehicle.mileageNote;
+  if (!vehicle.titleStatus) return "";
+  return vehicle.titleStatus.charAt(0).toUpperCase() + vehicle.titleStatus.slice(1) + " title";
 }
 
 export function vinDisplay(vehicle: InventoryVehicle): string {

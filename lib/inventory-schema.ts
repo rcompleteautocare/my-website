@@ -39,11 +39,9 @@ export function dealerJsonLd() {
 export function vehicleJsonLd(vehicle: InventoryVehicle, photos: InventoryPhoto[]) {
   const url = `${SITE_URL}${vehiclePath(vehicle)}`;
   const tmu = isTmuOdometer(vehicle);
-  const name = tmu
-    ? `${vehicleTitle(vehicle)} ${vehicle.bodyStyle} — ${vehicle.mileageNote}`
-    : `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
+  const name = `${vehicleTitle(vehicle)} ${vehicle.bodyStyle}`;
   const description = [
-    vehicle.mileageNote,
+    ...(tmu && /TMU|not actual mileage/i.test(vehicle.description) ? [] : [vehicle.mileageNote]),
     vehicle.description.replace(/\n+/g, " ").trim(),
     AS_IS_DISCLOSURE,
     PRICE_DISCLOSURE,
@@ -84,22 +82,18 @@ export function vehicleJsonLd(vehicle: InventoryVehicle, photos: InventoryPhoto[
     },
   };
 
+  if (vehicle.titleStatus) {
+    data.additionalProperty = [
+      { "@type": "PropertyValue", name: "titleStatus", value: vehicle.titleStatus },
+    ];
+  }
+
   if (vehicle.drivetrain) data.driveWheelConfiguration = vehicle.drivetrain;
   if (vehicle.vin) data.vehicleIdentificationNumber = vehicle.vin;
   else data.vehicleIdentificationNumber = vinDisplay(vehicle);
 
   if (tmu) {
-    data.additionalProperty = [
-      { "@type": "PropertyValue", name: "odometerStatus", value: vehicle.mileageNote },
-      ...(vehicle.trueMileageApprox
-        ? [{
-            "@type": "PropertyValue",
-            name: "approximateTrueMileage",
-            value: vehicle.trueMileageApprox,
-            unitCode: "SMI",
-          }]
-        : []),
-    ];
+    // The TMU disclosure remains in the vehicle description; do not publish it as actual mileage.
   } else if (vehicle.actualMileage) {
     data.mileageFromOdometer = {
       "@type": "QuantitativeValue",
