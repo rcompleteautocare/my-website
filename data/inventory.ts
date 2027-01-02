@@ -88,6 +88,7 @@ export const INVENTORY: InventoryVehicle[] = [
     price: 11998,
     stock: "R001 / RC1001",
     vin: "19XFC2F59HE026275",
+    titleStatus: "clean",
     odometerStatus: "tmu",
     mileageNote: "TMU / Not Actual Mileage — true mileage approx. 120,768",
     trueMileageApprox: 120768,
@@ -151,6 +152,28 @@ export function soldVehicles(): InventoryVehicle[] {
 
 export function isTmuOdometer(vehicle: InventoryVehicle): boolean {
   return vehicle.odometerStatus === "tmu" || vehicle.odometerStatus === "not_actual";
+}
+
+// Owner requested on January 1, 2027: show Clean for the Civic's title,
+// and keep its TMU disclosure only in descriptive text.
+export function showsMileageOnlyInDescription(vehicle: InventoryVehicle): boolean {
+  return vehicle.slug === "2017-honda-civic-lx" && isTmuOdometer(vehicle);
+}
+
+export function vehicleDescription(vehicle: InventoryVehicle): string {
+  if (
+    showsMileageOnlyInDescription(vehicle) &&
+    !/TMU|not actual mileage/i.test(vehicle.description)
+  ) {
+    return vehicle.mileageNote + "\n\n" + vehicle.description;
+  }
+  return vehicle.description;
+}
+
+export function vehicleCardMileage(vehicle: InventoryVehicle): string {
+  if (!showsMileageOnlyInDescription(vehicle)) return vehicle.mileageNote;
+  if (!vehicle.titleStatus) return "";
+  return vehicle.titleStatus.charAt(0).toUpperCase() + vehicle.titleStatus.slice(1) + " title";
 }
 
 export function vinDisplay(vehicle: InventoryVehicle): string {

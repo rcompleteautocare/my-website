@@ -10,6 +10,7 @@ import { MapPin, Phone } from "lucide-react";
 import { publicRobots } from "@/lib/deployment";
 import { socialMetadata } from "@/lib/seo";
 import {
+  vehicleCardMileage,
   AS_IS_DISCLOSURE,
   PAYMENT_DISCLOSURE,
   PRICE_DISCLOSURE,
@@ -161,7 +162,9 @@ export default function InventoryPage() {
                       </h3>
                       <p style={{ fontSize: "24px", fontWeight: "bold", margin: 0, color: "#c92f3b" }}>{formatPrice(vehicle.price)}</p>
                       <p style={{ margin: 0, fontSize: "13px", color: "#444", lineHeight: 1.5 }}>{PRICE_DISCLOSURE}</p>
-                      <p style={{ margin: 0, fontWeight: 700, color: "#1a1a1a", lineHeight: 1.5 }}>{vehicle.mileageNote}</p>
+                      {vehicleCardMileage(vehicle) && (
+                        <p style={{ margin: 0, fontWeight: 700, color: "#1a1a1a", lineHeight: 1.5 }}>{vehicleCardMileage(vehicle)}</p>
+                      )}
                       <p style={{ margin: 0, color: "#555", fontSize: "14px" }}>
                         {vehicle.color} · {vehicle.transmission} · {vehicle.fuel}
                         {vehicle.drivetrain ? ` · ${vehicle.drivetrain}` : ""}

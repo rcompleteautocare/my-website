@@ -102,3 +102,22 @@ test("photo lists come from the public/inventory/<slug> folder convention", () =
     assert.ok(files.length > 0, `${vehicle.slug} has no photos`);
   }
 });
+
+test("Civic shows a clean title and keeps TMU disclosure in its description", () => {
+  const civic = vehicleBlocks(inventory).find((vehicle) => vehicle.slug === "2017-honda-civic-lx");
+  assert.match(civic?.block ?? "", /titleStatus: "clean"/);
+  const description = inventory.slice(inventory.indexOf("const CIVIC_DESCRIPTION"), inventory.indexOf("export const INVENTORY"));
+  assert.match(description, /TMU \/ NOT ACTUAL MILEAGE/);
+  assert.match(description, /120,768/);
+  assert.match(schema, /vehicleDescription\(vehicle\)\.replace/);
+  assert.match(schema, /if \(!descriptionOnly\)/);
+  assert.match(inventory, /return vehicle.slug === "2017-honda-civic-lx" && isTmuOdometer\(vehicle\)/);
+  const detailPage = readFileSync(join(ROOT, "app/inventory/[slug]/page.tsx"), "utf8");
+  assert.match(detailPage, /<InventoryDescription text=\{vehicleDescription\(vehicle\)\} \/>/);
+  const detail = readFileSync(join(ROOT, "app/inventory/[slug]/page.tsx"), "utf8");
+  assert.match(detail, /showsMileageOnlyInDescription\(vehicle\)/);
+  for (const file of ["app/inventory/page.tsx", "app/components/ForSaleNow.tsx"]) {
+    const page = readFileSync(join(ROOT, file), "utf8");
+    assert.match(page, /vehicleCardMileage\(vehicle\)/);
+  }
+});
